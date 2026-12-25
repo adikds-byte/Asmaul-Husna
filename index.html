@@ -7,7 +7,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<title>ASMAUL HUSNA PRO v1.3 — 99 Nama Allah, 3D Bumi Nyata NASA, AI Visual &amp; Suara Siri</title>
+<title>ASMAUL HUSNA PRO v1.4 — 99 Nama Allah, 3D Bumi Nyata NASA, AI Visual &amp; Anti-Hacker HUD</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23041428'/%3E%3Cpath d='M36 16a16 16 0 1 0 10 28 13 13 0 1 1-10-28z' fill='%23fbbf24'/%3E%3Ccircle cx='44' cy='20' r='3.5' fill='%2334d399'/%3E%3C/svg%3E">
 <meta name="description" content="Aplikasi modern efek glass 99 Asmaul Husna lengkap dengan loading &amp; background 3D Bumi Nyata waktu Masehi–Hijriyah, Screensaver Motivasi &amp; Doa, Tasbih Digital, Kuis Hafalan, Jadwal Sholat, Chatbot AI Visual dengan link Wikipedia/Google/AI, dan Animasi Suara Siri.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -15,7 +15,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700;800&family=Orbitron:wght@600;700;800;900&display=swap" rel="stylesheet">
 <style>
 /* =====================================================================
-   ASMAUL HUSNA PRO v1.3 — LUXURY FROSTED GLASSMORPHISM DESIGN SYSTEM
+   ASMAUL HUSNA PRO v1.4 — LUXURY FROSTED GLASSMORPHISM DESIGN SYSTEM
    Palette: Deep Sapphire Cosmos · Zamrud Emerald · Samudera Cyan · Emas
    ===================================================================== */
 :root {
@@ -791,7 +791,7 @@ select.inp { max-width: 100%; text-overflow: ellipsis; }
 }
 
 /* =====================================================================
-   v1.3 · ROTATOR ASMA · HUD KEAMANAN · PEMUTAR MUSIK & PLAYLIST
+   v1.4 · ROTATOR ASMA · ANTI-HACKER HUD · PEMUTAR MUSIK & PLAYLIST
    ===================================================================== */
 
 /* ---------- A. ROTATOR ASMAUL HUSNA ---------- */
@@ -839,38 +839,173 @@ html:not(.dark) .rot-ar { background: linear-gradient(96deg, #047857, #0891b2 48
 }
 .rot-btn:hover { background: rgba(34,211,238,.2); color: #fff; }
 
-/* ---------- B. HUD KEAMANAN ---------- */
-.hud-box {
-  display: grid; grid-template-columns: 132px 1fr; gap: 14px; align-items: center;
-  padding: 14px; border-radius: 20px; position: relative; overflow: hidden;
-  background: linear-gradient(145deg, rgba(4,30,28,.92), rgba(4,14,30,.9));
-  border: 1px solid rgba(52,211,153,.34);
-  box-shadow: 0 22px 54px -34px rgba(0,0,0,.9), inset 0 1px 0 rgba(255,255,255,.08);
-}
-html:not(.dark) .hud-box { background: linear-gradient(145deg, rgba(255,255,255,.97), rgba(236,253,245,.92)); }
-.hud-box::after {
-  content: ""; position: absolute; inset: 0; pointer-events: none;
-  background: repeating-linear-gradient(180deg, rgba(52,211,153,.07) 0 1px, transparent 1px 3px);
-  opacity: .5;
-}
-.hud-radar { position: relative; width: 132px; height: 132px; }
-.hud-radar svg { width: 100%; height: 100%; display: block; }
-.hud-sweep { transform-origin: 60px 60px; animation: spinSlow 3.6s linear infinite; }
-.hud-score {
-  position: absolute; inset: auto 0 6px 0; text-align: center; font-family: 'Orbitron', monospace;
-}
-.hud-score b { display: block; font-size: 1.15rem; font-weight: 900; color: #6ee7b7; line-height: 1; }
-.hud-score span { font-size: .5rem; letter-spacing: .18em; color: var(--txt3); }
-.hud-main { position: relative; z-index: 2; min-width: 0; }
+/* ---------- B. ANIMASI HUD ANTI-HACKER & PROTEKSI ---------- */
 .hud-top { display: flex; gap: 5px; flex-wrap: wrap; margin-bottom: 7px; }
-.hud-log {
-  font-family: 'JetBrains Mono', monospace; font-size: .64rem; line-height: 1.5; color: var(--txt2);
-  background: rgba(2,12,20,.55); border: 1px solid rgba(52,211,153,.22); border-radius: 10px;
-  padding: 7px 9px; min-height: 34px; max-height: 46px; overflow: hidden;
+body.ah-nosel { -webkit-user-select: none; user-select: none; }
+body.ah-nosel input, body.ah-nosel textarea, body.ah-nosel select,
+body.ah-nosel [contenteditable="true"], body.ah-nosel .ah-selectable {
+  -webkit-user-select: text; user-select: text;
 }
-html:not(.dark) .hud-log { background: rgba(240,253,250,.9); color: #0f172a; }
-.hud-btns { display: flex; gap: 5px; flex-wrap: wrap; margin-top: 8px; }
-.hud-btns .btn { padding: 6px 9px; font-size: .68rem; }
+
+#ahShieldOv {
+  position: fixed; inset: 0; z-index: 6500;
+  display: flex; align-items: center; justify-content: center; padding: 18px;
+  background: radial-gradient(circle at 50% 48%, rgba(244,63,94,.22), rgba(2,6,18,.93) 62%);
+  backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+  opacity: 0; visibility: hidden; pointer-events: none;
+  transition: opacity .24s var(--ease), visibility .24s;
+  --ah-acc: #fb7185; --ah-acc2: #22d3ee; --ah-glow: rgba(244,63,94,.42);
+}
+#ahShieldOv.on { opacity: 1; visibility: visible; pointer-events: auto; }
+#ahShieldOv[data-lvl="MED"] {
+  --ah-acc: #fbbf24; --ah-glow: rgba(245,158,11,.42);
+  background: radial-gradient(circle at 50% 48%, rgba(245,158,11,.20), rgba(2,6,18,.93) 62%);
+}
+#ahShieldOv[data-lvl="LOW"] {
+  --ah-acc: #22d3ee; --ah-glow: rgba(34,211,238,.42);
+  background: radial-gradient(circle at 50% 48%, rgba(34,211,238,.18), rgba(2,6,18,.93) 62%);
+}
+
+#ahMatrixCanvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: .34; pointer-events: none; }
+
+.ah-card {
+  position: relative; z-index: 2; width: min(468px, 100%);
+  padding: 28px 22px 20px; border-radius: 22px; overflow: hidden; text-align: center;
+  background: linear-gradient(155deg, rgba(6,16,32,.96), rgba(14,8,20,.97));
+  border: 1px solid rgba(244,63,94,.55);
+  border-color: color-mix(in srgb, var(--ah-acc) 58%, transparent);
+  box-shadow: 0 32px 90px -24px rgba(0,0,0,.95), 0 0 46px -10px var(--ah-glow), inset 0 1px 0 rgba(255,255,255,.12);
+  transform: translateY(14px) scale(.94);
+  transition: transform .30s var(--ease);
+}
+#ahShieldOv.on .ah-card { transform: translateY(0) scale(1); }
+.ah-card.ah-shake { animation: ahShake .42s cubic-bezier(.36,.07,.19,.97) both; }
+@keyframes ahShake {
+  10%, 90% { transform: translate3d(-2px, 0, 0); }
+  20%, 80% { transform: translate3d(3px, 0, 0); }
+  30%, 50%, 70% { transform: translate3d(-4px, 0, 0); }
+  40%, 60% { transform: translate3d(4px, 0, 0); }
+}
+.ah-card::before {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: repeating-linear-gradient(180deg, rgba(255,255,255,.03) 0 1px, transparent 1px 3px);
+}
+
+.ah-laser {
+  position: absolute; left: 0; right: 0; top: 0; height: 2px; pointer-events: none;
+  background: linear-gradient(90deg, transparent, var(--ah-acc), #fff, var(--ah-acc2), transparent);
+  box-shadow: 0 0 18px var(--ah-acc);
+  animation: ahLaser 2.2s linear infinite;
+}
+@keyframes ahLaser { 0% { top: -2%; opacity: 0; } 12% { opacity: 1; } 88% { opacity: 1; } 100% { top: 102%; opacity: 0; } }
+
+.ah-br { position: absolute; width: 22px; height: 22px; pointer-events: none; border: 2px solid var(--ah-acc); opacity: .92; }
+.ah-br.tl { top: 10px; left: 10px; border-right: 0; border-bottom: 0; border-top-left-radius: 6px; }
+.ah-br.tr { top: 10px; right: 10px; border-left: 0; border-bottom: 0; border-top-right-radius: 6px; }
+.ah-br.bl { bottom: 10px; left: 10px; border-right: 0; border-top: 0; border-bottom-left-radius: 6px; }
+.ah-br.br { bottom: 10px; right: 10px; border-left: 0; border-top: 0; border-bottom-right-radius: 6px; }
+.ah-corner-tag {
+  position: absolute; top: 13px; left: 38px; right: 38px; display: flex; justify-content: space-between;
+  font-family: 'JetBrains Mono', monospace; font-size: .56rem; letter-spacing: .12em; color: rgba(226,232,240,.65);
+  pointer-events: none;
+}
+
+.ah-emblem { position: relative; width: 118px; height: 118px; margin: 16px auto 12px; display: flex; align-items: center; justify-content: center; }
+.ah-emblem svg { width: 100%; height: 100%; overflow: visible; }
+.ah-ring-out { transform-origin: 60px 60px; animation: spinSlow 10s linear infinite; }
+.ah-ring-in  { transform-origin: 60px 60px; animation: spinRev 6s linear infinite; }
+.ah-shock {
+  position: absolute; inset: 14px; border-radius: 50%;
+  border: 2px solid var(--ah-acc); opacity: 0; pointer-events: none;
+  animation: ahShock 1.8s ease-out infinite;
+}
+.ah-shock.d2 { animation-delay: .9s; }
+@keyframes ahShock { 0% { transform: scale(.68); opacity: .78; } 100% { transform: scale(1.44); opacity: 0; } }
+
+.ah-pill {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-family: 'JetBrains Mono', monospace; font-size: .62rem; font-weight: 800; letter-spacing: .12em;
+  padding: 4px 11px; border-radius: 99px; color: var(--ah-acc);
+  background: rgba(255,255,255,.06);
+  background: color-mix(in srgb, var(--ah-acc) 14%, transparent);
+  border: 1px solid rgba(255,255,255,.18);
+  border-color: color-mix(in srgb, var(--ah-acc) 45%, transparent);
+}
+.ah-title {
+  font-family: 'Orbitron', sans-serif; font-size: clamp(1.18rem, 5vw, 1.56rem); font-weight: 900;
+  letter-spacing: .10em; color: #f8fafc; margin-top: 10px;
+  text-shadow: 0 0 18px var(--ah-glow);
+  animation: ahGlitch 2.6s infinite;
+}
+@keyframes ahGlitch {
+  0%, 92%, 100% { transform: translate(0); text-shadow: 0 0 18px var(--ah-glow); }
+  93% { transform: translate(-2px, 1px); text-shadow: 3px 0 #22d3ee, -3px 0 #fb7185; }
+  95% { transform: translate(2px, -1px); text-shadow: -2px 0 #fbbf24, 2px 0 #22d3ee; }
+  97% { transform: translate(0); }
+}
+.ah-vector {
+  margin: 10px auto 12px; display: inline-block; max-width: 100%;
+  font-family: 'JetBrains Mono', monospace; font-size: .74rem; font-weight: 800;
+  color: #f8fafc; padding: 7px 12px; border-radius: 10px;
+  background: rgba(2,12,24,.82); border: 1px dashed var(--ah-acc);
+  overflow-wrap: anywhere;
+}
+.ah-meta { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; margin: 10px 0 12px; }
+.ah-meta div {
+  padding: 7px 6px; border-radius: 10px; background: rgba(15,23,42,.72);
+  border: 1px solid rgba(148,163,184,.22);
+}
+.ah-meta span { display: block; font-size: .52rem; letter-spacing: .1em; color: #94a3b8; font-family: 'JetBrains Mono', monospace; }
+.ah-meta b { display: block; font-size: .72rem; color: #e2e8f0; margin-top: 2px; font-family: 'Orbitron', monospace; }
+.ah-desc { font-size: .74rem; color: #cbd5e1; line-height: 1.55; margin-bottom: 14px; }
+.ah-desc code { background: rgba(34,211,238,.12); color: #67e8f9; padding: 1px 5px; border-radius: 5px; font-family: 'JetBrains Mono', monospace; font-size: .7rem; }
+.ah-close-btn {
+  width: 100%; border-color: var(--ah-acc) !important; color: #f8fafc !important;
+  background: rgba(15,23,42,.82) !important;
+}
+.ah-close-btn:hover { background: color-mix(in srgb, var(--ah-acc) 22%, rgba(15,23,42,.9)) !important; }
+.ah-prog { height: 4px; border-radius: 99px; background: rgba(148,163,184,.22); overflow: hidden; margin-top: 12px; }
+.ah-prog > div { height: 100%; width: 100%; background: linear-gradient(90deg, var(--ah-acc), var(--ah-acc2)); transform-origin: left center; }
+#ahShieldOv.on .ah-prog > div { animation: ahDrain 3.6s linear forwards; }
+#ahShieldOv.paused .ah-prog > div { animation-play-state: paused; }
+@keyframes ahDrain { from { transform: scaleX(1); } to { transform: scaleX(0); } }
+
+/* Saklar & matriks di Tab 09 */
+.ah-toggles { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 8px; margin: 12px 0; }
+.ah-tgl {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  padding: 10px 12px; border-radius: 12px; cursor: pointer;
+  background: rgba(2,12,20,.45); border: 1px solid rgba(148,163,184,.22);
+  transition: border-color .18s var(--ease), background .18s var(--ease);
+}
+.ah-tgl:hover { border-color: rgba(52,211,153,.5); }
+html:not(.dark) .ah-tgl { background: rgba(248,250,252,.94); }
+.ah-tgl b { display: block; font-size: .76rem; color: var(--txt); }
+.ah-tgl span { display: block; font-size: .64rem; color: var(--txt3); margin-top: 2px; line-height: 1.4; }
+.ah-sw {
+  width: 38px; height: 22px; border-radius: 99px; flex: none; position: relative;
+  background: rgba(148,163,184,.28); border: 1px solid rgba(148,163,184,.38); transition: .2s;
+}
+.ah-sw::after {
+  content: ""; position: absolute; top: 2px; left: 2px; width: 16px; height: 16px; border-radius: 50%;
+  background: #e2e8f0; transition: .2s;
+}
+.ah-sw.on { background: rgba(16,185,129,.38); border-color: #34d399; }
+.ah-sw.on::after { transform: translateX(16px); background: #6ee7b7; }
+html:not(.dark) .ah-sw.on { background: #10b981; border-color: #059669; }
+html:not(.dark) .ah-sw.on::after { background: #fff; }
+.ah-matrix { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.ah-key {
+  font-family: 'JetBrains Mono', monospace; font-size: .64rem; font-weight: 700;
+  padding: 4px 8px; border-radius: 7px; color: #fda4af;
+  background: rgba(244,63,94,.12); border: 1px solid rgba(244,63,94,.36);
+}
+html:not(.dark) .ah-key { color: #be123c; background: rgba(244,63,94,.08); border-color: rgba(244,63,94,.32); }
+.ah-danger-btn { border-color: rgba(244,63,94,.52) !important; color: #fda4af !important; }
+html:not(.dark) .ah-danger-btn { color: #be123c !important; }
+@media (prefers-reduced-motion: reduce) {
+  .ah-laser, .ah-ring-out, .ah-ring-in, .ah-shock, .ah-title, .ah-card.ah-shake { animation: none !important; }
+}
 
 .sec-hero {
   display: grid; grid-template-columns: 168px 1fr; gap: 16px; align-items: center;
@@ -901,7 +1036,7 @@ html:not(.dark) .sec-row { background: rgba(248,250,252,.9); }
 .sec-log-line time { color: var(--txt3); flex: none; }
 .sec-log-line b { color: var(--cy2); font-weight: 700; }
 .sec-lock {
-  position: fixed; inset: 0; z-index: 400; display: none; align-items: center; justify-content: center; padding: 20px;
+  position: fixed; inset: 0; z-index: 5500; display: none; align-items: center; justify-content: center; padding: 20px;
   background: rgba(2,6,16,.94); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); text-align: center;
 }
 .sec-lock.on { display: flex; }
@@ -955,8 +1090,6 @@ html:not(.dark) .mp-item { background: rgba(248,250,252,.92); }
   .mp-add { grid-template-columns: 1fr auto; }
   .mp-add .btn:last-child { grid-column: 1 / -1; }
   .mp-body { max-height: 62vh; }
-  .hud-box { grid-template-columns: 104px 1fr; }
-  .hud-radar { width: 104px; height: 104px; }
   .sec-hero { grid-template-columns: 1fr; justify-items: center; text-align: center; }
 }
 
@@ -1056,7 +1189,7 @@ html:not(.dark) .mp-item { background: rgba(248,250,252,.92); }
         </svg>
         <div style="min-width:0">
           <div class="brand-title">ASMAUL HUSNA PRO</div>
-          <div class="brand-sub">99 NAMA · 3D EARTH NASA · HUD AMAN · MUSIK v1.3</div>
+          <div class="brand-sub">99 NAMA · 3D EARTH NASA · ANTI-HACKER HUD · MUSIK v1.4</div>
         </div>
       </div>
 
@@ -1092,7 +1225,7 @@ html:not(.dark) .mp-item { background: rgba(248,250,252,.92); }
 
   <footer id="pageFoot">
     <div style="max-width:1100px;margin:0 auto;display:flex;flex-direction:column;gap:6px;align-items:center">
-      <div><strong style="color:var(--em2)">ASMAUL HUSNA PRO v1.3</strong> — Dibangun oleh <strong>Ir. Mohamad Hartadi (Adi)</strong> · Kudus, Jawa Tengah</div>
+      <div><strong style="color:var(--em2)">ASMAUL HUSNA PRO v1.4</strong> — Dibangun oleh <strong>Ir. Mohamad Hartadi (Adi)</strong> · Kudus, Jawa Tengah</div>
       <div class="flex gap-3 flex-wrap justify-center">
         <a href="https://adikds-byte.github.io/My-Profil/" target="_blank" rel="noopener">My Profil</a>
         <a href="https://newbieonline7.blogspot.com/" target="_blank" rel="noopener">Blog Newbie Online</a>
@@ -1214,6 +1347,56 @@ html:not(.dark) .mp-item { background: rgba(248,250,252,.92); }
     </div>
     <div id="mpListBox" class="mp-list"></div>
     <audio id="mpAudio" preload="metadata"></audio>
+  </div>
+</div>
+
+<!-- ==================== ANIMATED ANTI-HACKER HUD OVERLAY ==================== -->
+<div id="ahShieldOv" data-sec-ok="1" data-lvl="HIGH" role="alertdialog" aria-modal="true" aria-labelledby="ahTitle"
+     onclick="if(event.target===this)ahCloseAlert()"
+     onmouseenter="this.classList.add('paused')" onmouseleave="this.classList.remove('paused')">
+  <canvas id="ahMatrixCanvas" aria-hidden="true"></canvas>
+  <div class="ah-card" id="ahCard" data-sec-ok="1">
+    <div class="ah-laser"></div>
+    <i class="ah-br tl"></i><i class="ah-br tr"></i><i class="ah-br bl"></i><i class="ah-br br"></i>
+    <div class="ah-corner-tag"><span>SYS.SHIELD // v1.4</span><span id="ahLevelTag">TINGKAT: TINGGI</span></div>
+
+    <div class="ah-emblem" aria-hidden="true">
+      <div class="ah-shock"></div>
+      <div class="ah-shock d2"></div>
+      <svg viewBox="0 0 120 120">
+        <g class="ah-ring-out">
+          <circle cx="60" cy="60" r="52" fill="none" stroke="var(--ah-acc)" stroke-width="1.6" stroke-dasharray="10 7" opacity=".84"/>
+          <circle cx="60" cy="8" r="3.4" fill="var(--ah-acc)"/>
+        </g>
+        <g class="ah-ring-in">
+          <circle cx="60" cy="60" r="41" fill="none" stroke="var(--ah-acc2)" stroke-width="1.3" stroke-dasharray="4 6" opacity=".74"/>
+        </g>
+        <path d="M60 27 L87 38 V60 C87 77 75 90 60 96 C45 90 33 77 33 60 V38 Z"
+              fill="rgba(2,12,24,.9)" stroke="var(--ah-acc)" stroke-width="2.4"/>
+        <rect x="49" y="57" width="22" height="17" rx="3.5" fill="none" stroke="#f8fafc" stroke-width="2.2"/>
+        <path d="M53 57 V51 A7 7 0 0 1 67 51 V57" fill="none" stroke="var(--ah-acc2)" stroke-width="2.2"/>
+        <circle cx="60" cy="65.5" r="2.2" fill="var(--ah-acc)"/>
+      </svg>
+    </div>
+
+    <div class="ah-pill">PERISAI ANTI-HACKER AKTIF · <span id="ahPillCode">403 BLOCKED</span></div>
+    <h2 class="ah-title" id="ahTitle">AKSES DITOLAK</h2>
+    <div class="ah-vector" id="ahVectorTxt">CTRL + U · LIHAT KODE SUMBER</div>
+
+    <div class="ah-meta">
+      <div><span>STATUS</span><b id="ahStatusCode">403</b></div>
+      <div><span>TOTAL BLOKIR</span><b id="ahCountTxt">1×</b></div>
+      <div><span>WAKTU</span><b id="ahTimeTxt">00:00:00</b></div>
+    </div>
+
+    <p class="ah-desc">
+      Perintah ini dicegah oleh lapisan perlindungan antarmuka <b>Asmaul Husna Pro</b>.
+      Gunakan <code>Ctrl+K</code> untuk pencarian cepat. Data lokal Anda tetap aman.
+    </p>
+    <button class="btn btn-sm ah-close-btn" onclick="ahCloseAlert()">
+      Tutup Peringatan (Esc)
+    </button>
+    <div class="ah-prog"><div id="ahProgBar"></div></div>
   </div>
 </div>
 
@@ -2221,7 +2404,7 @@ const EarthEngine = (() => {
 
 
 /* =====================================================================
-   ASMAUL HUSNA PRO v1.3 — CORE ENGINE & 9 INTERACTIVE MODULES
+   ASMAUL HUSNA PRO v1.4 — CORE ENGINE & 9 INTERACTIVE MODULES
    ===================================================================== */
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
@@ -2323,7 +2506,7 @@ const NAV_TABS = [
   { id:"kalender", label:"06 Kalender & Sholat", icon:"cal" },
   { id:"ensiklopedia", label:"07 Ensiklopedia", icon:"book" },
   { id:"arsip", label:"08 Arsip & Laporan", icon:"file" },
-  { id:"security", label:"09 Keamanan HUD", icon:"shield" }
+  { id:"security", label:"09 Anti-Hacker HUD", icon:"shield" }
 ];
 
 function toast(msg, type = "ok") {
@@ -2353,9 +2536,10 @@ function getCity() { return CITIES.find(c => c.id === state.cityId) || CITIES[0]
 function setCity(id) { state.cityId = id; Store.set("ah_city", id); updateClocks(); if (["dash","kalender"].includes(state.tab)) renderActiveTab(); toast("Lokasi diubah ke " + getCity().name, "ok"); }
 function copyText(t) {
   navigator.clipboard?.writeText(t).then(() => toast("Teks berhasil disalin!", "ok")).catch(() => {
+    if (typeof secState !== "undefined") secState.allowCopyBypass = true;
     const ta = document.createElement("textarea"); ta.value = t; document.body.appendChild(ta); ta.select();
     try { document.execCommand("copy"); toast("Teks disalin!", "ok"); } catch { toast("Salin manual diperlukan", "warn"); }
-    ta.remove();
+    finally { ta.remove(); if (typeof secState !== "undefined") secState.allowCopyBypass = false; }
   });
 }
 
@@ -2516,7 +2700,7 @@ function renderActiveTab() {
   };
   m.innerHTML = `<div class="tab-pane">${(map[state.tab] || renderDash)()}</div>`;
   if (state.tab === "kalender") selectCalDay(state.calSel || new Date().getDate());
-  if (state.tab === "dash") { setTimeout(startAsmaRotator, 40); setTimeout(secPaint, 60); }
+  if (state.tab === "dash") { setTimeout(startAsmaRotator, 40); }
   if (state.tab === "security") setTimeout(secPaint, 40);
 }
 
@@ -2680,7 +2864,6 @@ function renderDash() {
     </div>
   </section>
 
-  ${secHudHtml()}
 
   <div class="sec-head"><h2>${ico("clock",16)} Denyut Waktu &amp; Spiritual Hari Ini</h2><div class="rule"></div>
     <select class="inp" style="width:auto;padding:5px 10px;font-size:.72rem" onchange="setCity(this.value)" aria-label="Pilih Kota">
@@ -3305,11 +3488,11 @@ function exportWordReport() {
     `<tr><td>${a.n}</td><td dir="rtl" style="font-size:18px;font-family:'Traditional Arabic',serif">${a.ar}</td><td><b>${esc(a.lat)}</b></td><td>${esc(a.id)}</td><td>${esc(a.dalil)}</td></tr>`).join("");
   const html = `<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word"><head><meta charset="utf-8"><title>Laporan Asmaul Husna Pro</title>
   <style>body{font-family:Segoe UI,Arial,sans-serif;padding:24px}h1{color:#065f46}table{border-collapse:collapse;width:100%;margin-top:12px}th,td{border:1px solid #cbd5e1;padding:7px;font-size:12px}th{background:#d1fae5;color:#064e3b}</style></head><body>
-  <h1>LAPORAN SPIRITUAL — ASMAUL HUSNA PRO v1.3</h1>
+  <h1>LAPORAN SPIRITUAL — ASMAUL HUSNA PRO v1.4</h1>
   <p><b>Tanggal:</b> ${esc(c.masehiStr)} / ${esc(c.hijriStr)}<br><b>Progres Hafalan:</b> ${state.hafal.length}/99 Nama · <b>Total Dzikir:</b> ${state.dzikirTotal} · <b>XP:</b> ${state.xp} · <b>Favorit:</b> ${favAsma.length} Asmaul Husna</p>
   <h2>Daftar Hafalan (${hafalAsma.length ? "Sudah Dihafal" : "Contoh 15 Pertama"})</h2>
   <table><thead><tr><th>No</th><th>Arab</th><th>Transliterasi</th><th>Arti Indonesia</th><th>Dalil</th></tr></thead><tbody>${rows}</tbody></table>
-  <p style="margin-top:18px;font-size:11px;color:#64748b">Diekspor dari Asmaul Husna Pro v1.3 — Dibangun oleh Ir. Mohamad Hartadi (Adi)</p></body></html>`;
+  <p style="margin-top:18px;font-size:11px;color:#64748b">Diekspor dari Asmaul Husna Pro v1.4 — Dibangun oleh Ir. Mohamad Hartadi (Adi)</p></body></html>`;
   downloadBlob(html, `Laporan_Asmaul_Husna_${c.y}${pad2(c.m+1)}${pad2(c.d)}.doc`, "application/msword;charset=utf-8");
   toast("Laporan Word (.doc) berhasil diunduh!", "ok");
 }
@@ -3320,7 +3503,7 @@ function exportCsv() {
   toast("Data CSV 99 Asmaul Husna diunduh!", "ok");
 }
 function exportJsonBackup() {
-  const data = { app:"Asmaul Husna Pro v1.3", exported: new Date().toISOString(), favs: state.favs, hafal: state.hafal, dzikirTotal: state.dzikirTotal, dzikirLog: state.dzikirLog, xp: state.xp, cityId: state.cityId };
+  const data = { app:"Asmaul Husna Pro v1.4", exported: new Date().toISOString(), favs: state.favs, hafal: state.hafal, dzikirTotal: state.dzikirTotal, dzikirLog: state.dzikirLog, xp: state.xp, cityId: state.cityId };
   downloadBlob(JSON.stringify(data, null, 2), "Backup_Asmaul_Husna_Pro.json", "application/json");
   toast("Backup JSON berhasil diunduh!", "ok");
 }
@@ -4580,45 +4763,174 @@ function startAsmaRotator() {
   }, 5200);
 }
 
-// ---------- 5C. HUD PENCEGAHAN ANTI-HACKER ----------
+// ---------- 5C. PERISAI ANTI-HACKER & ANIMASI HUD ----------
 const SEC_ALLOW = ["youtube.com","youtube-nocookie.com","ytimg.com","googlevideo.com","google.com","gstatic.com","wikipedia.org","wikimedia.org","githubusercontent.com","unpkg.com","base44.app","fonts.googleapis.com","fonts.gstatic.com"];
-const secState = {
-  score: 100, report: [], injected: [], hosts: {}, logs: [], locked: false,
-  lastScan: null, autoLock: Store.get("ah_seclock", false), lastAct: Date.now(), idle: null
+const SEC_CFG_DEF = {
+  blockShortcuts: true, blockContext: true, blockCopy: true,
+  blockDrag: true, detectDevtools: true, soundAlert: true
 };
+const SEC_CFG_LABELS = {
+  blockShortcuts: "Blokir Shortcut Inspeksi",
+  blockContext: "Blokir Klik Kanan",
+  blockCopy: "Anti-Salin & Seleksi",
+  blockDrag: "Anti-Seret Aset Visual",
+  detectDevtools: "Deteksi DevTools Aktif",
+  soundAlert: "Suara Peringatan HUD"
+};
+const secState = {
+  score: 100, report: [], injected: [], blocked: [], hosts: {}, logs: [],
+  locked: false, lastScan: null, autoLock: Store.get("ah_seclock", false),
+  cfg: Object.assign({}, SEC_CFG_DEF, Store.get("ah_sec_cfg", {})),
+  totalBlocked: Store.get("ah_sec_cnt", 0),
+  lastAct: Date.now(), idle: null, allowCopyBypass: false,
+  devtoolsOpen: false, lastDevtoolsAlert: 0, lastPrtSc: 0,
+  ahTimer: null, ahRaf: null, ahCtx: null, ahBound: false, ahResizeFn: null
+};
+
 function secHostOk(src) {
   try { const h = new URL(src, location.href).host; return SEC_ALLOW.some(d => h === d || h.endsWith("." + d)); }
   catch (e) { return false; }
 }
 function secLog(msg, kind) {
   secState.logs.unshift({ t: new Date(), msg: String(msg), kind: kind || "info" });
-  if (secState.logs.length > 40) secState.logs.length = 40;
+  if (secState.logs.length > 50) secState.logs.length = 50;
   secPaint();
+}
+function ahApplyBodyClass() {
+  document.body?.classList.toggle("ah-nosel", !!secState.cfg.blockCopy);
+}
+function ahPlayTone(lvl) {
+  if (!secState.cfg.soundAlert) return;
+  try {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return;
+    if (!secState.ahCtx) secState.ahCtx = new AC();
+    const ctx = secState.ahCtx;
+    if (ctx.state === "suspended") ctx.resume().catch(() => {});
+    const now = ctx.currentTime;
+    const f1 = lvl === "HIGH" ? 740 : lvl === "MED" ? 560 : 440;
+    [f1, f1 * 0.72].forEach((freq, i) => {
+      const osc = ctx.createOscillator(), g = ctx.createGain();
+      osc.type = "triangle"; osc.frequency.setValueAtTime(freq, now + i * 0.11);
+      g.gain.setValueAtTime(0.0001, now + i * 0.11);
+      g.gain.exponentialRampToValueAtTime(0.045, now + i * 0.11 + 0.02);
+      g.gain.exponentialRampToValueAtTime(0.0001, now + i * 0.11 + 0.12);
+      osc.connect(g); g.connect(ctx.destination);
+      osc.start(now + i * 0.11); osc.stop(now + i * 0.11 + 0.13);
+    });
+  } catch (e) {}
+}
+function ahStartMatrix() {
+  const cv = document.getElementById("ahMatrixCanvas");
+  if (!cv) return;
+  const ctx = cv.getContext("2d");
+  if (!ctx) return;
+  const tokens = "0123456789ABCDEF";
+  const colW = 20;
+  let cols = 0, drops = [];
+  const initSize = () => {
+    cv.width = window.innerWidth;
+    cv.height = window.innerHeight;
+    cols = Math.max(8, Math.floor(cv.width / colW));
+    drops = Array.from({ length: cols }, () => Math.random() * -20);
+  };
+  initSize();
+  if (secState.ahResizeFn) window.removeEventListener("resize", secState.ahResizeFn);
+  secState.ahResizeFn = initSize;
+  window.addEventListener("resize", secState.ahResizeFn, { passive: true });
+  const draw = () => {
+    const ov = document.getElementById("ahShieldOv");
+    if (!ov || !ov.classList.contains("on")) { secState.ahRaf = null; return; }
+    const lvl = ov.dataset.lvl;
+    const col = lvl === "HIGH" ? "#fb7185" : lvl === "MED" ? "#fbbf24" : "#22d3ee";
+    ctx.fillStyle = "rgba(2, 6, 18, 0.18)";
+    ctx.fillRect(0, 0, cv.width, cv.height);
+    ctx.fillStyle = col;
+    ctx.font = "bold 12px 'JetBrains Mono', monospace";
+    for (let i = 0; i < drops.length; i++) {
+      const txt = tokens[Math.floor(Math.random() * tokens.length)] + tokens[Math.floor(Math.random() * tokens.length)];
+      ctx.fillText(txt, i * colW, drops[i] * 18);
+      if (drops[i] * 18 > cv.height && Math.random() > 0.96) drops[i] = 0;
+      drops[i] += 0.65;
+    }
+    secState.ahRaf = requestAnimationFrame(draw);
+  };
+  if (secState.ahRaf) cancelAnimationFrame(secState.ahRaf);
+  secState.ahRaf = requestAnimationFrame(draw);
+}
+function ahTriggerAlert(keyLabel, reason, lvl = "HIGH", isTest = false) {
+  const now = new Date();
+  if (!isTest) {
+    secState.totalBlocked = (secState.totalBlocked || 0) + 1;
+    Store.set("ah_sec_cnt", secState.totalBlocked);
+    secState.blocked.unshift({ t: now, key: keyLabel, reason, lvl });
+    if (secState.blocked.length > 40) secState.blocked.length = 40;
+    secLog(`BLOKIR [${keyLabel}] — ${reason}`, "bad");
+  }
+  const ov = document.getElementById("ahShieldOv");
+  if (!ov) { toast("Akses ditolak: " + keyLabel, "warn"); return; }
+  ov.dataset.lvl = lvl;
+  const lvlText = lvl === "HIGH" ? "TINGKAT: TINGGI" : lvl === "MED" ? "TINGKAT: SEDANG" : "TINGKAT: RENDAH";
+  const elLvl = document.getElementById("ahLevelTag"); if (elLvl) elLvl.textContent = lvlText;
+  const elVec = document.getElementById("ahVectorTxt"); if (elVec) elVec.textContent = `${keyLabel} · ${reason.toUpperCase()}`;
+  const elCnt = document.getElementById("ahCountTxt"); if (elCnt) elCnt.textContent = isTest ? "DEMO" : secState.totalBlocked + "×";
+  const elTm = document.getElementById("ahTimeTxt"); if (elTm) elTm.textContent = now.toTimeString().slice(0, 8);
+  const elCode = document.getElementById("ahStatusCode"); if (elCode) elCode.textContent = isTest ? "TEST" : "403";
+  const elPill = document.getElementById("ahPillCode"); if (elPill) elPill.textContent = isTest ? "SIMULASI HUD" : "403 BLOCKED";
+
+  const bar = document.getElementById("ahProgBar");
+  if (bar) { bar.style.animation = "none"; void bar.offsetWidth; bar.style.animation = ""; }
+  const card = document.getElementById("ahCard");
+  if (card) { card.classList.remove("ah-shake"); void card.offsetWidth; card.classList.add("ah-shake"); }
+
+  ov.classList.remove("paused");
+  ov.classList.add("on");
+  ahPlayTone(lvl);
+  ahStartMatrix();
+  if (secState.ahTimer) clearTimeout(secState.ahTimer);
+  secState.ahTimer = setTimeout(() => {
+    if (!ov.classList.contains("paused")) ahCloseAlert();
+  }, 3700);
+}
+function ahCloseAlert() {
+  const ov = document.getElementById("ahShieldOv");
+  if (ov) ov.classList.remove("on", "paused");
+  if (secState.ahTimer) { clearTimeout(secState.ahTimer); secState.ahTimer = null; }
+  if (secState.ahRaf) { cancelAnimationFrame(secState.ahRaf); secState.ahRaf = null; }
+  if (secState.ahResizeFn) { window.removeEventListener("resize", secState.ahResizeFn); secState.ahResizeFn = null; }
+}
+function ahToggleCfg(key) {
+  if (!(key in SEC_CFG_DEF)) return;
+  secState.cfg[key] = !secState.cfg[key];
+  Store.set("ah_sec_cfg", secState.cfg);
+  ahApplyBodyClass();
+  secScan(false);
+  toast(`${SEC_CFG_LABELS[key] || key}: ${secState.cfg[key] ? "AKTIF" : "MATI"}`, "info");
 }
 function secBlock(node, what) {
   try { node.remove(); } catch (e) {}
-  secState.injected.unshift({ what: what, src: (node.src || "(inline)").slice(0, 90), t: new Date() });
+  secState.injected.unshift({ what, src: (node.src || "(inline)").slice(0, 90), t: new Date() });
   if (secState.injected.length > 20) secState.injected.length = 20;
-  secLog("DIBLOKIR: " + what + " tak dikenal", "bad");
-  toast("HUD Keamanan memblokir " + what + " tak dikenal", "warn");
+  ahTriggerAlert("INJEKSI DOM", what + " asing diblokir otomatis", "HIGH");
 }
 function secScan(notify) {
   const R = [];
   const https = location.protocol === "https:";
-  R.push({ w: 22, ok: https, label: "Koneksi Terenkripsi (HTTPS/TLS)", detail: https ? "TLS aktif. Data formulir, playlist, dan kunci AI tetap di perangkat." : "Halaman dibuka tanpa HTTPS (file:// atau http://). Aman untuk file lokal, gunakan HTTPS saat dipasang online." });
+  R.push({ w: 18, ok: https, label: "Koneksi Terenkripsi (HTTPS/TLS)", detail: https ? "TLS aktif. Data tetap di perangkat." : "Dibuka lokal/HTTP (file:// atau http://). Gunakan HTTPS saat dipasang online." });
   let framed = false;
   try { framed = window.top !== window.self; } catch (e) { framed = true; }
-  R.push({ w: 14, ok: !framed, label: "Perlindungan Clickjacking", detail: framed ? "Halaman berjalan di dalam bingkai pihak lain. Tutup bila tidak Anda buka sendiri." : "Halaman tidak dibingkai situs lain." });
+  R.push({ w: 14, ok: !framed, label: "Perlindungan Clickjacking", detail: framed ? "Halaman berada di dalam bingkai pihak lain. Tutup bila tidak Anda buka sendiri." : "Halaman tidak dibingkai situs lain." });
   const bad = secState.injected.length;
-  R.push({ w: 20, ok: bad === 0, label: "Integritas Skrip & Bingkai", detail: bad ? bad + " elemen asing diblokir otomatis oleh pemantau DOM." : "Tidak ada skrip atau iframe asing yang disisipkan." });
+  R.push({ w: 16, ok: bad === 0, label: "Integritas Skrip & Bingkai", detail: bad ? bad + " elemen asing diblokir otomatis." : "Tidak ada skrip atau iframe asing yang disisipkan." });
+  R.push({ w: 16, ok: !!secState.cfg.blockShortcuts && !!secState.cfg.blockContext, label: "Perisai Anti-Hacker Shortcut & Klik Kanan", detail: secState.cfg.blockShortcuts && secState.cfg.blockContext ? "CTRL+U, F12, CTRL+SHIFT+I/J/K/C/E/M/U, CTRL+S/P, PrintScreen & klik kanan dijaga." : "Sebagian proteksi pintasan atau klik kanan dimatikan." });
   let storeOk = true;
   try { localStorage.setItem("ah_probe", "1"); localStorage.removeItem("ah_probe"); } catch (e) { storeOk = false; }
-  R.push({ w: 12, ok: storeOk, label: "Isolasi Penyimpanan Lokal", detail: storeOk ? "localStorage, IndexedDB, dan playlist hanya tersimpan di peramban ini." : "Penyimpanan diblokir (mode privat). Progres tidak akan tersimpan." });
-  const devtools = (window.outerWidth - window.innerWidth > 170) || (window.outerHeight - window.innerHeight > 210);
-  R.push({ w: 10, ok: !devtools, label: "Deteksi Alat Inspeksi", detail: devtools ? "Jendela inspeksi terindikasi terbuka. Tutup bila bukan Anda." : "Tidak terindikasi. Tidak ada perekaman tombol atau data pribadi." });
+  R.push({ w: 10, ok: storeOk, label: "Isolasi Penyimpanan Lokal", detail: storeOk ? "localStorage, IndexedDB, dan playlist hanya tersimpan lokal." : "Penyimpanan diblokir (mode privat). Progres tidak tersimpan." });
+  const devtools = window.innerWidth > 640 && ((window.outerWidth - window.innerWidth > 180) || (window.outerHeight - window.innerHeight > 220));
+  R.push({ w: 10, ok: !devtools, label: "Deteksi Alat Inspeksi (DevTools)", detail: devtools ? "Jendela inspeksi terindikasi terbuka. Tutup bila bukan Anda." : "Tidak terindikasi terbuka." });
   const hosts = Object.keys(secState.hosts);
-  R.push({ w: 12, ok: true, label: "Kendali Permintaan Keluar", detail: hosts.length ? hosts.length + " domain dikenal: " + hosts.slice(0, 4).join(", ") + (hosts.length > 4 ? ", …" : "") : "Belum ada permintaan keluar. Aplikasi berjalan offline." });
-  R.push({ w: 10, ok: true, label: "Kunci Sesi & Auto-Lock", detail: secState.locked ? "Sesi sedang terkunci." : (secState.autoLock ? "Auto-lock 10 menit aktif." : "Sesi terbuka. Aktifkan auto-lock bila sering meninggalkan perangkat.") });
+  R.push({ w: 8, ok: true, label: "Kendali Permintaan Keluar", detail: hosts.length ? hosts.length + " domain dikenal: " + hosts.slice(0, 4).join(", ") + (hosts.length > 4 ? ", …" : "") : "Belum ada permintaan keluar. Aplikasi berjalan offline." });
+  R.push({ w: 8, ok: true, label: "Kunci Sesi & Auto-Lock", detail: secState.locked ? "Sesi sedang terkunci." : (secState.autoLock ? "Auto-lock 10 menit aktif." : "Sesi terbuka. Aktifkan auto-lock bila sering meninggalkan perangkat.") });
   const total = R.reduce((s, c) => s + c.w, 0);
   secState.report = R;
   secState.score = Math.round(R.reduce((s, c) => s + (c.ok ? c.w : 0), 0) / total * 100);
@@ -4629,49 +4941,8 @@ function secScan(notify) {
   return R;
 }
 function secScoreColor(s) { return s >= 85 ? "#6ee7b7" : s >= 65 ? "#fbbf24" : "#fb7185"; }
-function secHudHtml() {
-  return `<section class="hud-box" id="secHudRoot" aria-label="HUD Keamanan">
-    <div class="hud-radar">
-      <svg viewBox="0 0 120 120" aria-hidden="true">
-        <circle cx="60" cy="60" r="54" fill="rgba(6,78,59,.22)" stroke="rgba(52,211,153,.45)" stroke-width="1.2"/>
-        <circle cx="60" cy="60" r="38" fill="none" stroke="rgba(52,211,153,.30)" stroke-width="1" stroke-dasharray="3 5"/>
-        <circle cx="60" cy="60" r="21" fill="none" stroke="rgba(34,211,238,.35)" stroke-width="1" stroke-dasharray="2 4"/>
-        <line x1="6" y1="60" x2="114" y2="60" stroke="rgba(148,163,184,.22)"/>
-        <line x1="60" y1="6" x2="60" y2="114" stroke="rgba(148,163,184,.22)"/>
-        <g class="hud-sweep"><line x1="60" y1="60" x2="60" y2="8" stroke="#34d399" stroke-width="1.8" stroke-linecap="round" opacity=".9"/>
-          <path d="M60 60 L60 8 A52 52 0 0 1 96 22 Z" fill="rgba(52,211,153,.16)"/></g>
-        <circle cx="86" cy="38" r="2.6" fill="#6ee7b7"><animate attributeName="opacity" values="1;.25;1" dur="2.4s" repeatCount="indefinite"/></circle>
-        <circle cx="38" cy="78" r="2.2" fill="#22d3ee"><animate attributeName="opacity" values=".3;1;.3" dur="3.1s" repeatCount="indefinite"/></circle>
-        <circle cx="72" cy="88" r="1.9" fill="#fbbf24"><animate attributeName="opacity" values="1;.3;1" dur="2s" repeatCount="indefinite"/></circle>
-      </svg>
-      <div class="hud-score"><b id="secScoreVal">${secState.score}</b><span>SKOR</span></div>
-    </div>
-    <div class="hud-main">
-      <div class="hud-top">
-        <span class="badge b-em" id="secStatusChip">${ico("shield",11)} <span id="secStatusTxt">MEMANTAU</span></span>
-        <span class="badge b-cy" id="secThreatChip">0 ANCAMAN</span>
-        <span class="badge b-am" id="secHostChip">0 DOMAIN</span>
-      </div>
-      <div class="hud-log" id="secTicker">HUD pencegahan anti-hacker aktif · memantau skrip, bingkai, dan permintaan keluar.</div>
-      <div class="hud-btns">
-        <button class="btn btn-sm btn-cy" onclick="secScan(true)">${ico("refresh",12)} Pindai</button>
-        <button class="btn btn-sm" onclick="secLock()">${ico("lock",12)} Kunci</button>
-        <button class="btn btn-sm btn-p" onclick="switchTab('security')">${ico("radar",12)} Buka HUD</button>
-      </div>
-    </div>
-  </section>`;
-}
 function secPaint() {
   const s = secState.score, col = secScoreColor(s);
-  const sv = document.getElementById("secScoreVal"); if (sv) { sv.textContent = s; sv.style.color = col; }
-  const threats = secState.injected.length;
-  const st = document.getElementById("secStatusTxt");
-  if (st) st.textContent = secState.locked ? "TERKUNCI" : threats ? "WASPADA" : s >= 85 ? "AMAN" : "PERIKSA";
-  const chip = document.getElementById("secThreatChip");
-  if (chip) { chip.textContent = threats + " ANCAMAN"; chip.className = "badge " + (threats ? "b-am" : "b-cy"); }
-  const hc = document.getElementById("secHostChip"); if (hc) hc.textContent = Object.keys(secState.hosts).length + " DOMAIN";
-  const tk = document.getElementById("secTicker");
-  if (tk) { const l = secState.logs[0]; tk.innerHTML = l ? `<b style="color:${l.kind === "bad" ? "#fda4af" : "#67e8f9"}">${esc(l.t.toTimeString().slice(0, 8))}</b> ${esc(l.msg)}` : "Pemantauan aktif…"; }
   const main = document.getElementById("appMain");
   if (state.tab === "security" && main && document.getElementById("secTabRoot")) {
     const box = document.getElementById("secTabBody");
@@ -4688,70 +4959,91 @@ function secTabBodyHtml() {
       <span class="sec-st">${r.ok ? "AMAN" : "PERIKSA"}</span>
     </div>`).join("");
   const logs = secState.logs.slice(0, 14).map(l => `<div class="sec-log-line"><time>${esc(l.t.toTimeString().slice(0, 8))}</time><span style="color:${l.kind === "bad" ? "#fda4af" : "var(--txt2)"}">${esc(l.msg)}</span></div>`).join("") || `<div class="sec-log-line"><span>Belum ada catatan.</span></div>`;
+  const blockedRows = secState.blocked.slice(0, 12).map(b => `<div class="sec-log-line"><time>${esc(b.t.toTimeString().slice(0, 8))}</time><b style="color:#fb7185">${esc(b.key)}</b><span>${esc(b.reason)}</span></div>`).join("") || `<div class="sec-log-line"><span>Belum ada percobaan yang diblokir.</span></div>`;
   const hosts = Object.keys(secState.hosts);
+  const tgls = [
+    ["blockShortcuts", "Blokir Shortcut Inspeksi", "CTRL+U, F12, CTRL+SHIFT+I/J/K/C/E/M/U, CTRL+S/P, PrintScreen"],
+    ["blockContext", "Blokir Klik Kanan", "Cegah menu konteks di luar kolom input"],
+    ["blockCopy", "Anti-Salin & Seleksi", "Blokir CTRL+C/X/A di luar input (tombol Salin tetap aktif)"],
+    ["blockDrag", "Anti-Seret Aset Visual", "Cegah drag gambar, SVG, dan kanvas"],
+    ["detectDevtools", "Deteksi DevTools Aktif", "Peringatan otomatis bila jendela inspeksi terbuka"],
+    ["soundAlert", "Suara Peringatan HUD", "Efek nada sintetis halus saat blokir terjadi"]
+  ];
+  const keys = ["CTRL+U","F12","CTRL+SHIFT+I","CTRL+SHIFT+J","CTRL+SHIFT+K","CTRL+SHIFT+C","CTRL+SHIFT+E","CTRL+SHIFT+M","CTRL+SHIFT+U","CTRL+S","CTRL+P","CTRL+C / X / A*","KLIK KANAN","SHIFT+F10","PRINT SCREEN","INJEKSI DOM"];
   return `<div class="sec-hero">
       <div class="sec-ring-wrap">
         <svg viewBox="0 0 168 168"><circle cx="84" cy="84" r="70" fill="none" stroke="rgba(148,163,184,.18)" stroke-width="10"/>
           <circle id="secRingArc" cx="84" cy="84" r="70" fill="none" stroke="${secScoreColor(secState.score)}" stroke-width="10" stroke-linecap="round" stroke-dasharray="${(2 * Math.PI * 70 * secState.score / 100).toFixed(1)} ${(2 * Math.PI * 70).toFixed(1)}"/></svg>
-        <div class="sec-ring-txt"><b id="secBigScore">${secState.score}</b><span>SKOR KEAMANAN</span></div>
+        <div class="sec-ring-txt"><b id="secBigScore">${secState.score}</b><span>SKOR PERISAI</span></div>
       </div>
       <div>
         <div class="hud-top" style="margin-bottom:8px">
-          <span class="badge b-em">${ico("shield",12)} HUD PENCEGAHAN</span>
-          <span class="badge b-cy">${secState.injected.length} DIBLOKIR</span>
+          <span class="badge b-em">${ico("shield",12)} ANTI-HACKER AKTIF</span>
+          <span class="badge b-cy">${secState.totalBlocked}× DIBLOKIR</span>
           <span class="badge b-am">${hosts.length} DOMAIN</span>
         </div>
-        <p style="font-size:.78rem;color:var(--txt2);line-height:1.65">Pemantauan sesi halaman: koneksi terenkripsi, penyisipan skrip asing, clickjacking, isolasi penyimpanan, dan permintaan keluar. Semua berjalan di peramban Anda, tanpa mengirim data ke mana pun.</p>
+        <p style="font-size:.78rem;color:var(--txt2);line-height:1.65">Dasbor tampil bersih tanpa panel radar. Seluruh kontrol pencegahan pintasan (<b>CTRL+U</b>, <b>F12</b>, <b>CTRL+SHIFT+I</b>, dll.), proteksi DOM, dan animasi peringatan HUD dikendalikan di sini.</p>
         <div class="flex gap-2 flex-wrap mt-2">
           <button class="btn btn-sm btn-p" onclick="secScan(true)">${ico("refresh",12)} Pindai Ulang</button>
+          <button class="btn btn-sm ah-danger-btn" onclick="ahTriggerAlert('CTRL + U','Lihat Kode Sumber (Demo)','HIGH',true)">${ico("shield",12)} Tes Animasi HUD</button>
           <button class="btn btn-sm btn-cy" onclick="secCopyReport()">${ico("copy",12)} Salin Laporan</button>
           <button class="btn btn-sm" onclick="secLock()">${ico("lock",12)} Kunci Sesi</button>
           <button class="btn btn-sm" onclick="secToggleAutoLock()">${ico("clock",12)} Auto-Lock: ${secState.autoLock ? "AKTIF" : "MATI"}</button>
-          <button class="btn btn-sm" style="border-color:rgba(244,63,94,.5);color:#fda4af" onclick="secWipe()">${ico("trash",12)} Hapus Jejak</button>
+          <button class="btn btn-sm ah-danger-btn" onclick="secWipe()">${ico("trash",12)} Hapus Jejak</button>
         </div>
       </div>
     </div>
-    <div class="sec-head"><h2>${ico("radar",16)} Hasil Pemantauan</h2><div class="rule"></div>
+    <div class="sec-head"><h2>${ico("shield",16)} Saklar Modul Anti-Hacker</h2><div class="rule"></div></div>
+    <div class="ah-toggles">${tgls.map(([k, lb, ds]) => `
+      <div class="ah-tgl" onclick="ahToggleCfg('${k}')" role="switch" aria-checked="${!!secState.cfg[k]}" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();ahToggleCfg('${k}')}">
+        <div><b>${esc(lb)}</b><span>${esc(ds)}</span></div>
+        <div class="ah-sw ${secState.cfg[k] ? "on" : ""}"></div>
+      </div>`).join("")}
+    </div>
+    <div class="card" style="margin:12px 0">
+      <div class="font-tech" style="font-size:.72rem;font-weight:800">VEKTOR YANG DILINDUNGI</div>
+      <div class="ah-matrix">${keys.map(k => `<span class="ah-key">${esc(k)}</span>`).join("")}</div>
+      <p style="font-size:.64rem;color:var(--txt3);margin-top:8px">*Pintasan <code>Ctrl+C/X/A</code> tetap aktif di kolom input/pencarian. <code>Ctrl+K</code> tetap aktif untuk Pencarian Global.</p>
+    </div>
+    <div class="sec-head"><h2>${ico("shield",16)} Hasil Pemantauan</h2><div class="rule"></div>
       <span class="badge b-cy font-mono">${secState.lastScan ? secState.lastScan.toTimeString().slice(0, 8) : "belum"}</span>
     </div>
     <div>${rows}</div>
-    <div class="grid g2 gap-3">
+    <div class="grid g2 gap-3" style="margin-top:12px">
       <div class="card">
-        <div class="font-tech" style="font-size:.72rem;font-weight:800;margin-bottom:8px">DOMAIN YANG DIHUBUNGI</div>
-        ${hosts.length ? hosts.map(h => `<div class="sec-log-line"><span style="color:var(--cy2)">${esc(h)}</span><span style="margin-left:auto;color:var(--txt3)">${secState.hosts[h]}×</span></div>`).join("") : `<p style="font-size:.74rem;color:var(--txt3)">Belum ada permintaan keluar.</p>`}
+        <div class="font-tech" style="font-size:.72rem;font-weight:800;margin-bottom:8px">RIWAYAT BLOKIR ANTI-HACKER</div>
+        <div style="max-height:220px;overflow:auto">${blockedRows}</div>
       </div>
       <div class="card">
-        <div class="font-tech" style="font-size:.72rem;font-weight:800;margin-bottom:8px">LOG AKTIVITAS KEAMANAN</div>
-        <div style="max-height:230px;overflow:auto">${logs}</div>
+        <div class="font-tech" style="font-size:.72rem;font-weight:800;margin-bottom:8px">LOG AKTIVITAS &amp; DOMAIN (${hosts.length})</div>
+        <div style="max-height:220px;overflow:auto">${logs}</div>
       </div>
     </div>
-    <p style="font-size:.66rem;color:var(--txt3);line-height:1.6;margin-top:12px">Catatan: HUD ini memantau sesi halaman di peramban Anda, bukan antivirus sistem. Tidak ada perekaman tombol, kata sandi, atau pengiriman data pribadi ke server.</p>`;
+    <p style="font-size:.66rem;color:var(--txt3);line-height:1.6;margin-top:12px">Catatan teknis: proteksi pintasan/klik kanan berjalan di sisi peramban sebagai pencegahan antarmuka (deterrence), bukan pengunci kode mutlak terhadap akses langsung seperti <code>view-source:</code> atau menu peramban.</p>`;
 }
 function renderSecurity() {
   if (!secState.report.length) secScan(false);
   return `<section class="tab-pane" id="secTabRoot">
-    <div class="sec-head"><h2>${ico("shield",16)} HUD Pencegahan Anti-Hacker</h2><div class="rule"></div></div>
+    <div class="sec-head"><h2>${ico("shield",16)} Anti-Hacker &amp; HUD Keamanan</h2><div class="rule"></div></div>
     <div id="secTabBody">${secTabBodyHtml()}</div>
   </section>`;
 }
 function secCopyReport() {
-  const lines = ["LAPORAN HUD KEAMANAN · ASMAUL HUSNA PRO v1.3", "Waktu: " + new Date().toLocaleString("id-ID"), "Skor: " + secState.score + "/100", ""];
+  const lines = ["LAPORAN ANTI-HACKER HUD · ASMAUL HUSNA PRO v1.4", "Waktu: " + new Date().toLocaleString("id-ID"), "Skor: " + secState.score + "/100", "Total Diblokir: " + secState.totalBlocked, ""];
   secState.report.forEach(r => lines.push((r.ok ? "[AMAN]    " : "[PERIKSA] ") + r.label + " — " + r.detail));
-  lines.push("", "Log terakhir:");
-  secState.logs.slice(0, 10).forEach(l => lines.push("  " + l.t.toTimeString().slice(0, 8) + "  " + l.msg));
+  lines.push("", "Blokir terakhir:");
+  secState.blocked.slice(0, 10).forEach(b => lines.push("  " + b.t.toTimeString().slice(0, 8) + " [" + b.key + "] " + b.reason));
   copyText(lines.join("\n"));
 }
 function secLock() {
   secState.locked = true;
-  const ov = document.getElementById("secLockOv");
-  if (ov) ov.classList.add("on");
+  const ov = document.getElementById("secLockOv"); if (ov) ov.classList.add("on");
   document.body.style.overflow = "hidden";
   secLog("Sesi dikunci", "info");
 }
 function secUnlock() {
   secState.locked = false;
-  const ov = document.getElementById("secLockOv");
-  if (ov) ov.classList.remove("on");
+  const ov = document.getElementById("secLockOv"); if (ov) ov.classList.remove("on");
   document.body.style.overflow = "";
   secState.lastAct = Date.now();
   secLog("Sesi dibuka kembali", "info");
@@ -4771,6 +5063,82 @@ function secWipe() {
   toast("Jejak lokal dihapus. Memuat ulang…", "ok");
   setTimeout(() => location.reload(), 900);
 }
+function secBindAntiHacker() {
+  if (secState.ahBound) return;
+  secState.ahBound = true;
+  document.addEventListener("keydown", e => {
+    const ov = document.getElementById("ahShieldOv");
+    if (e.key === "Escape" && ov?.classList.contains("on")) {
+      e.preventDefault(); e.stopPropagation(); ahCloseAlert(); return;
+    }
+    const t = e.target;
+    const typing = ["INPUT","TEXTAREA","SELECT"].includes(t?.tagName) || !!t?.isContentEditable;
+    const k = (e.key || "").toLowerCase();
+    const mod = e.ctrlKey || e.metaKey;
+
+    // Izinkan Ctrl+K / Cmd+K untuk Pencarian Global aplikasi
+    if (mod && !e.shiftKey && !e.altKey && k === "k") return;
+
+    if (secState.cfg.blockShortcuts) {
+      if (e.key === "F12") { e.preventDefault(); e.stopPropagation(); ahTriggerAlert("F12", "DevTools Browser", "HIGH"); return; }
+      if (mod && k === "u") { e.preventDefault(); e.stopPropagation(); ahTriggerAlert("CTRL + U", "Lihat Kode Sumber", "HIGH"); return; }
+      if (mod && e.shiftKey && ["i","j","k","c","e","m","u"].includes(k)) {
+        const map = { i:"Inspect Element", j:"Konsol JavaScript", k:"Konsol Web", c:"Pemilih Elemen DOM", e:"Monitor Jaringan", m:"Mode Inspeksi Responsif", u:"Lihat Kode Sumber" };
+        e.preventDefault(); e.stopPropagation(); ahTriggerAlert("CTRL + SHIFT + " + k.toUpperCase(), map[k], "HIGH"); return;
+      }
+      if (mod && e.altKey && ["i","j","c","u"].includes(k)) {
+        e.preventDefault(); e.stopPropagation(); ahTriggerAlert("CMD + OPT + " + k.toUpperCase(), "Inspeksi / Kode Sumber macOS", "HIGH"); return;
+      }
+      if (e.key === "ContextMenu" || (e.shiftKey && e.key === "F10")) {
+        if (!typing) { e.preventDefault(); e.stopPropagation(); ahTriggerAlert("SHIFT + F10", "Menu Konteks Keyboard", "MED"); return; }
+      }
+      if (mod && k === "s") { e.preventDefault(); e.stopPropagation(); ahTriggerAlert("CTRL + S", "Simpan Halaman / Kode", "MED"); return; }
+      if (mod && k === "p") { e.preventDefault(); e.stopPropagation(); ahTriggerAlert("CTRL + P", "Cetak / Ekspor PDF Halaman", "MED"); return; }
+      if (e.key === "PrintScreen") {
+        e.preventDefault(); e.stopPropagation();
+        secState.lastPrtSc = Date.now();
+        ahTriggerAlert("PRINT SCREEN", "Tangkap Layar Dilindungi", "MED");
+        return;
+      }
+    }
+    if (secState.cfg.blockCopy && !typing && mod && !e.shiftKey && !e.altKey && ["c","x","a"].includes(k)) {
+      const map = { c:"Salin Konten Dilindungi", x:"Potong Konten Dilindungi", a:"Pilih Semua Konten" };
+      e.preventDefault(); e.stopPropagation(); ahTriggerAlert("CTRL + " + k.toUpperCase(), map[k], "LOW");
+    }
+  }, true);
+
+  document.addEventListener("keyup", e => {
+    if (secState.cfg.blockShortcuts && e.key === "PrintScreen" && Date.now() - secState.lastPrtSc > 400) {
+      secState.lastPrtSc = Date.now();
+      ahTriggerAlert("PRINT SCREEN", "Tangkap Layar Dilindungi", "MED");
+    }
+  }, true);
+
+  document.addEventListener("contextmenu", e => {
+    if (!secState.cfg.blockContext) return;
+    const t = e.target;
+    if (["INPUT","TEXTAREA","SELECT"].includes(t?.tagName) || t?.isContentEditable) return;
+    e.preventDefault();
+    ahTriggerAlert("KLIK KANAN", "Menu Konteks Dinonaktifkan", "MED");
+  }, true);
+
+  ["copy","cut"].forEach(ev => document.addEventListener(ev, e => {
+    if (!secState.cfg.blockCopy || secState.allowCopyBypass) return;
+    const t = e.target;
+    if (["INPUT","TEXTAREA","SELECT"].includes(t?.tagName) || t?.isContentEditable) return;
+    e.preventDefault();
+    ahTriggerAlert(ev === "copy" ? "SALIN" : "POTONG", "Clipboard Konten Dilindungi", "LOW");
+  }, true));
+
+  document.addEventListener("dragstart", e => {
+    if (!secState.cfg.blockDrag) return;
+    const el = e.target;
+    if (el instanceof Element && (["IMG","SVG","CANVAS"].includes(el.tagName) || el.closest(".dial-wrap,.rot-box"))) {
+      e.preventDefault();
+      ahTriggerAlert("SERET ELEMEN", "Unduh Aset Visual Dicegah", "LOW");
+    }
+  }, true);
+}
 function secStart() {
   try {
     const _f = window.fetch.bind(window);
@@ -4783,10 +5151,10 @@ function secStart() {
     const obs = new MutationObserver(muts => muts.forEach(m => m.addedNodes.forEach(node => {
       if (!(node instanceof Element)) return;
       if (node.dataset && node.dataset.secOk) return;
-      if (node.closest && (node.closest("#mpYtHost") || node.closest("#secLockOv"))) return;
+      if (node.closest && (node.closest("#mpYtHost") || node.closest("#secLockOv") || node.closest("#ahShieldOv"))) return;
       const tag = node.tagName;
       if (tag === "SCRIPT") { if (node.src && secHostOk(node.src)) return; secBlock(node, "Skrip"); }
-      else if (tag === "IFRAME") { if (secHostOk(node.src || "")) return; secBlock(node, "Iframe"); }
+      else if (tag === "IFRAME") { if (node.src && secHostOk(node.src)) return; secBlock(node, "Iframe"); }
       else if (tag === "OBJECT" || tag === "EMBED") secBlock(node, "Objek aktif");
     })));
     obs.observe(document.documentElement, { childList: true, subtree: true });
@@ -4796,20 +5164,33 @@ function secStart() {
       <div class="sec-lock-card">
         <div style="font-size:2rem;margin-bottom:6px">🔒</div>
         <h3>SESI TERKUNCI</h3>
-        <p>HUD Keamanan mengunci tampilan aplikasi. Semua data tetap aman di perangkat ini dan tidak ada proses yang berjalan di latar belakang.</p>
+        <p>Perisai Keamanan mengunci tampilan aplikasi. Semua data tetap aman di perangkat ini dan tidak ada proses yang berjalan di latar belakang.</p>
         <button class="btn btn-p" style="width:100%" onclick="secUnlock()">Buka Kunci</button>
       </div>
     </div>`);
   }
+  ahApplyBodyClass();
+  secBindAntiHacker();
+  try {
+    console.log("%c⚠ BERHENTI! PERISAI ANTI-HACKER AKTIF", "color:#fb7185;font-size:20px;font-weight:900;");
+    console.log("%cJangan menempelkan skrip tak dikenal di konsol ini. — Asmaul Husna Pro v1.4", "color:#67e8f9;font-size:12px;");
+  } catch (e) {}
   ["pointerdown", "keydown", "touchstart"].forEach(ev => window.addEventListener(ev, () => { secState.lastAct = Date.now(); }, { passive: true }));
   if (secState.idle) clearInterval(secState.idle);
   secState.idle = setInterval(() => {
     if (secState.autoLock && !secState.locked && Date.now() - secState.lastAct > 600000) secLock();
-    if (!document.getElementById("secHudRoot") && state.tab !== "security") return;
-    if (state.tab === "dash") secPaint();
-  }, 15000);
+    if (secState.cfg.detectDevtools && window.innerWidth > 640) {
+      const open = (window.outerWidth - window.innerWidth > 180) || (window.outerHeight - window.innerHeight > 220);
+      const now = Date.now();
+      if (open && !secState.devtoolsOpen && now - secState.lastDevtoolsAlert > 30000) {
+        secState.lastDevtoolsAlert = now;
+        ahTriggerAlert("DEVTOOLS", "Alat Inspeksi Peramban Terbuka", "HIGH");
+      }
+      secState.devtoolsOpen = open;
+    }
+  }, 2500);
   secScan(false);
-  secLog("HUD pencegahan anti-hacker diaktifkan", "info");
+  secLog("Perisai anti-hacker v1.4 diaktifkan", "info");
 }
 
 // ---------- 6. HELP, CREATOR PROFILE & 97 MY APLIKASI MODALS ----------
@@ -4832,8 +5213,8 @@ function openHelp(sub = "cepat") {
       <p><b>Jadwal Sholat:</b> Dihitung astronomis menggunakan deklinasi surya &amp; equation of time (Subuh 20°, Isya 18°, Ashar bayangan 1× + ihtiyat 2 menit) untuk 13 kota Indonesia &amp; Haramain.</p>
       <p><b>Arah Kiblat:</b> Rumus trigonometri bola lingkaran besar (Great Circle) menuju koordinat Ka'bah (21.4225° LU, 39.8262° BT).</p>
     </div>`,
-    shortcut:`<div class="grid g2">${[["Ctrl+K / /","Pencarian Global"],["Alt + 1..9","Pindah Tab 01–09"],["C","Buka Chatbot AI Visual"],["V","Buka Asisten Suara Siri"],["S","Screensaver 3D Bumi"],["H","Buka Help System"],["F","Layar Penuh"],["Spasi","Hitung Tasbih (di Tab Tasbih)"],["Esc","Tutup Modal / Overlay"]].map(([k,v]) =>
-      `<div class="sub-card flex justify-between items-center"><kbd class="font-mono" style="padding:2px 7px;border:1px solid var(--border2);border-radius:6px;font-size:.72rem;color:var(--cy2)">${k}</kbd><span style="font-size:.78rem;color:var(--txt2)">${v}</span></div>`).join("")}</div>`,
+    shortcut:`<div class="grid g2">${[["Ctrl+K / /","Pencarian Global"],["Alt + 1..9","Pindah Tab 01–09"],["C","Buka Chatbot AI Visual"],["V","Buka Asisten Suara Siri"],["S","Screensaver 3D Bumi"],["H","Buka Help System"],["F","Layar Penuh"],["Spasi","Hitung Tasbih (di Tab Tasbih)"],["Esc","Tutup Modal / Peringatan HUD"]].map(([k,v]) =>
+      `<div class="sub-card flex justify-between items-center"><kbd class="font-mono" style="padding:2px 7px;border:1px solid var(--border2);border-radius:6px;font-size:.72rem;color:var(--cy2)">${k}</kbd><span style="font-size:.78rem;color:var(--txt2)">${v}</span></div>`).join("")}</div><p style="font-size:.72rem;color:var(--txt3);margin-top:10px;line-height:1.55">Pintasan inspeksi seperti <code>Ctrl+U</code>, <code>F12</code>, <code>Ctrl+Shift+I/J/K/C/E/M/U</code>, <code>Ctrl+S/P</code>, <code>PrintScreen</code>, dan klik kanan dijaga oleh <b>Perisai Anti-Hacker</b> (atur di tab <b>09 Anti-Hacker HUD</b>).</p>`,
     etika:`<p style="font-size:.84rem;color:var(--txt2);line-height:1.75">Aplikasi ini disusun untuk <b>edukasi, tadabbur, hafalan, dan ketenangan spiritual</b>. Penggunaan Asmaul Husna hendaknya dilandasi tauhid, ketulusan doa (QS. Al-A'raf: 180), dan ikhtiar yang baik—bukan untuk tujuan ramalan atau klaim magis tanpa dalil. Jadwal sholat bersifat perhitungan astronomis praktis; untuk keperluan resmi ibadah tetap rujuk jadwal Kemenag RI / masjid setempat.</p>`
   };
   openModal(`<span>Panduan &amp; Help System</span>`, `<div class="chips mb-3">${tabs.map(([k,l]) => `<button class="chip${k===sub?' on':''}" onclick="openHelp('${k}')">${l}</button>`).join("")}</div>${body[sub]}`);
@@ -4908,11 +5289,14 @@ document.addEventListener("keydown", e => {
   if (e.code === "Space" && state.tab === "tasbih" && !$("#ssOv").classList.contains("on")) { e.preventDefault(); tasbihTap(); return; }
   if (e.altKey && /^[1-9]$/.test(e.key)) { e.preventDefault(); switchTab(NAV_TABS[+e.key-1].id); return; }
   if (e.key === "/") { e.preventDefault(); openSearch(); }
-  else if (e.key.toLowerCase() === "c") toggleChat();
-  else if (e.key.toLowerCase() === "v") toggleVoicePanel();
-  else if (e.key.toLowerCase() === "s") openScreensaver();
-  else if (e.key.toLowerCase() === "h") openHelp();
-  else if (e.key.toLowerCase() === "f") toggleFullscreen();
+  else if (!e.ctrlKey && !e.metaKey && !e.altKey) {
+    const lk = e.key.toLowerCase();
+    if (lk === "c") toggleChat();
+    else if (lk === "v") toggleVoicePanel();
+    else if (lk === "s") openScreensaver();
+    else if (lk === "h") openHelp();
+    else if (lk === "f") toggleFullscreen();
+  }
 });
 
 (function init() {
