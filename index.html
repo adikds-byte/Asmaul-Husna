@@ -15,11 +15,11 @@
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700;800&family=Orbitron:wght@600;700;800;900&display=swap" rel="stylesheet">
 <style>
 /* =====================================================================
-   ASMAUL HUSNA PRO v1.0 — LUXURY FROSTED GLASSMORPHISM DESIGN SYSTEM
+   ASMAUL HUSNA PRO v1.3 — LUXURY FROSTED GLASSMORPHISM DESIGN SYSTEM
    Palette: Deep Sapphire Cosmos · Zamrud Emerald · Samudera Cyan · Emas
    ===================================================================== */
 :root {
-  --ts: 1.02;
+  --ts: 1.0;
   --ease: cubic-bezier(.22, 1, .36, 1);
   --bg-main: #020814;
   --bg-glass: rgba(8, 20, 40, .50);
@@ -1191,11 +1191,11 @@ html:not(.dark) .mp-item { background: rgba(248,250,252,.92); }
       </div>
     </div>
     <div class="mp-ctrl">
-      <button class="tool-btn icon-only" onclick="mpPrev()" title="Sebelumnya">${ico("prev",13)}</button>
-      <button class="btn btn-p" id="mpPlayBtn" style="border-radius:50%;width:46px;height:46px;padding:0" onclick="mpTogglePlay()">${ico("play",17)}</button>
-      <button class="tool-btn icon-only" onclick="mpNext()" title="Berikutnya">${ico("next",13)}</button>
-      <button class="tool-btn icon-only" id="mpShufBtn" onclick="mpToggleShuffle()" title="Acak">${ico("shuffle",13)}</button>
-      <button class="tool-btn icon-only" id="mpRepBtn" onclick="mpToggleRepeat()" title="Ulang">${ico("repeat",13)}</button>
+      <button class="tool-btn icon-only" onclick="mpPrev()" title="Sebelumnya"><svg class="ico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="19 20 9 12 19 4 19 20"/><line x1="5" y1="19" x2="5" y2="5"/></svg></button>
+      <button class="btn btn-p" id="mpPlayBtn" style="border-radius:50%;width:46px;height:46px;padding:0" onclick="mpTogglePlay()"><svg class="ico" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"/></svg></button>
+      <button class="tool-btn icon-only" onclick="mpNext()" title="Berikutnya"><svg class="ico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="5 4 15 12 5 20 5 4"/><line x1="19" y1="5" x2="19" y2="19"/></svg></button>
+      <button class="tool-btn icon-only" id="mpShufBtn" onclick="mpToggleShuffle()" title="Acak"><svg class="ico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/><line x1="4" y1="4" x2="9" y2="9"/></svg></button>
+      <button class="tool-btn icon-only" id="mpRepBtn" onclick="mpToggleRepeat()" title="Ulang"><svg class="ico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg></button>
     </div>
     <div class="flex items-center gap-2">
       <span style="font-size:.72rem;color:var(--txt3)">Vol</span>
@@ -1204,8 +1204,8 @@ html:not(.dark) .mp-item { background: rgba(248,250,252,.92); }
     </div>
     <div class="mp-add">
       <input id="mpLinkInput" class="inp" placeholder="Tempel link YouTube: watch?v=… / youtu.be/… / playlist" onkeydown="if(event.key==='Enter')mpAddLink()">
-      <button class="btn btn-cy btn-sm" onclick="mpAddLink()">${ico("plus",13)} Tambah</button>
-      <button class="btn btn-sm" onclick="document.getElementById('mpFileInput').click()">${ico("upload",13)} File</button>
+      <button class="btn btn-cy btn-sm" onclick="mpAddLink()"><svg class="ico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg> Tambah</button>
+      <button class="btn btn-sm" onclick="document.getElementById('mpFileInput').click()"><svg class="ico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/></svg> File</button>
       <input id="mpFileInput" type="file" accept="audio/*" multiple hidden onchange="mpAddFiles(this.files)">
     </div>
     <div class="mp-listhead">
@@ -1217,7 +1217,7 @@ html:not(.dark) .mp-item { background: rgba(248,250,252,.92); }
   </div>
 </div>
 
-<!-- ==================== GLOBAL SEARCH OVERLAY ====================<!-- ==================== GLOBAL SEARCH OVERLAY ==================== -->
+<!-- ==================== GLOBAL SEARCH OVERLAY ==================== -->
 <div id="searchOverlay" onclick="if(event.target===this)closeSearch()">
   <div class="sr-box">
     <div class="flex items-center gap-2" style="padding:12px 16px;border-bottom:1px solid var(--glass-line)">
@@ -2221,7 +2221,7 @@ const EarthEngine = (() => {
 
 
 /* =====================================================================
-   ASMAUL HUSNA PRO v1.0 — CORE ENGINE & 8 INTERACTIVE MODULES
+   ASMAUL HUSNA PRO v1.3 — CORE ENGINE & 9 INTERACTIVE MODULES
    ===================================================================== */
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
@@ -2274,7 +2274,6 @@ const ICONS = {
   upload:'<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/>',
   trash:'<polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6M10 11v6M14 11v6"/>',
   clock:'<circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>',
-  shield:'<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>',
   layers:'<polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/>',
   ext:'<path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/>'
 };
@@ -2987,7 +2986,7 @@ function renderTasbih() {
     <div class="flex-col gap-3">
       <div class="card">
         <div class="sec-head" style="margin:0 0 10px"><h2>${ico("sparkles",15)} Pilih Asmaul Husna / Dzikir</h2><div class="rule"></div></div>
-        <select class="inp mb-3" onchange="state.tasbih.asmaN=+this.value;state.tasbih.modeLabel=ASMA_LIST.find(x=>x.n===+this.value).lat;state.tasbih.count=0;renderActiveTab()">
+        <select class="inp mb-3" onchange="state.tasbih.asmaN=+this.value;state.tasbih.modeLabel=(ASMA_LIST.find(x=>x.n===+this.value)?.lat||'Dzikir');state.tasbih.count=0;renderActiveTab()">
           ${ASMA_LIST.map(x => `<option value="${x.n}" ${x.n===state.tasbih.asmaN?'selected':''}>#${x.n} ${esc(x.lat)} — ${esc(x.id)}</option>`).join("")}
         </select>
         <div class="flex gap-2 flex-wrap">
@@ -3306,11 +3305,11 @@ function exportWordReport() {
     `<tr><td>${a.n}</td><td dir="rtl" style="font-size:18px;font-family:'Traditional Arabic',serif">${a.ar}</td><td><b>${esc(a.lat)}</b></td><td>${esc(a.id)}</td><td>${esc(a.dalil)}</td></tr>`).join("");
   const html = `<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word"><head><meta charset="utf-8"><title>Laporan Asmaul Husna Pro</title>
   <style>body{font-family:Segoe UI,Arial,sans-serif;padding:24px}h1{color:#065f46}table{border-collapse:collapse;width:100%;margin-top:12px}th,td{border:1px solid #cbd5e1;padding:7px;font-size:12px}th{background:#d1fae5;color:#064e3b}</style></head><body>
-  <h1>LAPORAN SPIRITUAL — ASMAUL HUSNA PRO v1.0</h1>
+  <h1>LAPORAN SPIRITUAL — ASMAUL HUSNA PRO v1.3</h1>
   <p><b>Tanggal:</b> ${esc(c.masehiStr)} / ${esc(c.hijriStr)}<br><b>Progres Hafalan:</b> ${state.hafal.length}/99 Nama · <b>Total Dzikir:</b> ${state.dzikirTotal} · <b>XP:</b> ${state.xp} · <b>Favorit:</b> ${favAsma.length} Asmaul Husna</p>
   <h2>Daftar Hafalan (${hafalAsma.length ? "Sudah Dihafal" : "Contoh 15 Pertama"})</h2>
   <table><thead><tr><th>No</th><th>Arab</th><th>Transliterasi</th><th>Arti Indonesia</th><th>Dalil</th></tr></thead><tbody>${rows}</tbody></table>
-  <p style="margin-top:18px;font-size:11px;color:#64748b">Diekspor dari Asmaul Husna Pro v1.0 — Dibangun oleh Ir. Mohamad Hartadi (Adi)</p></body></html>`;
+  <p style="margin-top:18px;font-size:11px;color:#64748b">Diekspor dari Asmaul Husna Pro v1.3 — Dibangun oleh Ir. Mohamad Hartadi (Adi)</p></body></html>`;
   downloadBlob(html, `Laporan_Asmaul_Husna_${c.y}${pad2(c.m+1)}${pad2(c.d)}.doc`, "application/msword;charset=utf-8");
   toast("Laporan Word (.doc) berhasil diunduh!", "ok");
 }
@@ -3321,7 +3320,7 @@ function exportCsv() {
   toast("Data CSV 99 Asmaul Husna diunduh!", "ok");
 }
 function exportJsonBackup() {
-  const data = { app:"Asmaul Husna Pro v1.0", exported: new Date().toISOString(), favs: state.favs, hafal: state.hafal, dzikirTotal: state.dzikirTotal, dzikirLog: state.dzikirLog, xp: state.xp, cityId: state.cityId };
+  const data = { app:"Asmaul Husna Pro v1.3", exported: new Date().toISOString(), favs: state.favs, hafal: state.hafal, dzikirTotal: state.dzikirTotal, dzikirLog: state.dzikirLog, xp: state.xp, cityId: state.cityId };
   downloadBlob(JSON.stringify(data, null, 2), "Backup_Asmaul_Husna_Pro.json", "application/json");
   toast("Backup JSON berhasil diunduh!", "ok");
 }
@@ -3336,6 +3335,7 @@ function importJsonBackup(file) {
       if (typeof d.dzikirTotal === "number") { state.dzikirTotal = d.dzikirTotal; Store.set("ah_dz_total", d.dzikirTotal); }
       if (Array.isArray(d.dzikirLog)) { state.dzikirLog = d.dzikirLog; Store.set("ah_dz_log", d.dzikirLog); }
       if (typeof d.xp === "number") { state.xp = d.xp; Store.set("ah_xp", d.xp); }
+      if (typeof d.cityId === "string" && CITIES.some(c => c.id === d.cityId)) { state.cityId = d.cityId; Store.set("ah_city", d.cityId); }
       renderActiveTab(); toast("Backup berhasil dipulihkan!", "ok");
     } catch { toast("File JSON tidak valid", "err"); }
   };
@@ -4356,6 +4356,7 @@ function mpEnsureYT(cb) {
     const s = document.createElement("script");
     s.id = "ytApiScript"; s.dataset.secOk = "1";
     s.src = "https://www.youtube.com/iframe_api";
+    s.onerror = () => { mpYtPending = null; toast("Gagal memuat YouTube API (periksa koneksi internet).", "warn"); };
     document.head.appendChild(s);
   }
   window.onYouTubeIframeAPIReady = function () {
@@ -4402,7 +4403,7 @@ function mpPlayFile(it) {
   const au = $("#mpAudio"); if (!au) return;
   const go = blob => {
     if (!blob) { toast("Berkas tidak ditemukan, tambahkan ulang", "warn"); return; }
-    try { au.src = URL.createObjectURL(blob); au.volume = (+($("#mpVol") ? $("#mpVol").value : 55)) / 100; au.play(); mpPlaying = true; mpUi(); }
+    try { au.src = URL.createObjectURL(blob); au.volume = (+($("#mpVol") ? $("#mpVol").value : 55)) / 100; au.play().catch(() => { mpPlaying = false; mpUi(); toast("Klik tombol putar untuk mengizinkan audio.", "warn"); }); mpPlaying = true; mpUi(); }
     catch (e) { toast("Berkas tidak bisa diputar", "err"); }
   };
   if (mpBlobs[it.key]) return go(mpBlobs[it.key]);
@@ -4427,7 +4428,7 @@ function mpTogglePlay() {
   if (it.type === "ambient") { mpIdx = it.ai || 0; mpEnsureCtx(); mpPlaying = true; mpPlayNote(); mpUi(); return; }
   if (it.type === "yt") { if (mpYt && mpYt.playVideo) { mpYt.playVideo(); mpPlaying = true; mpUi(); } else mpPlay(mpCur); return; }
   const au = $("#mpAudio");
-  if (au && au.src) { au.play(); mpPlaying = true; mpUi(); return; }
+  if (au && au.src) { au.play().catch(() => { mpPlaying = false; mpUi(); toast("Klik tombol putar untuk mengizinkan audio.", "warn"); }); mpPlaying = true; mpUi(); return; }
   mpPlay(mpCur);
 }
 function mpAutoNext() {
@@ -4440,7 +4441,14 @@ function mpAutoNext() {
   if (mpRepeat === "all" && mpList.length) return mpPlay(0);
   mpStopAll(); mpUi();
 }
-function mpNext() { if (!mpList.length) return; mpPlay((mpCur + 1) % mpList.length); }
+function mpNext() {
+  if (!mpList.length) return;
+  if (mpShuffle && mpList.length > 1) {
+    let n = mpCur; while (n === mpCur) n = Math.floor(Math.random() * mpList.length);
+    mpPlay(n); return;
+  }
+  mpPlay((mpCur + 1) % mpList.length);
+}
 function mpPrev() {
   if (!mpList.length) return;
   const au = $("#mpAudio");
@@ -4684,7 +4692,7 @@ function secTabBodyHtml() {
   return `<div class="sec-hero">
       <div class="sec-ring-wrap">
         <svg viewBox="0 0 168 168"><circle cx="84" cy="84" r="70" fill="none" stroke="rgba(148,163,184,.18)" stroke-width="10"/>
-          <circle id="secRingArc" cx="84" cy="84" r="70" fill="none" stroke="${secScoreColor(secState.score)}" stroke-width="10" stroke-linecap="round" stroke-dasharray="0 440"/></svg>
+          <circle id="secRingArc" cx="84" cy="84" r="70" fill="none" stroke="${secScoreColor(secState.score)}" stroke-width="10" stroke-linecap="round" stroke-dasharray="${(2 * Math.PI * 70 * secState.score / 100).toFixed(1)} ${(2 * Math.PI * 70).toFixed(1)}"/></svg>
         <div class="sec-ring-txt"><b id="secBigScore">${secState.score}</b><span>SKOR KEAMANAN</span></div>
       </div>
       <div>
@@ -4727,7 +4735,7 @@ function renderSecurity() {
   </section>`;
 }
 function secCopyReport() {
-  const lines = ["LAPORAN HUD KEAMANAN · ASMAUL HUSNA PRO", "Waktu: " + new Date().toLocaleString("id-ID"), "Skor: " + secState.score + "/100", ""];
+  const lines = ["LAPORAN HUD KEAMANAN · ASMAUL HUSNA PRO v1.3", "Waktu: " + new Date().toLocaleString("id-ID"), "Skor: " + secState.score + "/100", ""];
   secState.report.forEach(r => lines.push((r.ok ? "[AMAN]    " : "[PERIKSA] ") + r.label + " — " + r.detail));
   lines.push("", "Log terakhir:");
   secState.logs.slice(0, 10).forEach(l => lines.push("  " + l.t.toTimeString().slice(0, 8) + "  " + l.msg));
@@ -4824,7 +4832,7 @@ function openHelp(sub = "cepat") {
       <p><b>Jadwal Sholat:</b> Dihitung astronomis menggunakan deklinasi surya &amp; equation of time (Subuh 20°, Isya 18°, Ashar bayangan 1× + ihtiyat 2 menit) untuk 13 kota Indonesia &amp; Haramain.</p>
       <p><b>Arah Kiblat:</b> Rumus trigonometri bola lingkaran besar (Great Circle) menuju koordinat Ka'bah (21.4225° LU, 39.8262° BT).</p>
     </div>`,
-    shortcut:`<div class="grid g2">${[["Ctrl+K / /","Pencarian Global"],["Alt + 1..8","Pindah Tab 01–08"],["C","Buka Chatbot AI Visual"],["V","Buka Asisten Suara Siri"],["S","Screensaver 3D Bumi"],["H","Buka Help System"],["F","Layar Penuh"],["Spasi","Hitung Tasbih (di Tab Tasbih)"],["Esc","Tutup Modal / Overlay"]].map(([k,v]) =>
+    shortcut:`<div class="grid g2">${[["Ctrl+K / /","Pencarian Global"],["Alt + 1..9","Pindah Tab 01–09"],["C","Buka Chatbot AI Visual"],["V","Buka Asisten Suara Siri"],["S","Screensaver 3D Bumi"],["H","Buka Help System"],["F","Layar Penuh"],["Spasi","Hitung Tasbih (di Tab Tasbih)"],["Esc","Tutup Modal / Overlay"]].map(([k,v]) =>
       `<div class="sub-card flex justify-between items-center"><kbd class="font-mono" style="padding:2px 7px;border:1px solid var(--border2);border-radius:6px;font-size:.72rem;color:var(--cy2)">${k}</kbd><span style="font-size:.78rem;color:var(--txt2)">${v}</span></div>`).join("")}</div>`,
     etika:`<p style="font-size:.84rem;color:var(--txt2);line-height:1.75">Aplikasi ini disusun untuk <b>edukasi, tadabbur, hafalan, dan ketenangan spiritual</b>. Penggunaan Asmaul Husna hendaknya dilandasi tauhid, ketulusan doa (QS. Al-A'raf: 180), dan ikhtiar yang baik—bukan untuk tujuan ramalan atau klaim magis tanpa dalil. Jadwal sholat bersifat perhitungan astronomis praktis; untuk keperluan resmi ibadah tetap rujuk jadwal Kemenag RI / masjid setempat.</p>`
   };
@@ -4895,10 +4903,10 @@ function runBootSequence() {
 document.addEventListener("keydown", e => {
   const typing = ["INPUT","TEXTAREA","SELECT"].includes(document.activeElement?.tagName);
   if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") { e.preventDefault(); openSearch(); return; }
-  if (e.key === "Escape") { closeSearch(); closeModal(); closeScreensaver(); $("#chatPanel")?.classList.remove("on"); $("#siriPanel")?.classList.remove("on"); $(".fab-dock")?.classList.remove("muted"); return; }
+  if (e.key === "Escape") { closeSearch(); closeModal(); closeScreensaver(); $("#chatPanel")?.classList.remove("on"); $("#siriPanel")?.classList.remove("on"); $("#mpPanel")?.classList.remove("on"); $(".fab-dock")?.classList.remove("muted"); return; }
   if (typing) return;
   if (e.code === "Space" && state.tab === "tasbih" && !$("#ssOv").classList.contains("on")) { e.preventDefault(); tasbihTap(); return; }
-  if (e.altKey && /^[1-8]$/.test(e.key)) { e.preventDefault(); switchTab(NAV_TABS[+e.key-1].id); return; }
+  if (e.altKey && /^[1-9]$/.test(e.key)) { e.preventDefault(); switchTab(NAV_TABS[+e.key-1].id); return; }
   if (e.key === "/") { e.preventDefault(); openSearch(); }
   else if (e.key.toLowerCase() === "c") toggleChat();
   else if (e.key.toLowerCase() === "v") toggleVoicePanel();
