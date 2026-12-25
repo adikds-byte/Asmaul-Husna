@@ -2,8 +2,12 @@
 <html lang="id" class="dark" data-theme="dark">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ASMAUL HUSNA PRO v1.0 — 99 Nama Allah, 3D Bumi Nyata, AI Visual &amp; Suara Siri</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#020814">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>ASMAUL HUSNA PRO v1.2 — 99 Nama Allah, 3D Bumi Nyata NASA, AI Visual &amp; Suara Siri</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23041428'/%3E%3Cpath d='M36 16a16 16 0 1 0 10 28 13 13 0 1 1-10-28z' fill='%23fbbf24'/%3E%3Ccircle cx='44' cy='20' r='3.5' fill='%2334d399'/%3E%3C/svg%3E">
 <meta name="description" content="Aplikasi modern efek glass 99 Asmaul Husna lengkap dengan loading &amp; background 3D Bumi Nyata waktu Masehi–Hijriyah, Screensaver Motivasi &amp; Doa, Tasbih Digital, Kuis Hafalan, Jadwal Sholat, Chatbot AI Visual dengan link Wikipedia/Google/AI, dan Animasi Suara Siri.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -643,6 +647,149 @@ html:not(.dark) #pageFoot { background: rgba(255,255,255,.78); }
 
 #asmaCatChips { flex-wrap: wrap; overflow-x: visible; }
 
+/* =====================================================================
+   v1.2 · REAL-EARTH UI + SMART CHAT + MOBILE PROFESSIONAL POLISH
+   ===================================================================== */
+img { max-width: 100%; height: auto; }
+.card, .hero-box, .sub-card, .kpi, .ai-in, .ai-card, .asma-card, .fc-face, .neon-box { min-width: 0; }
+.ai-prose, .ai-ul li, .msg-u, .ai-title, .kpi-v, .ai-saran, .ai-kes, .link-src { overflow-wrap: anywhere; word-break: break-word; }
+
+/* --- chat: real image media, suggestion chips, engine label --- */
+.ai-media { position: relative; border-radius: 12px; overflow: hidden; background: #040c1c; border: 1px solid rgba(148,163,184,.30); }
+.ai-media img { width: 100%; display: block; max-height: 250px; object-fit: cover; }
+.ai-media-cap {
+  position: absolute; inset: auto 0 0 0; padding: 16px 9px 6px; font-size: .6rem; font-weight: 700;
+  color: #e2e8f0; background: linear-gradient(180deg, transparent, rgba(2,8,20,.94)); letter-spacing: .02em;
+}
+.ai-sugg { display: flex; gap: 5px; flex-wrap: wrap; margin-top: 6px; }
+.ai-sugg button {
+  font-size: .66rem; font-weight: 700; padding: 5px 10px; border-radius: 99px;
+  border: 1px solid rgba(34,211,238,.42); background: rgba(34,211,238,.10); color: #a5f3fc; transition: .18s;
+}
+.ai-sugg button:hover { border-color: var(--cy); color: #fff; transform: translateY(-1px); }
+.ai-src-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.ai-typing { display: inline-flex; align-items: center; gap: 6px; }
+.ai-typing i { width: 5px; height: 5px; border-radius: 50%; background: #67e8f9; animation: pulseDot 1s infinite; }
+.ai-typing i:nth-child(2) { animation-delay: .18s; }
+.ai-typing i:nth-child(3) { animation-delay: .36s; }
+.ai-cfg-row { display: flex; flex-direction: column; gap: 4px; margin-bottom: 9px; }
+.ai-cfg-row label { font-family: 'JetBrains Mono', monospace; font-size: .64rem; font-weight: 800; letter-spacing: .07em; color: var(--cy2); text-transform: uppercase; }
+.ai-cfg-note { font-size: .74rem; line-height: 1.6; color: var(--txt2); }
+
+/* never let form controls or section headers push the layout sideways */
+.inp { min-width: 0; max-width: 100%; }
+select.inp { max-width: 100%; text-overflow: ellipsis; }
+.sec-head { flex-wrap: wrap; }
+.sec-head h2 { min-width: 0; }
+
+@supports (height: 100dvh) {
+  #chatPanel { height: min(690px, calc(100dvh - 110px)); }
+}
+
+/* ---------------- tablet / phone ---------------- */
+@media (max-width: 820px) {
+  #pageHeader { padding: calc(6px + env(safe-area-inset-top, 0px)) 10px 6px; }
+  .hdr-inner { gap: 8px; flex-wrap: wrap; }
+  .brand-row { gap: 8px; }
+  .brand-orb { width: 34px; height: 34px; }
+  .brand-sub { font-size: .55rem; letter-spacing: .05em; max-width: 64vw; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  #hClockWrap { order: 3; width: 100%; align-items: center; padding: 5px 10px; gap: 0; }
+  #hClock { font-size: .86rem; }
+  #hDate, #hHijri { font-size: .6rem; }
+  .hdr-tools {
+    width: 100%; flex-wrap: nowrap; overflow-x: auto; padding-bottom: 2px;
+    scrollbar-width: none; -webkit-overflow-scrolling: touch;
+    -webkit-mask-image: linear-gradient(90deg, #000 92%, transparent 100%);
+    mask-image: linear-gradient(90deg, #000 92%, transparent 100%);
+  }
+  .hdr-tools::-webkit-scrollbar { display: none; }
+  .tool-btn { flex: none; height: 36px; }
+  .tool-btn.icon-only { width: 36px; }
+  .nav-bar { padding: 6px 10px; }
+  .nav-inner { gap: 6px; -webkit-overflow-scrolling: touch; scroll-snap-type: x proximity; }
+  .nb { padding: 8px 12px; font-size: .71rem; scroll-snap-align: start; }
+  .container-app { padding: 12px 11px calc(118px + env(safe-area-inset-bottom, 0px)); }
+  .grid { gap: 11px; }
+  .card, .hero-box, .neon-box { padding: 14px; border-radius: 18px; }
+  .hero-box { padding: 16px; }
+  .sec-head { margin: 16px 0 10px; gap: 8px; }
+  .sec-head h2 { font-size: .78rem; white-space: normal; }
+  .sec-head .rule { display: none; }
+  .sec-head select.inp { width: 100% !important; }
+  .kpi { padding: 12px 13px; }
+  .kpi-v { font-size: 1.06rem; }
+  .ai-src-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ai-act { min-width: 0; }
+  input, select, textarea, .inp, #chatInput { font-size: 16px !important; }
+
+  /* full-screen, app-like chat on phones */
+  #chatPanel {
+    inset: 0; width: auto; height: auto; max-height: none; border-radius: 0;
+    border-left: 0; border-right: 0; border-bottom: 0;
+  }
+  .chat-head { padding: calc(8px + env(safe-area-inset-top, 0px)) 12px 8px; }
+  .chat-head .font-tech { font-size: .78rem; }
+  .chat-msgs { padding: 10px 10px 4px; gap: 10px; }
+  .chat-inp-row { padding: 8px 8px calc(8px + env(safe-area-inset-bottom, 0px)); gap: 5px; }
+  .chat-chips { padding: 6px 10px; }
+  .msg-u { max-width: 90%; }
+
+  #siriPanel { left: 8px; right: 8px; bottom: calc(8px + env(safe-area-inset-bottom, 0px)); width: auto; }
+  #mpPanel { left: 8px; right: 8px; width: auto; bottom: calc(8px + env(safe-area-inset-bottom, 0px)); }
+  .fab-dock { right: 10px; bottom: calc(10px + env(safe-area-inset-bottom, 0px)); gap: 7px; }
+  .dock-btn { width: 44px; height: 44px; }
+  .siri-orb-btn { width: 50px; height: 50px; }
+  .fab-dock.muted { opacity: 0; pointer-events: none; transition: opacity .22s; }
+  .dock-tip { display: none !important; }
+
+  #ssOv { padding: calc(10px + env(safe-area-inset-top, 0px)) 11px calc(14px + env(safe-area-inset-bottom, 0px)); }
+  #ssClock { font-size: clamp(2.2rem, 13vw, 4.2rem); }
+  #ssQuoteCard { padding: 14px; border-radius: 18px; margin-top: 12px; }
+  #ssQuoteArab { font-size: clamp(1.25rem, 6vw, 1.7rem) !important; }
+
+  .modal-back, #searchOverlay { padding: 8px; align-items: flex-end; }
+  .modal-box, .sr-box { max-height: 92vh; border-radius: 18px; }
+  .tbl { font-size: .72rem; }
+  .cal-grid { gap: 4px; }
+  #pageFoot { padding: 16px 12px calc(96px + env(safe-area-inset-bottom, 0px)); }
+  .boot-clock-pill { padding: 6px 12px; gap: 7px; }
+  .boot-title { letter-spacing: .08em; }
+
+  /* keep glass text readable above the live 3D globe */
+  #bgVignette {
+    background:
+      radial-gradient(circle at 82% 14%, rgba(34,211,238,.08), transparent 42%),
+      radial-gradient(circle at 14% 86%, rgba(16,185,129,.09), transparent 44%),
+      linear-gradient(180deg, rgba(2,8,20,.40) 0%, rgba(2,8,20,.66) 100%);
+  }
+  html:not(.dark) #bgVignette { background: linear-gradient(180deg, rgba(230,240,247,.60), rgba(230,240,247,.80)); }
+}
+
+@media (max-width: 430px) {
+  html { font-size: calc(15.5px * var(--ts)); }
+  .brand-title { font-size: .8rem; letter-spacing: .04em; }
+  .brand-sub { display: none; }
+  .badge { font-size: .6rem; padding: 3px 8px; }
+  .btn { padding: 9px 11px; font-size: .73rem; }
+  .ai-title { font-size: .8rem; }
+  .ai-prose, .ai-ul { font-size: .76rem; }
+  .ai-src-grid .link-src { font-size: .58rem; padding: 6px 3px; }
+  .chip { font-size: .68rem; padding: 5px 10px; }
+  .dial-wrap { width: min(268px, 86vw); }
+  .ai-media img { max-height: 190px; }
+}
+
+@media (max-height: 520px) and (orientation: landscape) {
+  #bootGlobeBox { width: min(180px, 44vh); }
+  #ssClock { font-size: clamp(1.5rem, 7vh, 2.4rem); }
+  #ssQuoteCard { margin-top: 8px; padding: 10px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ai-card, .boot-ring, .boot-ring2, .boot-ring3, .dial-rot, .dial-rot2,
+  .siri-orb-btn, .ai-vbox::after, .mp-eq.playing i { animation: none !important; }
+}
+
 </style>
 </head>
 <body>
@@ -739,7 +886,7 @@ html:not(.dark) #pageFoot { background: rgba(255,255,255,.78); }
         </svg>
         <div style="min-width:0">
           <div class="brand-title">ASMAUL HUSNA PRO</div>
-          <div class="brand-sub">99 NAMA · 3D EARTH · HIJRIYAH · AI &amp; SIRI v1.0</div>
+          <div class="brand-sub">99 NAMA · 3D EARTH NASA · HIJRIYAH · AI &amp; SIRI v1.2</div>
         </div>
       </div>
 
@@ -775,7 +922,7 @@ html:not(.dark) #pageFoot { background: rgba(255,255,255,.78); }
 
   <footer id="pageFoot">
     <div style="max-width:1100px;margin:0 auto;display:flex;flex-direction:column;gap:6px;align-items:center">
-      <div><strong style="color:var(--em2)">ASMAUL HUSNA PRO v1.0</strong> — Dibangun oleh <strong>Ir. Mohamad Hartadi (Adi)</strong> · Kudus, Jawa Tengah</div>
+      <div><strong style="color:var(--em2)">ASMAUL HUSNA PRO v1.2</strong> — Dibangun oleh <strong>Ir. Mohamad Hartadi (Adi)</strong> · Kudus, Jawa Tengah</div>
       <div class="flex gap-3 flex-wrap justify-center">
         <a href="https://adikds-byte.github.io/My-Profil/" target="_blank" rel="noopener">My Profil</a>
         <a href="https://newbieonline7.blogspot.com/" target="_blank" rel="noopener">Blog Newbie Online</a>
@@ -837,9 +984,10 @@ html:not(.dark) #pageFoot { background: rgba(255,255,255,.78); }
   <div class="chat-head">
     <div>
       <div class="font-tech" style="font-size:.82rem;font-weight:900;letter-spacing:.06em">NOOR AI · VISUAL BOT</div>
-      <div class="font-mono" style="font-size:.6rem;color:#a5f3fc">Infografis SVG · Wikipedia · Google · Gemini · ChatGPT · Claude</div>
+      <div class="font-mono" id="aiEngineLbl" style="font-size:.6rem;color:#a5f3fc">MODE: ENSIKLOPEDIA · WIKIPEDIA · GOOGLE · AI</div>
     </div>
     <div class="flex gap-1">
+      <button class="tool-btn icon-only" style="width:28px;height:28px;background:rgba(2,8,20,.45)" onclick="openAiSettings()" title="Pengaturan Mesin AI">⚙</button>
       <button class="tool-btn icon-only" style="width:28px;height:28px;background:rgba(2,8,20,.45)" onclick="clearChat()" title="Bersihkan">↺</button>
       <button class="tool-btn icon-only" style="width:28px;height:28px;background:rgba(2,8,20,.45)" onclick="toggleChat(false)" title="Tutup">✕</button>
     </div>
@@ -848,7 +996,7 @@ html:not(.dark) #pageFoot { background: rgba(255,255,255,.78); }
   <div class="chat-chips" id="chatChips"></div>
   <div class="chat-inp-row">
     <button class="tool-btn icon-only cy" onclick="startChatVoice()" title="Input Suara">🎤</button>
-    <input id="chatInput" class="inp" style="padding:7px 11px;font-size:.78rem" placeholder="Tanya Ar-Razzaq, #30, sedang cemas, jadwal sholat…" onkeydown="if(event.key==='Enter')sendChat()">
+    <input id="chatInput" class="inp" style="padding:7px 11px;font-size:.78rem" placeholder="Tanya apa saja: Asmaul Husna, sains, sejarah, hitung…" onkeydown="if(event.key==='Enter')sendChat()">
     <button class="btn btn-p btn-sm" onclick="sendChat()">Kirim</button>
   </div>
 </section>
@@ -1534,9 +1682,51 @@ const EarthEngine = (() => {
     return { dispose() { dead = true; cancelAnimationFrame(raf); } };
   }
 
+  /* ---------- REAL NASA EARTH TEXTURES (progressive enhancement) ---------- */
+  const TEX_SRC = {
+    day: [
+      "https://raw.githubusercontent.com/mrdoob/three.js/dev/examples/textures/planets/earth_atmos_2048.jpg",
+      "https://unpkg.com/three-globe/example/img/earth-blue-marble.jpg"
+    ],
+    night: [
+      "https://raw.githubusercontent.com/mrdoob/three.js/dev/examples/textures/planets/earth_lights_2048.png",
+      "https://unpkg.com/three-globe/example/img/earth-night.jpg"
+    ],
+    cloud: ["https://raw.githubusercontent.com/mrdoob/three.js/dev/examples/textures/planets/earth_clouds_1024.png"],
+    spec: ["https://raw.githubusercontent.com/mrdoob/three.js/dev/examples/textures/planets/earth_specular_2048.jpg"]
+  };
+  let earthTexPromise = null;
+  function loadImageChain(list) {
+    return new Promise(resolve => {
+      let i = 0;
+      (function attempt() {
+        if (i >= list.length) return resolve(null);
+        const img = new Image();
+        img.crossOrigin = "anonymous";
+        img.decoding = "async";
+        img.onload = () => resolve(img);
+        img.onerror = () => { i++; attempt(); };
+        img.src = list[i];
+      })();
+    });
+  }
+  function loadEarthTextures() {
+    if (!earthTexPromise) {
+      earthTexPromise = Promise.all([
+        loadImageChain(TEX_SRC.day), loadImageChain(TEX_SRC.night),
+        loadImageChain(TEX_SRC.cloud), loadImageChain(TEX_SRC.spec)
+      ]).then(([day, night, cloud, spec]) => ({ day, night, cloud, spec }))
+       .catch(() => ({ day: null, night: null, cloud: null, spec: null }));
+    }
+    return earthTexPromise;
+  }
+  window.__earthTextures = loadEarthTextures;
+  function rotZ(a) { const c = Math.cos(a), s = Math.sin(a); return [c, s, 0, 0, -s, c, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1]; }
+  const isPOT = n => (n & (n - 1)) === 0;
+
   function mount(canvas, opts = {}) {
     if (!canvas) return null;
-    const gl = canvas.getContext("webgl", { alpha: true, antialias: true, premultipliedAlpha: false })
+    const gl = canvas.getContext("webgl", { alpha: true, antialias: true, premultipliedAlpha: false, powerPreference: "high-performance" })
             || canvas.getContext("experimental-webgl", { alpha: true, antialias: true });
     if (!gl) return mount2DFallback(canvas, opts);
 
@@ -1546,6 +1736,7 @@ const EarthEngine = (() => {
       const nightTex = uploadTex(gl, maps.nightCv);
       const cloudTex = uploadTex(gl, maps.cloudCv);
       const maskTex = uploadTex(gl, maps.maskCv);
+      const specTex = uploadTex(gl, maps.maskCv);
 
       const earthVS = `
         attribute vec3 aPos;
@@ -1568,14 +1759,22 @@ const EarthEngine = (() => {
         }
       `;
       const earthFS = `
+        #ifdef GL_FRAGMENT_PRECISION_HIGH
+        precision highp float;
+        #else
         precision mediump float;
+        #endif
         uniform sampler2D uDay;
         uniform sampler2D uNight;
         uniform sampler2D uCloud;
+        uniform sampler2D uSpec;
         uniform sampler2D uMask;
         uniform vec3 uSun;
         uniform float uCloudShift;
         uniform float uPulse;
+        uniform float uReal;
+        uniform float uCloudAmt;
+        uniform float uBright;
         varying vec2 vUv;
         varying vec3 vWorldNorm;
         varying vec3 vViewPos;
@@ -1584,44 +1783,44 @@ const EarthEngine = (() => {
           vec3 V = normalize(-vViewPos);
           vec3 L = normalize(uSun);
           float ndl = dot(N, L);
+
           vec3 dayCol = texture2D(uDay, vUv).rgb;
-          vec3 nightLights = texture2D(uNight, vUv).rgb;
-          float isLand = texture2D(uMask, vUv).r;
-          vec4 cl = texture2D(uCloud, vec2(vUv.x + uCloudShift, vUv.y));
+          vec3 nightCol = texture2D(uNight, vUv).rgb;
+          vec4 cl = texture2D(uCloud, vec2(fract(vUv.x + uCloudShift), vUv.y));
+          float water = uReal > 0.5 ? texture2D(uSpec, vUv).r : (1.0 - texture2D(uMask, vUv).r);
 
-          // Daylight illumination with soft terminator
-          float lit = smoothstep(-0.22, 0.30, ndl);
-          float twilight = exp(-pow((ndl - 0.02) * 5.8, 2.0));
-          vec3 ambient = dayCol * 0.14;
-          vec3 sunlit = dayCol * (0.28 + 0.92 * max(ndl, 0.0));
-          vec3 col = mix(ambient + vec3(0.01,0.03,0.07), sunlit, lit);
+          float lit = smoothstep(-0.10, 0.26, ndl);
+          float twilight = exp(-pow((ndl - 0.015) * 6.4, 2.0));
 
-          // Blend clouds gently
-          col = mix(col, mix(vec3(0.18,0.28,0.44), vec3(0.95,0.98,1.0), lit), cl.a * 0.56);
+          vec3 col = dayCol * (0.10 + 1.10 * max(ndl, 0.0));
+          col += dayCol * 0.06;
 
-          // Ocean specular sunlight glint
-          if (isLand < 0.5) {
-            vec3 H = normalize(L + V);
-            float spec = pow(max(dot(N, H), 0.0), 34.0) * lit * (1.0 - cl.a * 0.7);
-            col += vec3(0.35, 0.78, 1.0) * spec * 0.55;
-          }
+          vec3 Hv = normalize(L + V);
+          float glint = pow(max(dot(N, Hv), 0.0), 58.0) * clamp(water, 0.0, 1.0) * lit;
+          col += vec3(1.0, 0.95, 0.84) * glint * 0.62;
 
-          // Night city lights (visible on dark hemisphere + subtle Makkah pulse)
-          float nightMask = 1.0 - smoothstep(-0.28, 0.18, ndl);
-          col += nightLights * nightMask * (1.15 + 0.18 * sin(uPulse));
+          vec3 cloudCol = vec3(0.93, 0.96, 1.0) * (0.10 + 0.95 * lit);
+          col = mix(col, cloudCol, clamp(cl.a, 0.0, 1.0) * uCloudAmt);
 
-          // Atmospheric warm twilight band
-          col += vec3(0.96, 0.62, 0.25) * twilight * 0.16;
+          float nightMask = 1.0 - smoothstep(-0.18, 0.14, ndl);
+          col += nightCol * vec3(1.22, 0.97, 0.62) * nightMask * (0.94 + 0.10 * sin(uPulse));
 
-          // Subtle Rayleigh blue-emerald Fresnel rim
-          float fres = pow(1.0 - max(dot(N, V), 0.0), 2.8);
-          col += mix(vec3(0.13, 0.82, 0.93), vec3(0.06, 0.73, 0.51), 0.35) * fres * (0.48 + 0.45 * lit);
+          col += vec3(1.0, 0.52, 0.18) * twilight * 0.13;
 
-          gl_FragColor = vec4(col, 1.0);
+          float fres = pow(1.0 - max(dot(N, V), 0.0), 3.1);
+          col += vec3(0.22, 0.55, 1.0) * fres * (0.30 + 0.62 * lit);
+
+          col = pow(clamp(col, 0.0, 1.0), vec3(0.88));
+          col *= uBright;
+          gl_FragColor = vec4(clamp(col, 0.0, 1.0), 1.0);
         }
       `;
       const haloFS = `
+        #ifdef GL_FRAGMENT_PRECISION_HIGH
+        precision highp float;
+        #else
         precision mediump float;
+        #endif
         uniform float uOpacity;
         varying vec3 vWorldNorm;
         varying vec3 vViewPos;
@@ -1636,20 +1835,19 @@ const EarthEngine = (() => {
 
       const earthProg = createProg(gl, earthVS, earthFS);
       const haloProg = createProg(gl, earthVS, haloFS);
-      const sph = makeSphere(44, 58);
+      const sph = makeSphere(opts.bg ? 40 : 48, opts.bg ? 52 : 64);
 
       const posBuf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, posBuf); gl.bufferData(gl.ARRAY_BUFFER, sph.pos, gl.STATIC_DRAW);
       const normBuf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, normBuf); gl.bufferData(gl.ARRAY_BUFFER, sph.norm, gl.STATIC_DRAW);
       const uvBuf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, uvBuf); gl.bufferData(gl.ARRAY_BUFFER, sph.uv, gl.STATIC_DRAW);
       const idxBuf = gl.createBuffer(); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, idxBuf); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, sph.idx, gl.STATIC_DRAW);
 
-      // Stars program
       const starCount = opts.starCount || 280;
       const starPos = new Float32Array(starCount * 2);
       const starSz = new Float32Array(starCount);
       for (let i = 0; i < starCount; i++) {
-        starPos[i*2] = (hash2(i, 1.7) * 2 - 1);
-        starPos[i*2+1] = (hash2(i, 8.3) * 2 - 1);
+        starPos[i * 2] = (hash2(i, 1.7) * 2 - 1);
+        starPos[i * 2 + 1] = (hash2(i, 8.3) * 2 - 1);
         starSz[i] = 1.0 + hash2(i, 5.1) * 2.1;
       }
       const starProg = opts.stars !== false ? createProg(gl,
@@ -1661,30 +1859,35 @@ const EarthEngine = (() => {
       const sPosBuf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, sPosBuf); gl.bufferData(gl.ARRAY_BUFFER, starPos, gl.STATIC_DRAW);
       const sSzBuf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, sSzBuf); gl.bufferData(gl.ARRAY_BUFFER, starSz, gl.STATIC_DRAW);
 
-      // Start yaw showing Indonesia (~110°E) and Makkah
       let yaw = opts.initYaw ?? -1.92;
       let pitch = opts.pitch ?? 0.22;
       let dragging = false, lx = 0, ly = 0;
+      const pointerDown = e => { dragging = true; const pt = e.touches ? e.touches[0] : e; lx = pt.clientX; ly = pt.clientY; canvas.style.cursor = "grabbing"; };
+      const pointerMove = e => {
+        if (!dragging) return;
+        const pt = e.touches ? e.touches[0] : e;
+        yaw += (pt.clientX - lx) * 0.008;
+        pitch = Math.max(-0.9, Math.min(0.9, pitch + (pt.clientY - ly) * 0.006));
+        lx = pt.clientX; ly = pt.clientY;
+      };
+      const pointerUp = () => { dragging = false; canvas.style.cursor = "grab"; };
       if (opts.interactive) {
         canvas.style.cursor = "grab";
-        const down = e => { dragging = true; const pt = e.touches ? e.touches[0] : e; lx = pt.clientX; ly = pt.clientY; canvas.style.cursor = "grabbing"; };
-        const move = e => {
-          if (!dragging) return;
-          const pt = e.touches ? e.touches[0] : e;
-          yaw += (pt.clientX - lx) * 0.008;
-          pitch = Math.max(-0.9, Math.min(0.9, pitch + (pt.clientY - ly) * 0.006));
-          lx = pt.clientX; ly = pt.clientY;
-        };
-        const up = () => { dragging = false; canvas.style.cursor = "grab"; };
-        canvas.addEventListener("pointerdown", down); window.addEventListener("pointermove", move); window.addEventListener("pointerup", up);
-        canvas.addEventListener("touchstart", down, { passive: true }); window.addEventListener("touchmove", move, { passive: true }); window.addEventListener("touchend", up);
+        canvas.addEventListener("pointerdown", pointerDown);
+        window.addEventListener("pointermove", pointerMove);
+        window.addEventListener("pointerup", pointerUp);
+        canvas.addEventListener("touchstart", pointerDown, { passive: true });
+        window.addEventListener("touchmove", pointerMove, { passive: true });
+        window.addEventListener("touchend", pointerUp);
       }
 
-      let dead = false, raf = 0, cloudShift = 0, t = 0;
+      let dead = false, raf = 0, cloudShift = 0, t = 0, realReady = false;
       const speed = opts.speed || 0.0018;
       const scale = opts.radius || 1.05;
       const camZ = opts.camZ || 3.2;
       const offX = opts.offsetX || 0, offY = opts.offsetY || 0;
+      const tilt = opts.tilt ?? 0.36;
+      const bright = opts.bright ?? 1.0;
 
       function bindAttrs(prog) {
         const pLoc = gl.getAttribLocation(prog, "aPos");
@@ -1696,12 +1899,41 @@ const EarthEngine = (() => {
         gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, idxBuf);
       }
 
+      // ---- swap in the real NASA satellite maps as soon as they arrive ----
+      function bindReal(tex, img) {
+        if (!img) return false;
+        gl.bindTexture(gl.TEXTURE_2D, tex);
+        gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false);
+        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, img);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+        const wrap = (isPOT(img.width) && isPOT(img.height)) ? gl.REPEAT : gl.CLAMP_TO_EDGE;
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, wrap);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+        return true;
+      }
+      loadEarthTextures().then(set => {
+        if (dead || !set) return;
+        let any = false;
+        if (bindReal(dayTex, set.day)) any = true;
+        if (bindReal(nightTex, set.night)) any = true;
+        if (bindReal(cloudTex, set.cloud)) any = true;
+        if (bindReal(specTex, set.spec)) any = true;
+        if (any) {
+          realReady = true;
+          canvas.dataset.realEarth = "1";
+          document.dispatchEvent(new CustomEvent("earth:realready"));
+        }
+      });
+
       function render() {
         if (dead) return;
         const parent = canvas.parentElement || document.body;
-        const dpr = Math.min(window.devicePixelRatio || 1, 2);
-        const w = Math.max(140, Math.floor((parent.clientWidth || 300) * dpr));
-        const h = Math.max(140, Math.floor((parent.clientHeight || 300) * dpr));
+        const cw = parent.clientWidth || 300, ch = parent.clientHeight || 300;
+        if (cw < 8 || ch < 8) { raf = requestAnimationFrame(render); return; }
+        const dpr = Math.min(window.devicePixelRatio || 1, opts.maxDpr || (cw < 640 ? 1.75 : 2));
+        const w = Math.max(120, Math.floor(cw * dpr));
+        const h = Math.max(120, Math.floor(ch * dpr));
         if (canvas.width !== w || canvas.height !== h) {
           canvas.width = w; canvas.height = h;
           gl.viewport(0, 0, w, h);
@@ -1712,7 +1944,6 @@ const EarthEngine = (() => {
         gl.enable(gl.BLEND);
         gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
 
-        // Stars
         if (starProg) {
           gl.disable(gl.DEPTH_TEST);
           gl.useProgram(starProg);
@@ -1728,39 +1959,46 @@ const EarthEngine = (() => {
         cloudShift += speed * 0.095;
         t += 0.02;
 
-        const proj = mat4Perspective(40 * Math.PI / 180, w / h, 0.1, 100);
-        const model = mulMat(rotX(pitch), rotY(yaw));
-        const sun = getSunVector();
-        // Mix real solar angle with slight front bias so Earth is always beautifully lit
-        const sunMix = [sun[0]*0.65 + 0.55, sun[1]*0.55 + 0.25, sun[2]*0.65 + 0.65];
+        // Responsive framing: centred & slightly smaller on portrait phones
+        const portrait = ch > cw * 1.02;
+        const useScale = portrait ? scale * (opts.portraitScale ?? 0.95) : scale;
+        const useOffX = portrait ? offX * (opts.portraitOffX ?? 0.10) : offX;
+        const useOffY = portrait ? offY + (opts.portraitOffY ?? -0.04) : offY;
 
-        // Earth sphere
+        const proj = mat4Perspective(40 * Math.PI / 180, w / h, 0.1, 100);
+        const model = mulMat(rotZ(tilt), mulMat(rotX(pitch), rotY(yaw)));
+        const sun = getSunVector();
+        const sunMix = [sun[0] * 0.70 + 0.42, sun[1] * 0.55 + 0.28, sun[2] * 0.70 + 0.74];
+
         gl.enable(gl.DEPTH_TEST);
         gl.useProgram(earthProg);
         bindAttrs(earthProg);
         gl.uniformMatrix4fv(gl.getUniformLocation(earthProg, "uProj"), false, proj);
         gl.uniformMatrix4fv(gl.getUniformLocation(earthProg, "uModel"), false, model);
-        gl.uniform1f(gl.getUniformLocation(earthProg, "uScale"), scale);
-        gl.uniform3f(gl.getUniformLocation(earthProg, "uOffset"), offX, offY, -camZ);
+        gl.uniform1f(gl.getUniformLocation(earthProg, "uScale"), useScale);
+        gl.uniform3f(gl.getUniformLocation(earthProg, "uOffset"), useOffX, useOffY, -camZ);
         gl.uniform3f(gl.getUniformLocation(earthProg, "uSun"), sunMix[0], sunMix[1], sunMix[2]);
         gl.uniform1f(gl.getUniformLocation(earthProg, "uCloudShift"), cloudShift);
         gl.uniform1f(gl.getUniformLocation(earthProg, "uPulse"), t * 2.2);
+        gl.uniform1f(gl.getUniformLocation(earthProg, "uReal"), realReady ? 1 : 0);
+        gl.uniform1f(gl.getUniformLocation(earthProg, "uCloudAmt"), realReady ? 0.42 : 0.58);
+        gl.uniform1f(gl.getUniformLocation(earthProg, "uBright"), bright);
 
         gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, dayTex); gl.uniform1i(gl.getUniformLocation(earthProg, "uDay"), 0);
         gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, nightTex); gl.uniform1i(gl.getUniformLocation(earthProg, "uNight"), 1);
         gl.activeTexture(gl.TEXTURE2); gl.bindTexture(gl.TEXTURE_2D, cloudTex); gl.uniform1i(gl.getUniformLocation(earthProg, "uCloud"), 2);
-        gl.activeTexture(gl.TEXTURE3); gl.bindTexture(gl.TEXTURE_2D, maskTex); gl.uniform1i(gl.getUniformLocation(earthProg, "uMask"), 3);
+        gl.activeTexture(gl.TEXTURE3); gl.bindTexture(gl.TEXTURE_2D, specTex); gl.uniform1i(gl.getUniformLocation(earthProg, "uSpec"), 3);
+        gl.activeTexture(gl.TEXTURE4); gl.bindTexture(gl.TEXTURE_2D, maskTex); gl.uniform1i(gl.getUniformLocation(earthProg, "uMask"), 4);
         gl.drawElements(gl.TRIANGLES, sph.idx.length, gl.UNSIGNED_SHORT, 0);
 
-        // Outer atmospheric Fresnel glow halo
         gl.depthMask(false);
         gl.blendFunc(gl.SRC_ALPHA, gl.ONE);
         gl.useProgram(haloProg);
         bindAttrs(haloProg);
         gl.uniformMatrix4fv(gl.getUniformLocation(haloProg, "uProj"), false, proj);
         gl.uniformMatrix4fv(gl.getUniformLocation(haloProg, "uModel"), false, model);
-        gl.uniform1f(gl.getUniformLocation(haloProg, "uScale"), scale * 1.15);
-        gl.uniform3f(gl.getUniformLocation(haloProg, "uOffset"), offX, offY, -camZ);
+        gl.uniform1f(gl.getUniformLocation(haloProg, "uScale"), useScale * 1.15);
+        gl.uniform3f(gl.getUniformLocation(haloProg, "uOffset"), useOffX, useOffY, -camZ);
         gl.uniform1f(gl.getUniformLocation(haloProg, "uOpacity"), opts.bg ? 0.52 : 0.72);
         gl.drawElements(gl.TRIANGLES, sph.idx.length, gl.UNSIGNED_SHORT, 0);
         gl.depthMask(true);
@@ -1769,7 +2007,18 @@ const EarthEngine = (() => {
       }
       render();
       return {
-        dispose() { dead = true; cancelAnimationFrame(raf); }
+        dispose() {
+          dead = true;
+          cancelAnimationFrame(raf);
+          if (opts.interactive) {
+            canvas.removeEventListener("pointerdown", pointerDown);
+            window.removeEventListener("pointermove", pointerMove);
+            window.removeEventListener("pointerup", pointerUp);
+            canvas.removeEventListener("touchstart", pointerDown);
+            window.removeEventListener("touchmove", pointerMove);
+            window.removeEventListener("touchend", pointerUp);
+          }
+        }
       };
     } catch (e) {
       return mount2DFallback(canvas, opts);
@@ -1778,6 +2027,7 @@ const EarthEngine = (() => {
 
   return { mount };
 })();
+
 
 /* =====================================================================
    ASMAUL HUSNA PRO v1.0 — CORE ENGINE & 8 INTERACTIVE MODULES
@@ -2154,7 +2404,7 @@ function renderDash() {
     <div class="grid g-hero gap-4">
       <div class="flex-col gap-3">
         <div class="flex gap-2 flex-wrap">
-          <span class="badge b-em">${ico("globe",12)} 3D BUMI NYATA LIVE</span>
+          <span class="badge b-em" id="dashEarthBadge">${ico("globe",12)} 3D BUMI NYATA LIVE</span>
           <span class="badge b-cy">${esc(c.masehiStr)}</span>
           <span class="badge b-am">${esc(c.hijriStr)}</span>
         </div>
@@ -3107,11 +3357,15 @@ function sourceLinksHtml(query) {
     ["Gemini", `https://gemini.google.com/app`, "#6ee7b7", "rgba(16,185,129,.48)"],
     ["ChatGPT", `https://chatgpt.com/?q=${q}`, "#a7f3d0", "rgba(52,211,153,.48)"],
     ["Perplexity", `https://www.perplexity.ai/search?q=${q}`, "#bae6fd", "rgba(34,211,238,.48)"],
-    ["Claude", `https://claude.ai/new?q=${q}`, "#fde68a", "rgba(251,191,36,.48)"]
+    ["Claude", `https://claude.ai/new?q=${q}`, "#fde68a", "rgba(251,191,36,.48)"],
+    ["Bing", `https://www.bing.com/search?q=${q}`, "#c7d2fe", "rgba(129,140,248,.48)"],
+    ["Google Gambar", `https://www.google.com/search?tbm=isch&q=${q}`, "#fbcfe8", "rgba(244,114,182,.48)"],
+    ["YouTube", `https://www.youtube.com/results?search_query=${q}`, "#fda4af", "rgba(244,63,94,.48)"]
   ];
-  return `<div class="ai-src-grid">${links.map(([lbl,url,col,bd]) =>
-    `<a class="link-src" href="${url}" target="_blank" rel="noopener" style="color:${col};border-color:${bd}">${ico("ext",11)} ${lbl}</a>`).join("")}</div>`;
+  return `<div class="ai-src-grid">${links.map(([lbl, url, col, bd]) =>
+    `<a class="link-src" href="${url}" target="_blank" rel="noopener" style="color:${col};border-color:${bd}">${ico("ext", 11)} ${lbl}</a>`).join("")}</div>`;
 }
+
 
 // Custom Inline SVG Visual Infographics inside AI answers!
 const trunc = (s, n) => s.length > n ? s.slice(0, n - 1).trimEnd() + "…" : s;
@@ -3234,7 +3488,7 @@ function generateAiAnswer(raw) {
   // 5. Educational / General fallback (always visual & rich!)
   const matchedInsp = INSPIRATIONS.find(x => q.includes("doa") && x.type === "DOA" || q.includes("motivasi") && x.type === "MOTIVASI" || q.includes("bijak") && x.type === "KATA BIJAK");
   return {
-    badge:"ENSIKLOPEDIA VISUAL", c1:"#22d3ee", c2:"#34d399", c3:"#fbbf24",
+    badge:"ENSIKLOPEDIA VISUAL", _fallback: !matchedInsp, c1:"#22d3ee", c2:"#34d399", c3:"#fbbf24",
     title: matchedInsp ? matchedInsp.title : "Memahami 99 Asmaul Husna",
     wf:["Pemahaman", "Klasifikasi Sifat", "Pengamalan"],
     pts:[
@@ -3272,34 +3526,357 @@ function buildSingleAsmaCard(a) {
   };
 }
 function renderAiCardHtml(d, cid) {
-  const plain = `${d.title}. ${d.prose.replace(/<[^>]+>/g," ").replace(/\s+/g," ")} Saran: ${d.saran.replace(/<[^>]+>/g,"")}`;
+  const plain = `${d.title}. ${String(d.prose || "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ")} Saran: ${String(d.saran || "").replace(/<[^>]+>/g, "")}`;
   _aiMsgCache[cid] = { plain, ar: d.ar || "" };
-  return `<div class="ai-card" style="--c1:${d.c1};--c2:${d.c2};--c3:${d.c3}">
+  const visual = d.img
+    ? `<div class="ai-media"><img src="${esc(d.img)}" alt="${esc(d.imgAlt || d.title)}" loading="lazy" referrerpolicy="no-referrer">${d.imgCap ? `<div class="ai-media-cap">${esc(d.imgCap)}</div>` : ""}</div>`
+    : (d.svg || "");
+  return `<div class="ai-card" style="--c1:${d.c1 || "#22d3ee"};--c2:${d.c2 || "#34d399"};--c3:${d.c3 || "#fbbf24"}">
     <div class="ai-in">
-      <div class="ai-head"><span class="ai-badge">${esc(d.badge)}</span><span class="ai-live">VISUAL READY</span></div>
-      <div class="ai-title">${d.title}</div>
-      <div class="ai-k">Alur Analisis</div>
-      <div class="ai-wf">${d.wf.map(s => `<span>${esc(s)}</span>`).join("")}</div>
-      <div class="ai-k">Poin-Poin Penting</div>
-      <ul class="ai-ul">${d.pts.map(p => `<li>${p}</li>`).join("")}</ul>
+      <div class="ai-head"><span class="ai-badge">${esc(d.badge || "NOOR AI")}</span><span class="ai-live">${esc(d.live || "VISUAL READY")}</span></div>
+      <div class="ai-title">${esc(d.title)}</div>
+      ${d.wf && d.wf.length ? `<div class="ai-k">Alur Analisis</div><div class="ai-wf">${d.wf.map(s => `<span>${esc(s)}</span>`).join("")}</div>` : ""}
+      ${d.pts && d.pts.length ? `<div class="ai-k">Poin-Poin Penting</div><ul class="ai-ul">${d.pts.map(p => `<li>${p}</li>`).join("")}</ul>` : ""}
       <div class="ai-k">Penjelasan &amp; Risalah</div>
-      <div class="ai-prose">${d.prose}</div>
-      <div class="ai-k">Visual Gambar Analisis</div>
-      <div class="ai-vbox">${d.svg}</div>
-      <div class="ai-k">Saran Praktis</div>
-      <div class="ai-saran">${d.saran}</div>
-      <div class="ai-k">Kesimpulan</div>
-      <div class="ai-kes">${d.kes}</div>
+      <div class="ai-prose">${d.prose || ""}</div>
+      <div class="ai-k">${d.img ? "Gambar Visual" : "Visual Gambar Analisis"}</div>
+      <div class="ai-vbox" style="${d.img ? "padding:0;background:transparent;border:0" : ""}">${visual}</div>
+      ${d.saran ? `<div class="ai-k">Saran Praktis</div><div class="ai-saran">${d.saran}</div>` : ""}
+      ${d.kes ? `<div class="ai-k">Kesimpulan</div><div class="ai-kes">${d.kes}</div>` : ""}
       <div class="ai-k">Link Sumber &amp; AI Lainnya</div>
-      ${sourceLinksHtml(d.srcQ)}
+      ${sourceLinksHtml(d.srcQ || d.title)}
+      ${d.chips && d.chips.length ? `<div class="ai-sugg">${d.chips.map(c => { const safe = String(c).replace(/\\/g, "").replace(/'/g, "\u2019"); return `<button onclick="askAi('${safe}')">${esc(c)}</button>`; }).join("")}</div>` : ""}
       <div class="ai-acts">
-        <button class="ai-act" onclick="copyText(_aiMsgCache['${cid}'].plain)">${ico("copy",12)} Salin</button>
-        <button class="ai-act" onclick="speakSmart(_aiMsgCache['${cid}'].plain,_aiMsgCache['${cid}'].ar)">${ico("vol",12)} Suara Siri</button>
-        ${d.asmaN ? `<button class="ai-act" onclick="openTasbihFor(${d.asmaN});toggleChat(false)">${ico("bead",12)} Tasbih</button>` : ""}
+        <button class="ai-act" onclick="copyText(_aiMsgCache['${cid}'].plain)">${ico("copy", 12)} Salin</button>
+        <button class="ai-act" onclick="speakSmart(_aiMsgCache['${cid}'].plain,_aiMsgCache['${cid}'].ar)">${ico("vol", 12)} Suara Siri</button>
+        ${d.asmaN ? `<button class="ai-act" onclick="openTasbihFor(${d.asmaN});toggleChat(false)">${ico("bead", 12)} Tasbih</button>` : ""}
       </div>
     </div>
   </div>`;
 }
+
+/* =====================================================================
+   NOOR AI KNOWLEDGE ENGINE v1.2
+   - in-app topic  -> rich local card (99 Asma, doa, sholat, tasbih…)
+   - anything else -> Wikipedia (image + explanation + sources)
+   - optional      -> your own AI model key for unlimited answers
+   ===================================================================== */
+const AI_PRESETS = [
+  { id: "openai", name: "OpenAI", base: "https://api.openai.com/v1", model: "gpt-4o-mini" },
+  { id: "groq", name: "Groq (cepat & gratis)", base: "https://api.groq.com/openai/v1", model: "llama-3.3-70b-versatile" },
+  { id: "gemini", name: "Google Gemini", base: "https://generativelanguage.googleapis.com/v1beta/openai", model: "gemini-2.0-flash" },
+  { id: "openrouter", name: "OpenRouter", base: "https://openrouter.ai/api/v1", model: "openai/gpt-4o-mini" },
+  { id: "deepseek", name: "DeepSeek", base: "https://api.deepseek.com/v1", model: "deepseek-chat" }
+];
+const TOPIC_KEYS = ["asma", "husna", "allah", "doa", "dzikir", "zikir", "tasbih", "sholat", "shalat", "salat", "hijriyah", "hijri", "masehi", "kalender", "kiblat", "qur'an", "quran", "al-quran", "hadis", "hadits", "nabi", "muhammad", "islam", "muslim", "ramadhan", "puasa", "zakat", "haji", "umrah", "surah", "ayat", "tauhid", "iman", "syukur", "sabar", "rezeki", "jodoh", "taubat", "istighfar", "kuis", "hafalan", "motivasi", "kata bijak", "noor ai", "aplikasi ini", "fitur", "tasbih digital"];
+
+function getAiCfg() {
+  try {
+    const c = JSON.parse(localStorage.getItem("ah_ai_cfg") || "null");
+    return c && typeof c === "object" ? { base: c.base || "", model: c.model || "", key: c.key || "" } : { base: "", model: "", key: "" };
+  } catch { return { base: "", model: "", key: "" }; }
+}
+function setAiCfg(cfg) { try { localStorage.setItem("ah_ai_cfg", JSON.stringify(cfg)); } catch {} }
+function aiCfgReady() { const c = getAiCfg(); return !!(c.base && c.model && c.key); }
+function updateAiEngineLabel() {
+  const el = $("#aiEngineLbl");
+  if (!el) return;
+  el.textContent = aiCfgReady()
+    ? "MODE: MODEL AI AKTIF + WIKIPEDIA · SEMUA TOPIK"
+    : "MODE: ENSIKLOPEDIA · WIKIPEDIA · GOOGLE · AI";
+}
+function openAiSettings() {
+  const c = getAiCfg();
+  openModal(`<span>Pengaturan Mesin AI (Opsional)</span>`, `
+    <p class="ai-cfg-note mb-3">Untuk <strong>jawaban bebas tanpa batas topik</strong>, sambungkan kunci API model AI milik Anda.
+    Tanpa kunci, NOOR AI tetap menjawab semua topik memakai <strong>Wikipedia + gambar + tautan Google/Gemini/ChatGPT/Perplexity/Claude</strong>.</p>
+    <div class="chips mb-3">${AI_PRESETS.map(p => `<button class="chip" onclick="applyAiPreset('${p.id}')">${esc(p.name)}</button>`).join("")}</div>
+    <div class="ai-cfg-row"><label>Base URL (OpenAI compatible)</label><input id="aiBase" class="inp" placeholder="https://api.openai.com/v1" value="${esc(c.base)}"></div>
+    <div class="ai-cfg-row"><label>Model</label><input id="aiModel" class="inp" placeholder="gpt-4o-mini" value="${esc(c.model)}"></div>
+    <div class="ai-cfg-row"><label>API Key</label><input id="aiKey" class="inp" type="password" placeholder="sk-…" value="${esc(c.key)}"></div>
+    <p class="ai-cfg-note" style="color:var(--txt3);font-size:.68rem">Kunci disimpan hanya di peramban Anda (localStorage) dan tidak pernah dikirim ke server lain selain penyedia AI yang Anda pilih.</p>
+    <div class="flex gap-2 flex-wrap mt-3">
+      <button class="btn btn-p btn-sm" onclick="saveAiSettings()">${ico("check", 13)} Simpan</button>
+      <button class="btn btn-cy btn-sm" onclick="testAiSettings()">${ico("refresh", 13)} Uji Koneksi</button>
+      <button class="btn btn-rs btn-sm" onclick="clearAiSettings()">Hapus Kunci</button>
+    </div>`);
+}
+function applyAiPreset(id) {
+  const p = AI_PRESETS.find(x => x.id === id); if (!p) return;
+  const b = $("#aiBase"), m = $("#aiModel");
+  if (b) b.value = p.base; if (m) m.value = p.model;
+  toast(`Preset ${p.name} dipakai — tempel API Key Anda`, "info");
+}
+function saveAiSettings() {
+  const cfg = {
+    base: ($("#aiBase")?.value || "").trim(),
+    model: ($("#aiModel")?.value || "").trim(),
+    key: ($("#aiKey")?.value || "").trim()
+  };
+  setAiCfg(cfg);
+  updateAiEngineLabel();
+  toast(aiCfgReady() ? "Mesin AI tersambung — semua topik aktif" : "Pengaturan disimpan", aiCfgReady() ? "ok" : "info");
+  closeModal();
+}
+function clearAiSettings() {
+  setAiCfg({ base: "", model: "", key: "" });
+  updateAiEngineLabel();
+  toast("Kunci API dihapus — mode ensiklopedia aktif", "info");
+  closeModal();
+}
+async function testAiSettings() {
+  const base = ($("#aiBase")?.value || "").trim(), model = ($("#aiModel")?.value || "").trim(), key = ($("#aiKey")?.value || "").trim();
+  if (!base || !model || !key) { toast("Lengkapi Base URL, Model & API Key", "warn"); return; }
+  toast("Menguji koneksi model…", "info");
+  try {
+    const r = await fetch(base.replace(/\/$/, "") + "/chat/completions", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Authorization: "Bearer " + key },
+      body: JSON.stringify({ model, max_tokens: 16, messages: [{ role: "user", content: "ping" }] })
+    });
+    if (!r.ok) throw new Error("HTTP " + r.status);
+    toast("Koneksi berhasil! Klik Simpan.", "ok");
+  } catch (e) { toast("Gagal terhubung: " + (e.message || "periksa kunci"), "err"); }
+}
+async function callLLM(question) {
+  const cfg = getAiCfg();
+  if (!cfg.base || !cfg.model || !cfg.key) return null;
+  const ctrl = new AbortController();
+  const to = setTimeout(() => ctrl.abort(), 22000);
+  try {
+    const r = await fetch(cfg.base.replace(/\/$/, "") + "/chat/completions", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Authorization: "Bearer " + cfg.key },
+      signal: ctrl.signal,
+      body: JSON.stringify({
+        model: cfg.model, temperature: 0.35, max_tokens: 720,
+        messages: [
+          { role: "system", content: "Anda NOOR AI, asisten pengetahuan berbahasa Indonesia. Jawab ringkas, akurat, netral, dan terstruktur. Awali satu kalimat definisi, lalu 3-5 poin penting dengan tanda '-' di awal baris, lalu satu paragraf penjelasan. Tanpa judul markdown." },
+          { role: "user", content: question }
+        ]
+      })
+    });
+    clearTimeout(to);
+    if (!r.ok) return null;
+    const j = await r.json();
+    return (j?.choices?.[0]?.message?.content || "").trim() || null;
+  } catch { clearTimeout(to); return null; }
+}
+async function fetchWiki(q, lang = "id") {
+  const url = `https://${lang}.wikipedia.org/w/api.php?action=query&generator=search&gsrsearch=${encodeURIComponent(q)}&gsrlimit=1&prop=extracts|pageimages|info&inprop=url&explaintext=1&exchars=1800&piprop=thumbnail&pithumbsize=760&format=json&origin=*`;
+  const ctrl = new AbortController();
+  const to = setTimeout(() => ctrl.abort(), 11000);
+  try {
+    const r = await fetch(url, { signal: ctrl.signal });
+    clearTimeout(to);
+    if (!r.ok) return null;
+    const j = await r.json();
+    const pages = j?.query?.pages;
+    if (!pages) return null;
+    const p = Object.values(pages)[0];
+    if (!p || !p.extract || p.extract.length < 40) return null;
+    return {
+      title: p.title,
+      extract: String(p.extract).replace(/\s+/g, " ").trim(),
+      thumb: p.thumbnail?.source || "",
+      url: p.fullurl || `https://${lang}.wikipedia.org/wiki/${encodeURIComponent(p.title)}`,
+      lang
+    };
+  } catch { clearTimeout(to); return null; }
+}
+function isInTopic(q) {
+  const t = String(q).toLowerCase();
+  if (TOPIC_KEYS.some(k => t.includes(k))) return true;
+  try {
+    return ASMA_LIST.some(a => {
+      const lat = String(a.lat || "").toLowerCase();
+      const flat = lat.replace(/[^a-z]/g, "");
+      const bare = flat.replace(/^(al|ar|as|at|az|ad|ash|ath|an)/, "");
+      if (lat.length > 3 && t.includes(lat)) return true;
+      if (flat.length > 4 && t.includes(flat)) return true;
+      return bare.length > 4 && new RegExp("\\b" + bare + "\\b").test(t);
+    });
+  } catch (e) { return false; }
+}
+function tryMath(q) {
+  const norm = String(q)
+    .replace(/[\u00d7\u2715\u2716\u2217]/g, "*")
+    .replace(/[\u00f7]/g, "/")
+    .replace(/[\u2212\u2013\u2014]/g, "-")
+    .replace(/(\d)\s*[xX]\s*(\d)/g, "$1*$2")
+    .replace(/,/g, "");
+  const raw = norm.replace(/[^0-9+\-*/().%^ ]/g, " ").trim();
+  if (!/[0-9]/.test(raw) || !/[+\-*/^%]/.test(raw)) return null;
+  const expr = raw.replace(/\^/g, "**").replace(/\s+/g, " ");
+  if (!/^[0-9+\-*/().% ]+$/.test(expr)) return null;
+  try {
+    const val = Function('"use strict";return (' + expr + ')')();
+    if (typeof val !== "number" || !isFinite(val)) return null;
+    const display = String(q).replace(/[^0-9+\-*/().%^\u00d7\u00f7\u2212\u2013\u2014xX ,]/g, "").replace(/\s+/g, " ").trim();
+    return { expr: display || raw.replace(/\s+/g, " ").trim(), val };
+  } catch { return null; }
+}
+function svgTopicGraph(query) {
+  const words = String(query).replace(/[^\w\s\u00C0-\u024F]/g, " ").split(/\s+/).filter(w => w.length > 3).slice(0, 4);
+  const labels = words.length ? words : ["topik", "penjelasan", "sumber"];
+  const cx = 205, cy = 86;
+  const nodes = labels.map((w, i) => {
+    const ang = (i / Math.max(labels.length, 1)) * Math.PI * 2 - Math.PI / 2;
+    return { w: trunc(w, 14), x: cx + Math.cos(ang) * 96, y: cy + Math.sin(ang) * 50, col: ["#22d3ee", "#34d399", "#fbbf24", "#a78bfa"][i % 4] };
+  });
+  return `<svg viewBox="0 0 410 172" style="width:100%">
+    <defs><radialGradient id="kgGlow"><stop offset="0" stop-color="#22d3ee" stop-opacity=".5"/><stop offset="1" stop-color="#22d3ee" stop-opacity="0"/></radialGradient></defs>
+    <rect x="2" y="2" width="406" height="168" rx="12" fill="rgba(10,25,47,.66)" stroke="rgba(34,211,238,.34)"/>
+    <circle cx="${cx}" cy="${cy}" r="54" fill="url(#kgGlow)"/>
+    ${nodes.map(n => `<line x1="${cx}" y1="${cy}" x2="${n.x}" y2="${n.y}" stroke="${n.col}" stroke-opacity=".45" stroke-dasharray="3 4"/>`).join("")}
+    <circle cx="${cx}" cy="${cy}" r="27" fill="rgba(6,78,59,.55)" stroke="#34d399" stroke-width="1.6"/>
+    <text x="${cx}" y="${cy + 4}" font-size="10.5" font-weight="800" fill="#a7f3d0" text-anchor="middle">TOPIK</text>
+    ${nodes.map(n => `<g><circle cx="${n.x}" cy="${n.y}" r="4" fill="${n.col}"/>
+      <text x="${n.x}" y="${n.y - 9}" font-size="9.5" font-weight="700" fill="#e2e8f0" text-anchor="middle">${esc(n.w)}</text></g>`).join("")}
+    <text x="205" y="157" font-size="9.5" fill="#67e8f9" text-anchor="middle">PETA KATA KUNCI · PENGETAHUAN UMUM</text>
+  </svg>`;
+}
+function quickLocalAnswer(raw) {
+  const q = raw.toLowerCase().trim();
+  const c = currentClockInfo();
+  if (/^(hai|halo|hallo|hello|hi|hei|assalam|salam|selamat (pagi|siang|sore|malam)|pagi|siang|sore|malam)\b/.test(q) || /^(apa kabar|kabar baik)/.test(q)) {
+    return {
+      badge: "SAPAAN · NOOR AI", c1: "#34d399", c2: "#22d3ee", c3: "#fbbf24",
+      title: "Assalamu'alaikum, selamat datang di NOOR AI",
+      wf: ["Sapa", "Kenali Kebutuhan", "Tawarkan Bantuan"],
+      pts: [
+        "Topik aplikasi: <strong>99 Asmaul Husna</strong>, doa, tasbih, kuis hafalan, kalender Hijriyah & jadwal sholat.",
+        "Topik umum apa pun: saya jawab dengan <strong>gambar, penjelasan, dan tautan sumber</strong> (Wikipedia, Google, Gemini, ChatGPT, Perplexity, Claude).",
+        "Contoh: <em>\"Apa itu fotosintesis?\"</em>, <em>\"Ibu kota Australia\"</em>, <em>\"12 × 8\"</em>, atau <em>\"Asma untuk rezeki\"</em>."
+      ],
+      prose: "Tanyakan apa saja dengan bahasa bebas. Untuk topik keislaman saya memakai basis data lokal aplikasi; untuk topik di luar itu saya mengambil ringkasan ensiklopedia dan menampilkan gambar aslinya lengkap dengan sumber.",
+      svg: svgTopicGraph("pengetahuan umum sains islam"), saran: "Pilih chip cepat di bawah kotak chat atau langsung ketik pertanyaan Anda.",
+      kes: "Semoga setiap jawaban menambah ilmu yang bermanfaat.", srcQ: "Asmaul Husna",
+      chips: ["Apa itu fotosintesis?", "Jadwal sholat hari ini", "Asma untuk rezeki"]
+    };
+  }
+  if (/(siapa kamu|kamu siapa|nama kamu|noor ai|tentang aplikasi|aplikasi ini apa|apa itu asmaul husna pro)/.test(q)) {
+    return {
+      badge: "TENTANG NOOR AI", c1: "#22d3ee", c2: "#34d399", c3: "#fbbf24",
+      title: "NOOR AI · Asisten visual Asmaul Husna Pro",
+      wf: ["Identitas", "Kemampuan", "Cara Pakai"],
+      pts: [
+        "Menjawab <strong>topik aplikasi</strong> dari basis data lokal: 99 Asma, doa, motivasi, jadwal sholat, kalender Hijriyah, tasbih, kuis.",
+        "Menjawab <strong>topik umum</strong> dengan ringkasan Wikipedia, gambar asli, peta kata kunci, dan tautan Google serta AI lain.",
+        "Bisa membaca jawaban dengan <strong>Suara Siri</strong> dan menyalin teks ke catatan Anda."
+      ],
+      prose: "Saya berjalan sepenuhnya di peramban Anda. Tidak ada riwayat yang dikirim ke mana pun kecuali permintaan pencarian yang Anda tanyakan sendiri.",
+      svg: svgTopicGraph("noor ai asisten visual"), saran: "Buka Pengaturan AI (ikon gerigi di kepala chat) untuk menyambungkan model AI milik Anda.",
+      kes: "Semua fitur inti tetap berfungsi tanpa internet; hanya pencarian topik umum yang memerlukan koneksi.",
+      srcQ: "Asmaul Husna", chips: ["Apa itu fotosintesis?", "Jelaskan Ar-Rahman", "Sedang cemas & gelisah"]
+    };
+  }
+  if (/(jam berapa|pukul berapa|tanggal berapa|hari apa|waktu sekarang|sekarang jam)/.test(q)) {
+    return {
+      badge: "WAKTU REAL-TIME", c1: "#22d3ee", c2: "#fbbf24", c3: "#34d399",
+      title: `${c.timeStr} ${c.city.label} · ${c.masehiStr}`,
+      wf: ["Jam Perangkat", "Kalender Masehi", "Kalender Hijriyah"],
+      pts: [
+        `Waktu sekarang: <strong>${c.timeStr} ${esc(c.city.label)}</strong> (${esc(c.city.name)}).`,
+        `Tanggal Masehi: <strong>${esc(c.masehiStr)}</strong>.`,
+        `Tanggal Hijriyah: <strong>${esc(c.hijriStr)}</strong> (${esc(c.hj.source)}).`,
+        `Sholat berikutnya: <strong>${esc(c.np.name)} ${esc(c.np.time)}</strong>, dalam ${esc(c.np.countdown)}.`
+      ],
+      prose: "Waktu diambil langsung dari jam perangkat Anda dan disinkronkan dengan perhitungan astronomis jadwal sholat untuk kota terpilih.",
+      svg: svgDistributionMini(), saran: "Ubah kota di tab <strong>06 Kalender & Sholat</strong> untuk jadwal yang lebih tepat.",
+      kes: `Asma hari ini: #${c.todayAsma.n} ${esc(c.todayAsma.lat)} — ${esc(c.todayAsma.id)}.`,
+      srcQ: "jadwal sholat hari ini", asmaN: c.todayAsma.n, chips: ["Jadwal sholat hari ini", "Apa itu kalender Hijriyah?"]
+    };
+  }
+  const math = tryMath(q);
+  if (math) {
+    const nice = Number(math.val.toFixed(6)).toLocaleString("id-ID");
+    return {
+      badge: "KALKULATOR", c1: "#fbbf24", c2: "#22d3ee", c3: "#34d399",
+      title: `${math.expr} = ${nice}`,
+      wf: ["Parsing Ekspresi", "Evaluasi", "Hasil"],
+      pts: [`Ekspresi: <strong>${esc(math.expr)}</strong>`, `Hasil: <strong>${esc(nice)}</strong>`, "Operasi didukung: + − × ÷ % ( ) dan pangkat ^."],
+      prose: "Perhitungan dilakukan langsung di perangkat Anda secara instan tanpa koneksi internet.",
+      svg: svgDistributionMini(), saran: "Kirim ekspresi lain, misalnya <em>(1250 × 12) / 7</em>.",
+      kes: "Hasil dibulatkan maksimal 6 angka desimal.", srcQ: "kalkulator online"
+    };
+  }
+  return null;
+}
+function buildGeneralCard(query, data) {
+  const wiki = data.wiki, llm = data.llm;
+  const title = (wiki && wiki.title) ? wiki.title : query.replace(/^\w/, m => m.toUpperCase());
+  const sentences = (wiki?.extract || "").split(/(?<=[.!?])\s+/).filter(s => s.length > 30);
+  const pts = [];
+  if (llm) {
+    llm.split(/\n+/).map(l => l.replace(/^[\s\-•*\d.)]+/, "").trim()).filter(l => l.length > 22).slice(0, 5)
+      .forEach(l => pts.push(esc(trunc(l, 210))));
+  }
+  if (pts.length < 2) {
+    (sentences.length ? sentences : [wiki?.extract || ""]).slice(0, 4)
+      .forEach(s => { if (s) pts.push(esc(trunc(s, 210))); });
+  }
+  const prose = llm
+    ? esc(llm).replace(/\n{2,}/g, "<br><br>").replace(/\n/g, "<br>")
+    : esc(wiki?.extract || "Ringkasan belum tersedia dari sumber daring. Gunakan tautan sumber di bawah untuk penjelasan lengkap.");
+  const kes = wiki
+    ? `Sumber utama: Wikipedia ${wiki.lang === "en" ? "English" : "Bahasa Indonesia"} — buka tautan untuk artikel lengkap dan daftar rujukannya.`
+    : "Buka salah satu tautan sumber di bawah untuk penjelasan lengkap dari mesin pencari atau asisten AI lain.";
+  return {
+    badge: llm ? "PENGETAHUAN UMUM · MODEL AI" : "PENGETAHUAN UMUM · WIKIPEDIA",
+    live: llm ? "AI + WIKIPEDIA" : "SUMBER TERVERIFIKASI",
+    c1: "#22d3ee", c2: "#34d399", c3: "#fbbf24",
+    title,
+    wf: ["Analisis Pertanyaan", llm ? "Model AI" : "Pencarian Ensiklopedia", "Gambar & Sumber"],
+    pts,
+    prose,
+    img: wiki?.thumb || "",
+    imgAlt: title,
+    imgCap: wiki ? `Wikipedia · ${title}` : "",
+    svg: wiki?.thumb ? "" : svgTopicGraph(query),
+    saran: `Ingin lebih dalam? Buka artikel Wikipedia atau lanjutkan bertanya di Gemini/ChatGPT/Perplexity lewat tombol sumber di bawah.`,
+    kes,
+    srcQ: title + " " + query,
+    chips: [`Jelaskan lebih rinci tentang ${trunc(title, 34)}`, `Contoh nyata ${trunc(title, 30)}`, `Manfaat ${trunc(title, 30)}`]
+  };
+}
+function buildOfflineCard(query) {
+  return {
+    badge: "PENCARIAN TOPIK UMUM", c1: "#a78bfa", c2: "#22d3ee", c3: "#fbbf24",
+    title: `Belum ada ringkasan lokal untuk “${trunc(query, 48)}”`,
+    wf: ["Kata Kunci", "Pencarian Daring", "Sumber Alternatif"],
+    pts: [
+      "Ringkasan Wikipedia belum bisa dimuat (mungkin sedang offline atau istilahnya terlalu spesifik).",
+      "Coba kata kunci yang lebih umum, misalnya satu atau dua kata inti.",
+      "Anda juga bisa menyambungkan kunci API model AI agar semua pertanyaan dijawab langsung di aplikasi."
+    ],
+    prose: "Gunakan tombol sumber di bawah untuk membuka pencarian Wikipedia, Google, Gemini, ChatGPT, Perplexity, Claude, Bing, Google Gambar, dan YouTube dengan kata kunci yang sama.",
+    svg: svgTopicGraph(query),
+    saran: "Buka <strong>Pengaturan AI</strong> (ikon gerigi di kepala chat) lalu tempel API Key untuk jawaban bebas tanpa batas topik.",
+    kes: "Semua fitur keislaman aplikasi tetap berjalan penuh tanpa internet.",
+    srcQ: query,
+    chips: ["Apa itu asmaul husna", "Jadwal sholat hari ini", "Asma untuk ilmu"]
+  };
+}
+async function resolveAnswer(raw) {
+  const q = String(raw).trim();
+  const quick = quickLocalAnswer(q);
+  if (quick) return quick;
+  if (isInTopic(q)) {
+    const local = generateAiAnswer(q);
+    if (!local._fallback) return local;
+    const [wiki, llm] = await Promise.all([fetchWiki(q), callLLM(q)]);
+    if (llm || wiki) return buildGeneralCard(q, { wiki, llm });
+    return local;
+  }
+  const [wikiId, llm] = await Promise.all([fetchWiki(q, "id"), callLLM(q)]);
+  let wiki = wikiId;
+  if (!wiki && !llm) wiki = await fetchWiki(q, "en");
+  if (llm || wiki) return buildGeneralCard(q, { wiki, llm });
+  return buildOfflineCard(q);
+}
+
+
 function toggleChat(forceOpen) {
   const p = $("#chatPanel");
   const open = forceOpen != null ? forceOpen : !p.classList.contains("on");
@@ -3316,40 +3893,49 @@ function initChatWelcome() {
   box.innerHTML = "";
   const w = generateAiAnswer("apa itu asmaul husna");
   w.title = "Assalamu'alaikum · Saya NOOR AI";
+  w.prose = w.prose + `<br><br><strong>Topik umum juga bisa.</strong> Tanyakan apa saja: saya sertakan gambar, penjelasan, dan tautan sumber Wikipedia, Google, serta AI lain.`;
   box.insertAdjacentHTML("beforeend", renderAiCardHtml(w, "welcome_0"));
   $("#chatChips").innerHTML = [
+    "Apa itu fotosintesis?",
     "Asmaul Husna untuk rezeki",
     "Sedang cemas & gelisah",
     "Jelaskan Ar-Rahman",
     "Jadwal sholat hari ini",
-    "Doa pagi hari",
-    "Asma untuk belajar & ilmu"
+    "Ibu kota Australia",
+    "12 × 8 + 40",
+    "Sejarah Proklamasi 1945"
   ].map(c => `<button class="chip" onclick="askAi('${c}')">${c}</button>`).join("");
+  updateAiEngineLabel();
 }
+
 function clearChat() { initChatWelcome(); toast("Percakapan dibersihkan", "info"); }
 function askAi(txt) {
   toggleChat(true);
   $("#chatInput").value = txt;
   sendChat();
 }
-function sendChat() {
+async function sendChat() {
   const inp = $("#chatInput");
   const val = inp.value.trim(); if (!val) return;
   inp.value = "";
   const box = $("#chatMsgs");
   box.insertAdjacentHTML("beforeend", `<div class="msg-u">${esc(val)}</div>`);
   const tid = "th_" + Date.now();
-  box.insertAdjacentHTML("beforeend", `<div id="${tid}" class="badge b-cy" style="align-self:flex-start">${ico("sparkles",12)} NOOR AI sedang menganalisis &amp; menyusun visual…</div>`);
+  box.insertAdjacentHTML("beforeend", `<div id="${tid}" class="badge b-cy ai-typing" style="align-self:flex-start"><i></i><i></i><i></i> NOOR AI menyusun gambar, penjelasan &amp; sumber…</div>`);
   box.scrollTop = box.scrollHeight;
-  setTimeout(() => {
-    $("#" + tid)?.remove();
-    const ans = generateAiAnswer(val);
-    const cid = "ai_" + Date.now();
-    box.insertAdjacentHTML("beforeend", renderAiCardHtml(ans, cid));
-    box.scrollTop = box.scrollHeight;
-    if (state.autoSpeak) speakSmart(_aiMsgCache[cid].plain, _aiMsgCache[cid].ar);
-  }, 420);
+  let ans;
+  try {
+    ans = await resolveAnswer(val);
+  } catch (e) {
+    ans = buildOfflineCard(val);
+  }
+  $("#" + tid)?.remove();
+  const cid = "ai_" + Date.now();
+  box.insertAdjacentHTML("beforeend", renderAiCardHtml(ans, cid));
+  box.scrollTop = box.scrollHeight;
+  if (state.autoSpeak && _aiMsgCache[cid]) speakSmart(_aiMsgCache[cid].plain, _aiMsgCache[cid].ar);
 }
+
 function startChatVoice() {
   const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
   if (!SR) { toast("Voice input membutuhkan Chrome/Edge", "warn"); return; }
@@ -3392,7 +3978,7 @@ function ssSpeakCurrent() {
 function openScreensaver() {
   $("#ssOv").classList.add("on");
   renderSsCard(); updateClocks();
-  if (!ssGlobeInst) ssGlobeInst = EarthEngine.mount($("#ssGlobe"), { camZ: 2.95, radius: 1.05, speed: 0.0024, starCount: 360, interactive: true, initYaw: -1.8 });
+  if (!ssGlobeInst) ssGlobeInst = EarthEngine.mount($("#ssGlobe"), { camZ: 2.95, radius: 1.05, speed: 0.0024, starCount: 360, interactive: true, initYaw: -1.8, bright: 1.06, portraitScale: 0.98, portraitOffY: -0.12 });
   clearInterval(ssTimer);
   ssTimer = setInterval(() => {
     if (ssPaused) return;
@@ -3533,7 +4119,7 @@ window.bootEnter = () => {
   setTimeout(() => { if (bootGlobeInst) { bootGlobeInst.dispose(); bootGlobeInst = null; } }, 720);
 };
 function runBootSequence() {
-  bootGlobeInst = EarthEngine.mount($("#bootGlobe"), { camZ: 2.85, radius: 1.0, speed: 0.0075, stars: false, initYaw: -1.85 });
+  bootGlobeInst = EarthEngine.mount($("#bootGlobe"), { camZ: 2.85, radius: 1.0, speed: 0.0075, stars: false, initYaw: -1.85, bright: 1.12 });
   const phases = [
     [26, "Memuat 99 Database Asmaul Husna, Harakat & Dalil…"],
     [54, "Membangun Shader 3D Bumi Nyata & Cahaya Kota…"],
@@ -3577,8 +4163,15 @@ document.addEventListener("keydown", e => {
   renderActiveTab();
   updateClocks();
   setInterval(updateClocks, 1000);
-  EarthEngine.mount($("#bgEarthCanvas"), { camZ: 3.1, radius: 1.08, speed: 0.0011, offsetX: 0.52, offsetY: -0.05, starCount: 280, initYaw: -1.92 });
+  EarthEngine.mount($("#bgEarthCanvas"), { camZ: 3.1, radius: 1.08, speed: 0.0011, offsetX: 0.52, offsetY: -0.05, starCount: 280, initYaw: -1.92, bg: true, bright: 1.0, portraitScale: 0.94, portraitOffX: 0.08 });
   runBootSequence();
+  document.addEventListener("earth:realready", () => {
+    const st = $("#bootStatus");
+    if (st && !bootEntered) st.textContent = "Bumi Nyata NASA Blue Marble · tekstur satelit resolusi tinggi aktif";
+    const b = $("#dashEarthBadge");
+    if (b) b.textContent = "3D BUMI NYATA · NASA";
+  });
+  loadEarthTextures?.();
   if ("speechSynthesis" in window) speechSynthesis.getVoices();
 })();
 
