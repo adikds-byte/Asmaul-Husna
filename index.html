@@ -7,7 +7,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<title>ASMAUL HUSNA PRO v1.4 — 99 Nama Allah, 3D Bumi Nyata NASA, AI Visual &amp; Anti-Hacker HUD</title>
+<title>ASMAUL HUSNA PRO v1.5 — 99 Nama Allah, 3D Bumi Nyata NASA, AI Visual &amp; Anti-Hacker HUD</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23041428'/%3E%3Cpath d='M36 16a16 16 0 1 0 10 28 13 13 0 1 1-10-28z' fill='%23fbbf24'/%3E%3Ccircle cx='44' cy='20' r='3.5' fill='%2334d399'/%3E%3C/svg%3E">
 <meta name="description" content="Aplikasi modern efek glass 99 Asmaul Husna lengkap dengan loading &amp; background 3D Bumi Nyata waktu Masehi–Hijriyah, Screensaver Motivasi &amp; Doa, Tasbih Digital, Kuis Hafalan, Jadwal Sholat, Chatbot AI Visual dengan link Wikipedia/Google/AI, dan Animasi Suara Siri.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -15,7 +15,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700;800&family=Orbitron:wght@600;700;800;900&display=swap" rel="stylesheet">
 <style>
 /* =====================================================================
-   ASMAUL HUSNA PRO v1.4 — LUXURY FROSTED GLASSMORPHISM DESIGN SYSTEM
+   ASMAUL HUSNA PRO v1.5 — LUXURY FROSTED GLASSMORPHISM DESIGN SYSTEM
    Palette: Deep Sapphire Cosmos · Zamrud Emerald · Samudera Cyan · Emas
    ===================================================================== */
 :root {
@@ -791,7 +791,7 @@ select.inp { max-width: 100%; text-overflow: ellipsis; }
 }
 
 /* =====================================================================
-   v1.4 · ROTATOR ASMA · ANTI-HACKER HUD · PEMUTAR MUSIK & PLAYLIST
+   v1.5 · ROTATOR ASMA · ANTI-HACKER HUD · PEMUTAR MUSIK & PLAYLIST
    ===================================================================== */
 
 /* ---------- A. ROTATOR ASMAUL HUSNA ---------- */
@@ -1093,6 +1093,197 @@ html:not(.dark) .mp-item { background: rgba(248,250,252,.92); }
   .sec-hero { grid-template-columns: 1fr; justify-items: center; text-align: center; }
 }
 
+
+/* =====================================================================
+   v1.5 · FLOATING DOCK KAPSUL + HIDE/UNHIDE + AL-QUR'AN + LOGIN HUD
+   ===================================================================== */
+.fab-dock {
+  position: fixed;
+  right: 16px;
+  bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+  z-index: 1090;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px;
+  border-radius: 999px;
+  background: rgba(4, 14, 30, .68);
+  backdrop-filter: blur(22px) saturate(150%);
+  -webkit-backdrop-filter: blur(22px) saturate(150%);
+  border: 1px solid rgba(52, 211, 153, .34);
+  box-shadow: 0 18px 42px -12px rgba(0, 0, 0, .78), inset 0 1px 0 rgba(255, 255, 255, .16);
+  transition: padding .26s var(--ease), gap .26s var(--ease), opacity .22s ease, transform .24s var(--ease);
+}
+html:not(.dark) .fab-dock {
+  background: rgba(255, 255, 255, .86);
+  border-color: rgba(5, 150, 105, .36);
+  box-shadow: 0 14px 32px -12px rgba(15, 23, 42, .25), inset 0 1px 0 rgba(255, 255, 255, .95);
+}
+.fab-items {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  max-width: 340px;
+  opacity: 1;
+  visibility: visible;
+  transform: translateX(0) scale(1);
+  overflow: visible;
+  transition: max-width .30s var(--ease), opacity .22s ease, transform .28s var(--ease), visibility 0s linear 0s;
+}
+.fab-dock.collapsed { gap: 0; padding: 5px; }
+.fab-dock.collapsed .fab-items {
+  max-width: 0;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateX(12px) scale(.86);
+  overflow: hidden;
+  pointer-events: none;
+  transition: max-width .30s var(--ease), opacity .18s ease, transform .26s var(--ease), visibility 0s linear .28s;
+}
+.fab-dock.collapsed .fab-items .dock-tip { display: none !important; }
+.fab-dock .dock-btn { flex: none; }
+.fab-dock .dock-tip { bottom: 62px; }
+
+.dock-quran {
+  background: linear-gradient(135deg, #047857, #065f46 58%, #b45309);
+  border-color: rgba(253, 230, 138, .72) !important;
+  box-shadow: 0 0 22px rgba(16, 185, 129, .38), 0 10px 24px rgba(0, 0, 0, .52);
+}
+.dock-quran:hover { box-shadow: 0 0 28px rgba(251, 191, 36, .48), 0 12px 28px rgba(0, 0, 0, .58); }
+
+.fab-toggle-btn {
+  width: 34px;
+  height: 48px;
+  border-radius: 999px;
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  background: rgba(15, 23, 42, .62);
+  border: 1px solid rgba(148, 163, 184, .34);
+  color: var(--cy2);
+  transition: width .24s var(--ease), padding .24s var(--ease), background .2s, border-color .2s, color .2s;
+}
+html:not(.dark) .fab-toggle-btn { background: rgba(241, 245, 249, .95); color: #0e7490; }
+.fab-toggle-btn:hover { border-color: var(--em2); color: var(--em2); }
+.fab-toggle-btn:focus-visible, .ah-pass-eye:focus-visible { outline: 2px solid var(--cy2); outline-offset: 2px; }
+.fab-toggle-btn svg { transition: transform .28s var(--ease); }
+
+.fab-dock.collapsed .fab-toggle-btn {
+  width: auto;
+  height: 42px;
+  padding: 0 13px;
+  background: linear-gradient(135deg, #059669, #0891b2);
+  border-color: rgba(110, 231, 183, .72);
+  color: #f0fdfa;
+  box-shadow: 0 0 20px rgba(16, 185, 129, .38);
+}
+.fab-dock.collapsed .fab-toggle-btn svg { transform: rotate(180deg); }
+.fab-toggle-lbl {
+  display: none;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: .64rem;
+  font-weight: 800;
+  letter-spacing: .06em;
+  white-space: nowrap;
+}
+.fab-dock.collapsed .fab-toggle-lbl { display: inline; }
+
+@media (min-width: 821px) {
+  #siriPanel, #chatPanel { bottom: 92px; }
+}
+@media (max-width: 820px) {
+  .fab-dock {
+    right: 10px;
+    bottom: calc(10px + env(safe-area-inset-bottom, 0px));
+    gap: 5px;
+    padding: 5px;
+    max-width: calc(100vw - 20px);
+  }
+  .fab-items { gap: 6px; }
+  .fab-dock .dock-btn { width: 42px; height: 42px; }
+  .fab-dock .siri-orb-btn { width: 46px; height: 46px; }
+  .fab-toggle-btn { width: 30px; height: 42px; }
+  .fab-dock.collapsed .fab-toggle-btn { height: 40px; padding: 0 11px; }
+}
+
+/* ---------- Gerbang Login Password Anti-Hacker HUD ---------- */
+.ah-auth-wrap {
+  max-width: 440px;
+  margin: 26px auto;
+  padding: 26px 22px;
+  border-radius: 22px;
+  background: linear-gradient(155deg, rgba(6, 18, 36, .92), rgba(4, 10, 22, .96));
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1.5px solid rgba(52, 211, 153, .42);
+  box-shadow: 0 28px 70px -24px rgba(0, 0, 0, .86), 0 0 36px -12px rgba(34, 211, 238, .28), inset 0 1px 0 rgba(255, 255, 255, .14);
+  text-align: center;
+}
+html:not(.dark) .ah-auth-wrap {
+  background: linear-gradient(155deg, rgba(255, 255, 255, .96), rgba(236, 253, 245, .95));
+}
+.ah-auth-ico {
+  width: 64px;
+  height: 64px;
+  margin: 0 auto 12px;
+  border-radius: 18px;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(circle at 30% 30%, rgba(52, 211, 153, .30), rgba(8, 145, 178, .22));
+  border: 1px solid rgba(52, 211, 153, .55);
+  color: var(--em2);
+}
+.ah-auth-field { text-align: left; margin-top: 12px; }
+.ah-auth-field label {
+  display: block;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: .64rem;
+  font-weight: 800;
+  letter-spacing: .09em;
+  text-transform: uppercase;
+  color: var(--cy2);
+  margin-bottom: 5px;
+}
+.ah-pass-wrap { position: relative; display: flex; align-items: center; }
+.ah-pass-wrap .inp { padding-right: 42px; }
+.ah-pass-eye {
+  position: absolute;
+  right: 6px;
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  display: grid;
+  place-items: center;
+  color: var(--txt3);
+}
+.ah-pass-eye:hover { color: var(--cy2); background: rgba(34, 211, 238, .12); }
+.ah-auth-err {
+  margin-top: 12px;
+  padding: 8px 11px;
+  border-radius: 10px;
+  font-size: .74rem;
+  font-weight: 700;
+  color: #fda4af;
+  background: rgba(244, 63, 94, .14);
+  border: 1px solid rgba(244, 63, 94, .45);
+}
+html:not(.dark) .ah-auth-err { color: #be123c; background: #ffe4e6; }
+.ah-session-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 10px 14px;
+  margin-bottom: 14px;
+  border-radius: 14px;
+  background: rgba(6, 78, 59, .26);
+  border: 1px solid rgba(52, 211, 153, .42);
+}
+html:not(.dark) .ah-session-bar { background: #ecfdf5; }
+
 </style>
 </head>
 <body>
@@ -1189,7 +1380,7 @@ html:not(.dark) .mp-item { background: rgba(248,250,252,.92); }
         </svg>
         <div style="min-width:0">
           <div class="brand-title">ASMAUL HUSNA PRO</div>
-          <div class="brand-sub">99 NAMA · 3D EARTH NASA · ANTI-HACKER HUD · MUSIK v1.4</div>
+          <div class="brand-sub">99 NAMA · 3D EARTH NASA · ANTI-HACKER HUD · MUSIK v1.5</div>
         </div>
       </div>
 
@@ -1211,7 +1402,7 @@ html:not(.dark) .mp-item { background: rgba(248,250,252,.92); }
         <button class="tool-btn am" onclick="openScreensaver()" title="Screensaver 3D Bumi (S)"><svg class="ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg><span class="tool-lbl">SS 3D</span></button>
         <button class="tool-btn em" onclick="openHelp()" title="Help System (H)"><svg class="ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3M12 17h.01"/></svg><span class="tool-lbl">Help</span></button>
         <button class="tool-btn cy" onclick="toggleChat()" title="Chatbot AI Visual (C)"><svg class="ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="10" rx="2"/><circle cx="12" cy="5" r="2"/><path d="M12 7v4"/></svg><span class="tool-lbl">AI Bot</span></button>
-        <button class="tool-btn" onclick="openAppsModal()" title="98 My Aplikasi"><svg class="ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg><span class="tool-lbl">Aplikasi</span></button>
+        <button class="tool-btn" id="hdrAppsBtn" onclick="openAppsModal()" title="101 My Aplikasi"><svg class="ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg><span class="tool-lbl">Aplikasi</span></button>
         <button class="tool-btn icon-only" onclick="openCreatorModal()" title="Profil Pengembang"><svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#fbbf24" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></button>
       </div>
     </div>
@@ -1225,12 +1416,12 @@ html:not(.dark) .mp-item { background: rgba(248,250,252,.92); }
 
   <footer id="pageFoot">
     <div style="max-width:1100px;margin:0 auto;display:flex;flex-direction:column;gap:6px;align-items:center">
-      <div><strong style="color:var(--em2)">ASMAUL HUSNA PRO v1.4</strong> — Dibangun oleh <strong>Ir. Mohamad Hartadi (Adi)</strong> · Kudus, Jawa Tengah</div>
+      <div><strong style="color:var(--em2)">ASMAUL HUSNA PRO v1.5</strong> — Dibangun oleh <strong>Ir. Mohamad Hartadi (Adi)</strong> · Kudus, Jawa Tengah</div>
       <div class="flex gap-3 flex-wrap justify-center">
         <a href="https://adikds-byte.github.io/My-Profil/" target="_blank" rel="noopener">My Profil</a>
         <a href="https://newbieonline7.blogspot.com/" target="_blank" rel="noopener">Blog Newbie Online</a>
         <a href="https://www.facebook.com/hartadi.kds" target="_blank" rel="noopener">Facebook</a>
-        <button onclick="openAppsModal()" style="color:var(--am2);font-weight:700">98 My Aplikasi</button>
+        <button id="footAppsBtn" onclick="openAppsModal()" style="color:var(--am2);font-weight:700">101 My Aplikasi</button>
         <button onclick="openCreatorModal()" style="color:var(--cy2);font-weight:700">Profil Pengembang</button>
         <button onclick="openHelp('etika')" style="color:var(--em2);font-weight:700">Etika &amp; Adab Berdoa</button>
       </div>
@@ -1239,19 +1430,33 @@ html:not(.dark) .mp-item { background: rgba(248,250,252,.92); }
   </footer>
 </div>
 
-<!-- ==================== FLOATING DOCK & ANIMATED SIRI ORB ==================== -->
-<div class="fab-dock no-print" aria-label="Aksi Cepat">
-  <button class="dock-btn" style="background:linear-gradient(135deg,#065f46,#0d9488)" onclick="toggleMusic()" aria-label="Pemutar Musik Ambient">
-    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
-    <span class="dock-tip">Ambient Audio</span>
-  </button>
-  <button class="dock-btn pulse" style="background:linear-gradient(135deg,#0284c7,#059669)" onclick="toggleChat()" aria-label="Chatbot AI Visual">
-    <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="10" rx="2"/><circle cx="12" cy="5" r="2"/><path d="M12 7v4M8 16h.01M16 16h.01"/></svg>
-    <span class="dock-tip">NOOR AI (C)</span>
-  </button>
-  <button class="dock-btn siri-orb-btn" id="siriOrb" onclick="toggleVoicePanel()" aria-label="Asisten Suara Siri">
-    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2M12 19v4M8 23h8"/></svg>
-    <span class="dock-tip">Suara Siri (V)</span>
+<!-- ==================== FLOATING DOCK (HIDE/UNHIDE) + AL-QUR'AN + SIRI ==================== -->
+<div class="fab-dock no-print" id="fabDock" aria-label="Aksi Cepat">
+  <div class="fab-items" id="fabItems">
+    <button class="dock-btn" style="background:linear-gradient(135deg,#065f46,#0d9488)" onclick="toggleMusic()" aria-label="Pemutar Musik Ambient">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+      <span class="dock-tip">Ambient Audio</span>
+    </button>
+    <button class="dock-btn pulse" style="background:linear-gradient(135deg,#0284c7,#059669)" onclick="toggleChat()" aria-label="Chatbot AI Visual">
+      <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="10" rx="2"/><circle cx="12" cy="5" r="2"/><path d="M12 7v4M8 16h.01M16 16h.01"/></svg>
+      <span class="dock-tip">NOOR AI (C)</span>
+    </button>
+    <a class="dock-btn dock-quran" href="https://adikds-byte.github.io/-Al-Qur-an-Digital/" target="_blank" rel="noopener noreferrer" aria-label="Buka Al-Qur'an Digital">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fef3c7" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M2 5.5A2.5 2.5 0 0 1 4.5 3H11a2 2 0 0 1 2 2v14.5a2 2 0 0 0-2-2H4.5A2.5 2.5 0 0 0 2 20z"/>
+        <path d="M22 5.5A2.5 2.5 0 0 0 19.5 3H13a2 2 0 0 0-2 2v14.5a2 2 0 0 1 2-2h6.5A2.5 2.5 0 0 1 22 20z"/>
+        <path d="M12 2.2l1.2 1.2L12 4.6l-1.2-1.2z" fill="#fde68a" stroke="none"/>
+      </svg>
+      <span class="dock-tip">Al-Qur'an Digital</span>
+    </a>
+    <button class="dock-btn siri-orb-btn" id="siriOrb" onclick="toggleVoicePanel()" aria-label="Asisten Suara Siri">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2M12 19v4M8 23h8"/></svg>
+      <span class="dock-tip">Suara Siri (V)</span>
+    </button>
+  </div>
+  <button class="fab-toggle-btn" id="fabToggleBtn" onclick="toggleFabDock()" aria-label="Sembunyikan tombol melayang" aria-expanded="true" title="Sembunyikan / Tampilkan Tombol Melayang">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+    <span class="fab-toggle-lbl">Menu</span>
   </button>
 </div>
 
@@ -1358,7 +1563,7 @@ html:not(.dark) .mp-item { background: rgba(248,250,252,.92); }
   <div class="ah-card" id="ahCard" data-sec-ok="1">
     <div class="ah-laser"></div>
     <i class="ah-br tl"></i><i class="ah-br tr"></i><i class="ah-br bl"></i><i class="ah-br br"></i>
-    <div class="ah-corner-tag"><span>SYS.SHIELD // v1.4</span><span id="ahLevelTag">TINGKAT: TINGGI</span></div>
+    <div class="ah-corner-tag"><span>SYS.SHIELD // v1.5</span><span id="ahLevelTag">TINGKAT: TINGGI</span></div>
 
     <div class="ah-emblem" aria-hidden="true">
       <div class="ah-shock"></div>
@@ -1424,7 +1629,7 @@ html:not(.dark) .mp-item { background: rgba(248,250,252,.92); }
 
 <div id="toasts"></div>
 
-<script type="application/json" id="appsData">[{"u": "https://adikds-byte.github.io/My-Profil/", "n": "My Profil", "cat": "Animasi & AI"}, {"u": "https://adikds-byte.github.io/MATRIX-ORBIT-3D/", "n": "MATRIX 3D ORBIT WORLD", "cat": "Animasi & AI"}, {"u": "https://adikds.github.io/jarvis-ai/", "n": "JARVIS AI", "cat": "AI & Agent"}, {"u": "https://adikds.github.io/-Doa-Digital-Pro/", "n": "Doa Digital Pro", "cat": "Religi & Islami"}, {"u": "https://adikds-byte.github.io/-Al-Qur-an-Digital/", "n": "Al-Quran Karim", "cat": "Religi & Islami"}, {"u": "https://adikds-byte.github.io/MASJID-AL-HUDA/", "n": "Masjid Al-Huda", "cat": "Religi & Islami"}, {"u": "https://adikds.github.io/ai-meeting-assistant/", "n": "AI Meeting Pro", "cat": "AI & Produktivitas"}, {"u": "https://adikds.github.io/NEXUS-PAGE-AGENT-VER.1.0/", "n": "Nexus Page Agent", "cat": "AI & Agent"}, {"u": "https://adikds-byte.github.io/Mining-Safety-Toolbox-Pro-30/", "n": "Mining SafetyToolbox", "cat": "Geoteknik & Sipil"}, {"u": "https://adikds.github.io/APEX-Foundations-v3.1-Geotechnical-AI-/", "n": "Apex Foundations", "cat": "Geoteknik & Sipil"}, {"u": "https://adikds.github.io/ANALISIS-PONDASI-TELAPAK-/", "n": "Analisis Pondasi", "cat": "Geoteknik & Sipil"}, {"u": "https://adikds.github.io/AASHTO-SOIL-CLASSIFIER/", "n": "AASHTO Soil", "cat": "Geoteknik & Sipil"}, {"u": "https://adikds-byte.github.io/MINING-GEOLOGIST-PRO-v2.0/", "n": "Minning Geologist", "cat": "Geoteknik & Sipil"}, {"u": "https://adikds-byte.github.io/GEOLOGI-COMMAND-CENTRE/", "n": "Geologi Command Center", "cat": "Geoteknik & Sipil"}, {"u": "https://adikds.github.io/ATLAS-GEOTEKNIK/", "n": "Atlas Geoteknik", "cat": "Geoteknik & Sipil"}, {"u": "https://adikds.github.io/GeoStructPro-15-Essential-Geotechnical-Formulas/", "n": "GeoStructPro 15", "cat": "Geoteknik & Sipil"}, {"u": "https://adikds.github.io/GEOSTRUCT-PRO-20-FORMULA-GEOTECHNICAL/", "n": "GeoStruct Pro 20", "cat": "Geoteknik & Sipil"}, {"u": "https://adikds.github.io/UNIFIED-SOIL-CLASSIFICATION-SYSTEM/", "n": "USCS Soil", "cat": "Geoteknik & Sipil"}, {"u": "https://adikds-byte.github.io/SLOPE-STABILITY-ANALISIS-FAKTOR-KEAMANAN-LERENG/", "n": "Analisis Stabilitas Lereng", "cat": "Geoteknik & Sipil"}, {"u": "https://adikds.github.io/WAY-APU-DAM/", "n": "Way Apu Dam", "cat": "Bendungan & Hidrologi"}, {"u": "https://adikds.github.io/INTEGRATED-DAM-ANALYTICS-ASSESSMENT-SYSTEM/", "n": "Dam Analytics", "cat": "Bendungan & Hidrologi"}, {"u": "https://adikds.github.io/SISTEM-MONITORING-SEISMIK-PERINGATAN-TSUNAMI/", "n": "Monitoring Seismik", "cat": "Seismik & Mitigasi"}, {"u": "https://adikds.github.io/MONITORING-PREDIKSI-STATUS-EI-NI-O-LA-NI-A/", "n": "El Nino La Nina", "cat": "Klimatologi & Cuaca"}, {"u": "https://adikds.github.io/MONITORING-PREDIKSI-ANGIN-MUSON-INDONESIA/", "n": "Monitoring Cuaca", "cat": "Klimatologi & Cuaca"}, {"u": "https://adikds.github.io/AERORADAR-PRO/", "n": "AeroRadar Pro", "cat": "Radar & Navigasi"}, {"u": "https://adikds.github.io/HYDRACANAL-PRO-GEOMETRIC-DESIGN/", "n": "HydraCanal Pro", "cat": "Geoteknik & Sipil"}, {"u": "https://adikds.github.io/EVENT-DRIVEN-ARCHITECTURE-FOR-AI-AGENTS/", "n": "EDA AI Agents", "cat": "AI & Agent"}, {"u": "https://adikds.github.io/edu-market-pro/", "n": "EduMarket Pro", "cat": "Edukasi & Pasar"}, {"u": "https://adikds.github.io/iptv-terminal/", "n": "IPTV Terminal", "cat": "Media & Streaming"}, {"u": "https://adikds.github.io/TV-streaming-live/", "n": "TV Streaming Live", "cat": "Media & Streaming"}, {"u": "https://adikds-byte.github.io/TB-SINAR-MURIA/", "n": "Aplikasi Kasir TB. Sinar Muria", "cat": "Bisnis & Kasir"}, {"u": "https://adikds-byte.github.io/SEBLAK-ASMARA/", "n": "Aplikasi Kasir", "cat": "Bisnis & Kasir"}, {"u": "https://adikds-byte.github.io/Aplikasi-Point-of-Sale-POS-sistem-kasir/", "n": "Aplikasi Sistem Kasir", "cat": "Bisnis & Kasir"}, {"u": "https://adikds.github.io/pos-system/", "n": "POS Terminal Pro", "cat": "Bisnis & Kasir"}, {"u": "https://adikds.github.io/Aplikasi_Point_of_Sale_-POS-_atau_sistem_kasir/", "n": "POS Kasir", "cat": "Bisnis & Kasir"}, {"u": "https://adikds.github.io/business-suite/", "n": "Business Suite", "cat": "Bisnis & Manajemen"}, {"u": "https://adikds.github.io/stock-manager/", "n": "Stock Manager", "cat": "Bisnis & Manajemen"}, {"u": "https://adikds.github.io/financial-planner/", "n": "Financial Planner", "cat": "Keuangan & Finansial"}, {"u": "https://adikds.github.io/KEUANGANKU/", "n": "Keuanganku", "cat": "Keuangan & Finansial"}, {"u": "https://adikds.github.io/DOKTER-AI/", "n": "DOKTER AI EXPERT", "cat": "Medis & Kesehatan"}, {"u": "https://adikds-byte.github.io/HabitFlow_Pro/", "n": "HabitFlow", "cat": "Medis & Kesehatan"}, {"u": "https://adikds-byte.github.io/APOTEK-DARUSSYIFA/", "n": "APOTIK DARUSSYIFA", "cat": "Medis & Kesehatan"}, {"u": "https://adikds.github.io/DARUSSYIFA-MEDIKA/", "n": "DARUSSYIFA V.5.0", "cat": "Medis & Kesehatan"}, {"u": "https://adikds.github.io/DARUSSYIFA_MEDIKA/", "n": "DARUSSYIFA V.2.0", "cat": "Medis & Kesehatan"}, {"u": "https://adikds.github.io/SMILE-SYIFA-AI/", "n": "SMILE SYIFA AI", "cat": "Medis & Kesehatan"}, {"u": "https://adikds.github.io/SKIN_SYIFA_AI/", "n": "SKIN SYIFA AI", "cat": "Medis & Kesehatan"}, {"u": "https://adikds.github.io/NEURO-PSYCH_AI/", "n": "NEURO-PSYCH AI", "cat": "Medis & Kesehatan"}, {"u": "https://adikds.github.io/-MEGA-ATLAS-FKG/", "n": "Mega Atlas FKG", "cat": "Medis & Kesehatan"}, {"u": "https://adikds.github.io/Mega-Atlas-Kedokteran-Neurologi-Bedah-Syaraf/", "n": "Neurology Atlas", "cat": "Medis & Kesehatan"}, {"u": "https://adikds-byte.github.io/NutriTrackID-Kuliner-Makro-Kalkulator/", "n": "NutriTrackID Kuliner Makro Kalkulator", "cat": "Medis & Kesehatan"}, {"u": "https://adikds.github.io/STATISTICS_for_ENGINEERS-/", "n": "Statistics Engineers", "cat": "Teknik & Sains"}, {"u": "https://adikds.github.io/AI-VIDEO-EDITOR/", "n": "AI Video Editor", "cat": "Multimedia & AI"}, {"u": "https://adikds.github.io/SIMULASI-DAN-JADWAL-SERTA-SCOR-WORLD-CUP-2026/", "n": "World Cup 2026", "cat": "Olahraga & Hiburan"}, {"u": "https://adikds.github.io/FREE-CLAUDE-CODE/", "n": "Free Claude Code", "cat": "AI & Developer"}, {"u": "https://adikds.github.io/konstruksi-ai/", "n": "KONAI Pro", "cat": "Geoteknik & Sipil"}, {"u": "https://adikds.github.io/pabrik-ai/", "n": "Pabrik AI Pro", "cat": "AI & Industri"}, {"u": "https://adikds.github.io/gudang-bulog/", "n": "Gudang Bulog FEM", "cat": "Geoteknik & Sipil"}, {"u": "https://adikds.github.io/Adi_Newbie/", "n": "ADI NEWBIE", "cat": "Personal & Portofolio"}, {"u": "https://famelack.com/radio/id", "n": "Famelack Radio ID", "cat": "Media & Streaming"}, {"u": "https://famelack.com/tv/id", "n": "Famelack TV ID", "cat": "Media & Streaming"}, {"u": "https://www.f15library.com/", "n": "F15 Library", "cat": "Edukasi & Perpustakaan"}, {"u": "https://adikds-byte.github.io/InaTEWS-Pro-v45/", "n": "InaTEWS Pro Tsunami", "cat": "Seismik & Mitigasi"}, {"u": "https://adikds-byte.github.io/ABRASI-SHIELD-PRO-Penanganan-Abrasi-Pesisir/", "n": "ABRASI SHIELD", "cat": "Seismik & Mitigasi"}, {"u": "https://adikds-byte.github.io/Seismic_Site_Report_Pro/", "n": "Seismic Site Report Pro", "cat": "Seismik & Mitigasi"}, {"u": "https://adikds-byte.github.io/DSS-Sedimen-Pro-v4.81-Pro/", "n": "DSS Sedimen Pro", "cat": "Pesisir & Sedimen"}, {"u": "https://adikds-byte.github.io/COASTAL-SWI-ENGINE-PRO/", "n": "Coastal SWI Engine", "cat": "Pesisir & Coastal SWI"}, {"u": "https://adikds-byte.github.io/Indonesia_Dams_DSS/", "n": "Indonesia Dams DSS", "cat": "Bendungan & Energy"}, {"u": "https://adikds-byte.github.io/GeoStruct_Pro_Master_Edition/", "n": "GeoStruct Pro Master", "cat": "Geoteknik & Sipil"}, {"u": "https://adikds-byte.github.io/SoilLabKit-Pro-Master-Edition-V7.0/", "n": "SoilLabKit Pro", "cat": "Geoteknik & Sipil"}, {"u": "https://adikds-byte.github.io/kalkulator_budget_rumah_pro_v2.7/", "n": "Kalkulator Budget Rumah", "cat": "Budget & Home"}, {"u": "https://adikds-byte.github.io/GeoTestKit-PRO-V1.0/", "n": "GeoTestKit-PRO", "cat": "Geoteknik & Sipil"}, {"u": "https://adikds-byte.github.io/AL-FALAK-RAMADAN-SIKLUS-33-TAHUN/", "n": "AL FALAK RAMADAN", "cat": "Religi & Islami"}, {"u": "https://adikds-byte.github.io/BENDUNGAN-TAILING-COMMAND-CENTRE/", "n": "Tailing Dam Command Centre", "cat": "Geoteknik & Sipil"}, {"u": "https://adikds-byte.github.io/DCPKit-Pro/", "n": "DCPKit Pro", "cat": "Geoteknik & Sipil"}, {"u": "https://adikds-byte.github.io/Simulasi-dan-Analisis-SaboDam/", "n": "SaboDam Analisis", "cat": "Geoteknik & Sipil"}, {"u": "https://adikds-byte.github.io/SISTEM-SIMULASI-ANALISIS-STABILITAS-BENDUNGAN-BETON-GRAVITASI-TRAPESIUM-v5.6-PRO/", "n": "Gravity Dam Analisis", "cat": "Geoteknik & Sipil"}, {"u": "https://adikds-byte.github.io/GEOSTRUCT-BUILDING-PRO-v7.0-Analisis-Struktur-/", "n": "Analisis Struktur", "cat": "Geoteknik & Sipil"}, {"u": "https://adikds-byte.github.io/HYDROPOWER-PRO-DSS-DESIGN-STUDIO-v9.0/", "n": "HYDROPOWER DSS DESIGN STUDIO", "cat": "HydroPower & Sipil"}, {"u": "https://adikds-byte.github.io/DSS-Bendungan-Poso-1-PLTA-Poso-515-MW-Poso-Energy/", "n": "HYDROPOWER DSS Poso Energy Simulasi", "cat": "HydroPower & Sipil"}, {"u": "https://adikds-byte.github.io/USLE-SDR-SEDIMENT-YIELD-CONVERTER-/", "n": "USLE SDR SEDIMENT YIELD CONVERTER", "cat": "Hidrologi & Sedimentasi"}, {"u": "https://adikds-byte.github.io/MinePond-Studio-PRO/", "n": "MinePond Studio PRO", "cat": "Hidrologi & Sedimentasi"}, {"u": "https://adikds-byte.github.io/X-civil-Structure-Pro/", "n": "X-Civil Structure Pro", "cat": "Struktur & Sipil"}, {"u": "https://adikds-byte.github.io/BuildRAB-AI-Estimasi-RAB-Kontrol-Budget-Analisis-Realisasi./", "n": "BuildRAB AI (RAB Kontrol)", "cat": "Kalkulator & Rumah"}, {"u": "https://newbieonline7.blogspot.com/", "n": "My Blog Engineering & AI", "cat": "Blog Artikel & AI"}, {"u": "https://adikds-byte.github.io/HACKER-SCREEN-HUD/", "n": "Simulasi Hacker", "cat": "Animasi & AI"}, {"u": "https://adikds-byte.github.io/Play-Music-X-Ray/", "n": "Play Music X Ray", "cat": "Media & Streaming"}, {"u": "https://adikds-byte.github.io/-AIR-STRINGS-PRO/", "n": "Air String Pro", "cat": "Media & Streaming"}, {"u": "https://adikds-byte.github.io/X-Ray_Mirror/", "n": "X Ray Mirror", "cat": "AI & Agent"}, {"u": "https://adikds-byte.github.io/SAFETY-OFFICER-45-DAY-ADAPTATION-KPI-HSE-COMMAND-CENTRE-PRO-/", "n": "45 Days Safety Officer", "cat": "K3 & HSE"}, {"u": "https://adikds-byte.github.io/LEAPFROG-GEO-Pemodelan-Litologi-3D-Implicit-Investigasi-Lapangan", "n": "Leapfrog Geo Borlog & Pemodelan", "cat": "Geoteknik & Sipil"}, {"u": "https://adikds-byte.github.io/INSTRUMENTASI-GEOTEKNIK-HIDROGEOLOGI-PAD-C-EXTENSION-Integritas-Geomembran-Kendali-TARP", "n": "Instrumentasi Geoteknik & Kendali TARP", "cat": "Geoteknik & Sipil"}, {"u": "https://adikds-byte.github.io/HS-GOLD-SPECTRAGEO-PRO-/", "n": "HS-Gold SpectraGeo Pro", "cat": "Geosains & Eksplorasi"}, {"u": "https://adikds-byte.github.io/COSMOS-EXPLORER-PRO-ENSIKLOPEDIA-3D-TATA-SURYA-GALAKSI/", "n": "Insklopedia Tata Surya", "cat": "AI & Agent"}, {"u": "https://adikds-byte.github.io/Earth-Watch-Indonesia/", "n": "Earth Watch Indonesia", "cat": "AI & Agent"}, {"u": "https://adikds-byte.github.io/SISTEM-SIMULASI-ANALISIS-HIDRAULIKA-PELIMPAH-BENDUNGAN/", "n": "Sistem Simulasi Analisis Hidraulika Pelimpah Bendungan", "cat": "Geoteknik & Sipil"}, {"u": "https://adikds-byte.github.io/DAYA-DUKUNG-TANAH-PRO-SOIL-BEARING-CAPACITY/", "n": "Analisis Daya Dukung Tanah", "cat": "Geoteknik & Sipil"}, {"u": "https://adikds-byte.github.io/MONITORING-PREDIKSI-CUACA/", "n": "Monitoring Cuaca", "cat": "Klimatologi & Cuaca"}, {"u": "https://adikds-byte.github.io/Primbon-Jawa/", "n": "Primbon Jawa", "cat": "Budaya & Tradisi"}]</script>
+<script type="application/json" id="appsData">[{"u": "https://adikds-byte.github.io/My-Profil/", "n": "My Profil", "cat": "Animasi & AI"}, {"u": "https://adikds-byte.github.io/MATRIX-ORBIT-3D/", "n": "MATRIX 3D ORBIT WORLD", "cat": "Animasi & AI"}, {"u": "https://adikds.github.io/jarvis-ai/", "n": "JARVIS AI", "cat": "AI & Agent"}, {"u": "https://adikds.github.io/-Doa-Digital-Pro/", "n": "Doa Digital Pro", "cat": "Religi & Islami"}, {"u": "https://adikds-byte.github.io/-Al-Qur-an-Digital/", "n": "Al-Quran Karim", "cat": "Religi & Islami"}, {"u": "https://adikds-byte.github.io/MASJID-AL-HUDA/", "n": "Masjid Al-Huda", "cat": "Religi & Islami"}, {"u": "https://adikds.github.io/ai-meeting-assistant/", "n": "AI Meeting Pro", "cat": "AI & Produktivitas"}, {"u": "https://adikds.github.io/NEXUS-PAGE-AGENT-VER.1.0/", "n": "Nexus Page Agent", "cat": "AI & Agent"}, {"u": "https://adikds-byte.github.io/Mining-Safety-Toolbox-Pro-30/", "n": "Mining SafetyToolbox", "cat": "Geoteknik & Sipil"}, {"u": "https://adikds.github.io/APEX-Foundations-v3.1-Geotechnical-AI-/", "n": "Apex Foundations", "cat": "Geoteknik & Sipil"}, {"u": "https://adikds.github.io/ANALISIS-PONDASI-TELAPAK-/", "n": "Analisis Pondasi", "cat": "Geoteknik & Sipil"}, {"u": "https://adikds.github.io/AASHTO-SOIL-CLASSIFIER/", "n": "AASHTO Soil", "cat": "Geoteknik & Sipil"}, {"u": "https://adikds-byte.github.io/MINING-GEOLOGIST-PRO-v2.0/", "n": "Minning Geologist", "cat": "Geoteknik & Sipil"}, {"u": "https://adikds-byte.github.io/GEOLOGI-COMMAND-CENTRE/", "n": "Geologi Command Center", "cat": "Geoteknik & Sipil"}, {"u": "https://adikds.github.io/ATLAS-GEOTEKNIK/", "n": "Atlas Geoteknik", "cat": "Geoteknik & Sipil"}, {"u": "https://adikds.github.io/GeoStructPro-15-Essential-Geotechnical-Formulas/", "n": "GeoStructPro 15", "cat": "Geoteknik & Sipil"}, {"u": "https://adikds.github.io/GEOSTRUCT-PRO-20-FORMULA-GEOTECHNICAL/", "n": "GeoStruct Pro 20", "cat": "Geoteknik & Sipil"}, {"u": "https://adikds.github.io/UNIFIED-SOIL-CLASSIFICATION-SYSTEM/", "n": "USCS Soil", "cat": "Geoteknik & Sipil"}, {"u": "https://adikds-byte.github.io/SLOPE-STABILITY-ANALISIS-FAKTOR-KEAMANAN-LERENG/", "n": "Analisis Stabilitas Lereng", "cat": "Geoteknik & Sipil"}, {"u": "https://adikds.github.io/WAY-APU-DAM/", "n": "Way Apu Dam", "cat": "Bendungan & Hidrologi"}, {"u": "https://adikds.github.io/INTEGRATED-DAM-ANALYTICS-ASSESSMENT-SYSTEM/", "n": "Dam Analytics", "cat": "Bendungan & Hidrologi"}, {"u": "https://adikds.github.io/SISTEM-MONITORING-SEISMIK-PERINGATAN-TSUNAMI/", "n": "Monitoring Seismik", "cat": "Seismik & Mitigasi"}, {"u": "https://adikds.github.io/MONITORING-PREDIKSI-STATUS-EI-NI-O-LA-NI-A/", "n": "El Nino La Nina", "cat": "Klimatologi & Cuaca"}, {"u": "https://adikds.github.io/MONITORING-PREDIKSI-ANGIN-MUSON-INDONESIA/", "n": "Monitoring Cuaca", "cat": "Klimatologi & Cuaca"}, {"u": "https://adikds.github.io/AERORADAR-PRO/", "n": "AeroRadar Pro", "cat": "Radar & Navigasi"}, {"u": "https://adikds.github.io/HYDRACANAL-PRO-GEOMETRIC-DESIGN/", "n": "HydraCanal Pro", "cat": "Geoteknik & Sipil"}, {"u": "https://adikds.github.io/EVENT-DRIVEN-ARCHITECTURE-FOR-AI-AGENTS/", "n": "EDA AI Agents", "cat": "AI & Agent"}, {"u": "https://adikds.github.io/edu-market-pro/", "n": "EduMarket Pro", "cat": "Edukasi & Pasar"}, {"u": "https://adikds.github.io/iptv-terminal/", "n": "IPTV Terminal", "cat": "Media & Streaming"}, {"u": "https://adikds.github.io/TV-streaming-live/", "n": "TV Streaming Live", "cat": "Media & Streaming"}, {"u": "https://adikds-byte.github.io/TB-SINAR-MURIA/", "n": "Aplikasi Kasir TB. Sinar Muria", "cat": "Bisnis & Kasir"}, {"u": "https://adikds-byte.github.io/SEBLAK-ASMARA/", "n": "Aplikasi Kasir", "cat": "Bisnis & Kasir"}, {"u": "https://adikds-byte.github.io/Aplikasi-Point-of-Sale-POS-sistem-kasir/", "n": "Aplikasi Sistem Kasir", "cat": "Bisnis & Kasir"}, {"u": "https://adikds.github.io/pos-system/", "n": "POS Terminal Pro", "cat": "Bisnis & Kasir"}, {"u": "https://adikds.github.io/Aplikasi_Point_of_Sale_-POS-_atau_sistem_kasir/", "n": "POS Kasir", "cat": "Bisnis & Kasir"}, {"u": "https://adikds.github.io/business-suite/", "n": "Business Suite", "cat": "Bisnis & Manajemen"}, {"u": "https://adikds.github.io/stock-manager/", "n": "Stock Manager", "cat": "Bisnis & Manajemen"}, {"u": "https://adikds.github.io/financial-planner/", "n": "Financial Planner", "cat": "Keuangan & Finansial"}, {"u": "https://adikds.github.io/KEUANGANKU/", "n": "Keuanganku", "cat": "Keuangan & Finansial"}, {"u": "https://adikds.github.io/DOKTER-AI/", "n": "DOKTER AI EXPERT", "cat": "Medis & Kesehatan"}, {"u": "https://adikds-byte.github.io/HabitFlow_Pro/", "n": "HabitFlow", "cat": "Medis & Kesehatan"}, {"u": "https://adikds-byte.github.io/APOTEK-DARUSSYIFA/", "n": "APOTIK DARUSSYIFA", "cat": "Medis & Kesehatan"}, {"u": "https://adikds.github.io/DARUSSYIFA-MEDIKA/", "n": "DARUSSYIFA V.5.0", "cat": "Medis & Kesehatan"}, {"u": "https://adikds.github.io/DARUSSYIFA_MEDIKA/", "n": "DARUSSYIFA V.2.0", "cat": "Medis & Kesehatan"}, {"u": "https://adikds.github.io/SMILE-SYIFA-AI/", "n": "SMILE SYIFA AI", "cat": "Medis & Kesehatan"}, {"u": "https://adikds.github.io/SKIN_SYIFA_AI/", "n": "SKIN SYIFA AI", "cat": "Medis & Kesehatan"}, {"u": "https://adikds.github.io/NEURO-PSYCH_AI/", "n": "NEURO-PSYCH AI", "cat": "Medis & Kesehatan"}, {"u": "https://adikds.github.io/-MEGA-ATLAS-FKG/", "n": "Mega Atlas FKG", "cat": "Medis & Kesehatan"}, {"u": "https://adikds.github.io/Mega-Atlas-Kedokteran-Neurologi-Bedah-Syaraf/", "n": "Neurology Atlas", "cat": "Medis & Kesehatan"}, {"u": "https://adikds-byte.github.io/NutriTrackID-Kuliner-Makro-Kalkulator/", "n": "NutriTrackID Kuliner Makro Kalkulator", "cat": "Medis & Kesehatan"}, {"u": "https://adikds.github.io/STATISTICS_for_ENGINEERS-/", "n": "Statistics Engineers", "cat": "Teknik & Sains"}, {"u": "https://adikds.github.io/AI-VIDEO-EDITOR/", "n": "AI Video Editor", "cat": "Multimedia & AI"}, {"u": "https://adikds.github.io/SIMULASI-DAN-JADWAL-SERTA-SCOR-WORLD-CUP-2026/", "n": "World Cup 2026", "cat": "Olahraga & Hiburan"}, {"u": "https://adikds.github.io/FREE-CLAUDE-CODE/", "n": "Free Claude Code", "cat": "AI & Developer"}, {"u": "https://adikds.github.io/konstruksi-ai/", "n": "KONAI Pro", "cat": "Geoteknik & Sipil"}, {"u": "https://adikds.github.io/pabrik-ai/", "n": "Pabrik AI Pro", "cat": "AI & Industri"}, {"u": "https://adikds.github.io/gudang-bulog/", "n": "Gudang Bulog FEM", "cat": "Geoteknik & Sipil"}, {"u": "https://adikds.github.io/Adi_Newbie/", "n": "ADI NEWBIE", "cat": "Personal & Portofolio"}, {"u": "https://famelack.com/radio/id", "n": "Famelack Radio ID", "cat": "Media & Streaming"}, {"u": "https://famelack.com/tv/id", "n": "Famelack TV ID", "cat": "Media & Streaming"}, {"u": "https://www.f15library.com/", "n": "F15 Library", "cat": "Edukasi & Perpustakaan"}, {"u": "https://adikds-byte.github.io/InaTEWS-Pro-v45/", "n": "InaTEWS Pro Tsunami", "cat": "Seismik & Mitigasi"}, {"u": "https://adikds-byte.github.io/ABRASI-SHIELD-PRO-Penanganan-Abrasi-Pesisir/", "n": "ABRASI SHIELD", "cat": "Seismik & Mitigasi"}, {"u": "https://adikds-byte.github.io/Seismic_Site_Report_Pro/", "n": "Seismic Site Report Pro", "cat": "Seismik & Mitigasi"}, {"u": "https://adikds-byte.github.io/DSS-Sedimen-Pro-v4.81-Pro/", "n": "DSS Sedimen Pro", "cat": "Pesisir & Sedimen"}, {"u": "https://adikds-byte.github.io/COASTAL-SWI-ENGINE-PRO/", "n": "Coastal SWI Engine", "cat": "Pesisir & Coastal SWI"}, {"u": "https://adikds-byte.github.io/Indonesia_Dams_DSS/", "n": "Indonesia Dams DSS", "cat": "Bendungan & Energy"}, {"u": "https://adikds-byte.github.io/GeoStruct_Pro_Master_Edition/", "n": "GeoStruct Pro Master", "cat": "Geoteknik & Sipil"}, {"u": "https://adikds-byte.github.io/SoilLabKit-Pro-Master-Edition-V7.0/", "n": "SoilLabKit Pro", "cat": "Geoteknik & Sipil"}, {"u": "https://adikds-byte.github.io/kalkulator_budget_rumah_pro_v2.7/", "n": "Kalkulator Budget Rumah", "cat": "Budget & Home"}, {"u": "https://adikds-byte.github.io/GeoTestKit-PRO-V1.0/", "n": "GeoTestKit-PRO", "cat": "Geoteknik & Sipil"}, {"u": "https://adikds-byte.github.io/AL-FALAK-RAMADAN-SIKLUS-33-TAHUN/", "n": "AL FALAK RAMADAN", "cat": "Religi & Islami"}, {"u": "https://adikds-byte.github.io/BENDUNGAN-TAILING-COMMAND-CENTRE/", "n": "Tailing Dam Command Centre", "cat": "Geoteknik & Sipil"}, {"u": "https://adikds-byte.github.io/DCPKit-Pro/", "n": "DCPKit Pro", "cat": "Geoteknik & Sipil"}, {"u": "https://adikds-byte.github.io/Simulasi-dan-Analisis-SaboDam/", "n": "SaboDam Analisis", "cat": "Geoteknik & Sipil"}, {"u": "https://adikds-byte.github.io/SISTEM-SIMULASI-ANALISIS-STABILITAS-BENDUNGAN-BETON-GRAVITASI-TRAPESIUM-v5.6-PRO/", "n": "Gravity Dam Analisis", "cat": "Geoteknik & Sipil"}, {"u": "https://adikds-byte.github.io/GEOSTRUCT-BUILDING-PRO-v7.0-Analisis-Struktur-/", "n": "Analisis Struktur", "cat": "Geoteknik & Sipil"}, {"u": "https://adikds-byte.github.io/HYDROPOWER-PRO-DSS-DESIGN-STUDIO-v9.0/", "n": "HYDROPOWER DSS DESIGN STUDIO", "cat": "HydroPower & Sipil"}, {"u": "https://adikds-byte.github.io/DSS-Bendungan-Poso-1-PLTA-Poso-515-MW-Poso-Energy/", "n": "HYDROPOWER DSS Poso Energy Simulasi", "cat": "HydroPower & Sipil"}, {"u": "https://adikds-byte.github.io/USLE-SDR-SEDIMENT-YIELD-CONVERTER-/", "n": "USLE SDR SEDIMENT YIELD CONVERTER", "cat": "Hidrologi & Sedimentasi"}, {"u": "https://adikds-byte.github.io/MinePond-Studio-PRO/", "n": "MinePond Studio PRO", "cat": "Hidrologi & Sedimentasi"}, {"u": "https://adikds-byte.github.io/X-civil-Structure-Pro/", "n": "X-Civil Structure Pro", "cat": "Struktur & Sipil"}, {"u": "https://adikds-byte.github.io/BuildRAB-AI-Estimasi-RAB-Kontrol-Budget-Analisis-Realisasi./", "n": "BuildRAB AI (RAB Kontrol)", "cat": "Kalkulator & Rumah"}, {"u": "https://newbieonline7.blogspot.com/", "n": "My Blog Engineering & AI", "cat": "Blog Artikel & AI"}, {"u": "https://adikds-byte.github.io/HACKER-SCREEN-HUD/", "n": "Simulasi Hacker", "cat": "Animasi & AI"}, {"u": "https://adikds-byte.github.io/Play-Music-X-Ray/", "n": "Play Music X Ray", "cat": "Media & Streaming"}, {"u": "https://adikds-byte.github.io/-AIR-STRINGS-PRO/", "n": "Air String Pro", "cat": "Media & Streaming"}, {"u": "https://adikds-byte.github.io/X-Ray_Mirror/", "n": "X Ray Mirror", "cat": "AI & Agent"}, {"u": "https://adikds-byte.github.io/SAFETY-OFFICER-45-DAY-ADAPTATION-KPI-HSE-COMMAND-CENTRE-PRO-/", "n": "45 Days Safety Officer", "cat": "K3 & HSE"}, {"u": "https://adikds-byte.github.io/LEAPFROG-GEO-Pemodelan-Litologi-3D-Implicit-Investigasi-Lapangan", "n": "Leapfrog Geo Borlog & Pemodelan", "cat": "Geoteknik & Sipil"}, {"u": "https://adikds-byte.github.io/INSTRUMENTASI-GEOTEKNIK-HIDROGEOLOGI-PAD-C-EXTENSION-Integritas-Geomembran-Kendali-TARP", "n": "Instrumentasi Geoteknik & Kendali TARP", "cat": "Geoteknik & Sipil"}, {"u": "https://adikds-byte.github.io/HS-GOLD-SPECTRAGEO-PRO-/", "n": "HS-Gold SpectraGeo Pro", "cat": "Geosains & Eksplorasi"}, {"u": "https://adikds-byte.github.io/COSMOS-EXPLORER-PRO-ENSIKLOPEDIA-3D-TATA-SURYA-GALAKSI/", "n": "Insklopedia Tata Surya", "cat": "AI & Agent"}, {"u": "https://adikds-byte.github.io/Earth-Watch-Indonesia/", "n": "Earth Watch Indonesia", "cat": "AI & Agent"}, {"u": "https://adikds-byte.github.io/SISTEM-SIMULASI-ANALISIS-HIDRAULIKA-PELIMPAH-BENDUNGAN/", "n": "Sistem Simulasi Analisis Hidraulika Pelimpah Bendungan", "cat": "Geoteknik & Sipil"}, {"u": "https://adikds-byte.github.io/DAYA-DUKUNG-TANAH-PRO-SOIL-BEARING-CAPACITY/", "n": "Analisis Daya Dukung Tanah", "cat": "Geoteknik & Sipil"}, {"u": "https://adikds-byte.github.io/MONITORING-PREDIKSI-CUACA/", "n": "Monitoring Cuaca", "cat": "Klimatologi & Cuaca"}, {"u": "https://adikds-byte.github.io/Primbon-Jawa/", "n": "Primbon Jawa", "cat": "Budaya & Tradisi"}, {"u": "https://adikds-byte.github.io/BENDUNGAN-URUGAN-COMMAND-CENTRE/", "n": "Analisis Keamanan Bendungan", "cat": "Bendungan & Hidrologi"}, {"u": "https://github.com/adikds-byte/StruktuRA-3D", "n": "Analisis Struktur Gedung", "cat": "Struktur & Sipil"}, {"u": "https://adikds-byte.github.io/SPT-SOIL-MECHANICS/", "n": "SPT Soil Mechanical", "cat": "Geoteknik & Sipil"}]</script>
 <script>
 // Verified 99 Asmaul Husna, Doa, Motivasi, Kata Bijak & Geodata Dataset
 const ASMA_CATEGORIES = [
@@ -2164,7 +2369,8 @@ const EarthEngine = (() => {
           float water = uReal > 0.5 ? texture2D(uSpec, vUv).r : (1.0 - texture2D(uMask, vUv).r);
 
           float lit = smoothstep(-0.10, 0.26, ndl);
-          float twilight = exp(-pow((ndl - 0.015) * 6.4, 2.0));
+          float tw = (ndl - 0.015) * 6.4;
+          float twilight = exp(-(tw * tw));
 
           vec3 col = dayCol * (0.10 + 1.10 * max(ndl, 0.0));
           col += dayCol * 0.06;
@@ -2181,7 +2387,7 @@ const EarthEngine = (() => {
 
           col += vec3(1.0, 0.52, 0.18) * twilight * 0.13;
 
-          float fres = pow(1.0 - max(dot(N, V), 0.0), 3.1);
+          float fres = pow(clamp(1.0 - max(dot(N, V), 0.0), 0.0, 1.0), 3.1);
           col += vec3(0.22, 0.55, 1.0) * fres * (0.30 + 0.62 * lit);
 
           col = pow(clamp(col, 0.0, 1.0), vec3(0.88));
@@ -2404,7 +2610,7 @@ const EarthEngine = (() => {
 
 
 /* =====================================================================
-   ASMAUL HUSNA PRO v1.4 — CORE ENGINE & 9 INTERACTIVE MODULES
+   ASMAUL HUSNA PRO v1.5 — CORE ENGINE & 9 INTERACTIVE MODULES
    ===================================================================== */
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
@@ -3488,11 +3694,11 @@ function exportWordReport() {
     `<tr><td>${a.n}</td><td dir="rtl" style="font-size:18px;font-family:'Traditional Arabic',serif">${a.ar}</td><td><b>${esc(a.lat)}</b></td><td>${esc(a.id)}</td><td>${esc(a.dalil)}</td></tr>`).join("");
   const html = `<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word"><head><meta charset="utf-8"><title>Laporan Asmaul Husna Pro</title>
   <style>body{font-family:Segoe UI,Arial,sans-serif;padding:24px}h1{color:#065f46}table{border-collapse:collapse;width:100%;margin-top:12px}th,td{border:1px solid #cbd5e1;padding:7px;font-size:12px}th{background:#d1fae5;color:#064e3b}</style></head><body>
-  <h1>LAPORAN SPIRITUAL — ASMAUL HUSNA PRO v1.4</h1>
+  <h1>LAPORAN SPIRITUAL — ASMAUL HUSNA PRO v1.5</h1>
   <p><b>Tanggal:</b> ${esc(c.masehiStr)} / ${esc(c.hijriStr)}<br><b>Progres Hafalan:</b> ${state.hafal.length}/99 Nama · <b>Total Dzikir:</b> ${state.dzikirTotal} · <b>XP:</b> ${state.xp} · <b>Favorit:</b> ${favAsma.length} Asmaul Husna</p>
   <h2>Daftar Hafalan (${hafalAsma.length ? "Sudah Dihafal" : "Contoh 15 Pertama"})</h2>
   <table><thead><tr><th>No</th><th>Arab</th><th>Transliterasi</th><th>Arti Indonesia</th><th>Dalil</th></tr></thead><tbody>${rows}</tbody></table>
-  <p style="margin-top:18px;font-size:11px;color:#64748b">Diekspor dari Asmaul Husna Pro v1.4 — Dibangun oleh Ir. Mohamad Hartadi (Adi)</p></body></html>`;
+  <p style="margin-top:18px;font-size:11px;color:#64748b">Diekspor dari Asmaul Husna Pro v1.5 — Dibangun oleh Ir. Mohamad Hartadi (Adi)</p></body></html>`;
   downloadBlob(html, `Laporan_Asmaul_Husna_${c.y}${pad2(c.m+1)}${pad2(c.d)}.doc`, "application/msword;charset=utf-8");
   toast("Laporan Word (.doc) berhasil diunduh!", "ok");
 }
@@ -3503,7 +3709,7 @@ function exportCsv() {
   toast("Data CSV 99 Asmaul Husna diunduh!", "ok");
 }
 function exportJsonBackup() {
-  const data = { app:"Asmaul Husna Pro v1.4", exported: new Date().toISOString(), favs: state.favs, hafal: state.hafal, dzikirTotal: state.dzikirTotal, dzikirLog: state.dzikirLog, xp: state.xp, cityId: state.cityId };
+  const data = { app:"Asmaul Husna Pro v1.5", exported: new Date().toISOString(), favs: state.favs, hafal: state.hafal, dzikirTotal: state.dzikirTotal, dzikirLog: state.dzikirLog, xp: state.xp, cityId: state.cityId };
   downloadBlob(JSON.stringify(data, null, 2), "Backup_Asmaul_Husna_Pro.json", "application/json");
   toast("Backup JSON berhasil diunduh!", "ok");
 }
@@ -4942,6 +5148,7 @@ function secScan(notify) {
 }
 function secScoreColor(s) { return s >= 85 ? "#6ee7b7" : s >= 65 ? "#fbbf24" : "#fb7185"; }
 function secPaint() {
+  if (!hudIsUnlocked()) return;
   const s = secState.score, col = secScoreColor(s);
   const main = document.getElementById("appMain");
   if (state.tab === "security" && main && document.getElementById("secTabRoot")) {
@@ -5021,15 +5228,185 @@ function secTabBodyHtml() {
     </div>
     <p style="font-size:.66rem;color:var(--txt3);line-height:1.6;margin-top:12px">Catatan teknis: proteksi pintasan/klik kanan berjalan di sisi peramban sebagai pencegahan antarmuka (deterrence), bukan pengunci kode mutlak terhadap akses langsung seperti <code>view-source:</code> atau menu peramban.</p>`;
 }
+// ---------- 5D. FLOATING DOCK HIDE/UNHIDE, COUNTER DINAMIS & LOGIN HUD ----------
+const FAB_KEY = "ah_fab_hidden";
+function applyFabDockState(hidden) {
+  const dock = document.getElementById("fabDock");
+  const btn = document.getElementById("fabToggleBtn");
+  if (!dock || !btn) return;
+  dock.classList.toggle("collapsed", !!hidden);
+  btn.setAttribute("aria-expanded", String(!hidden));
+  btn.setAttribute("aria-label", hidden ? "Tampilkan tombol melayang" : "Sembunyikan tombol melayang");
+  btn.title = hidden ? "Tampilkan Semua Tombol Cepat" : "Sembunyikan Tombol Cepat";
+}
+function toggleFabDock(forceHidden) {
+  const dock = document.getElementById("fabDock");
+  if (!dock) return;
+  const next = typeof forceHidden === "boolean" ? forceHidden : !dock.classList.contains("collapsed");
+  applyFabDockState(next);
+  Store.set(FAB_KEY, next);
+}
+function syncAppsCountLabels() {
+  const n = MY_APPS.length;
+  const hdr = document.getElementById("hdrAppsBtn");
+  const foot = document.getElementById("footAppsBtn");
+  if (hdr) hdr.title = `${n} My Aplikasi`;
+  if (foot) foot.textContent = `${n} My Aplikasi`;
+}
+
+// Gerbang login UI Tab 09 Anti-Hacker HUD (Username: Newbie | Password: Newbie007)
+const HUD_USER_B64 = "TmV3Ymll";
+const HUD_PASS_B64 = "TmV3YmllMDA3";
+const HUD_AUTH_KEY = "ah_hud_auth_v1";
+const HUD_FAIL_KEY = "ah_hud_fails_v1";
+const HUD_LOCK_KEY = "ah_hud_lock_v1";
+const HUD_MAX_FAILS = 5;
+const HUD_LOCK_MS = 30000;
+
+let _hudMemUnlocked = false, _hudMemFails = 0, _hudMemLockUntil = 0, _hudLastErr = "", _hudCdTimer = 0;
+const _hudToB64 = s => { try { return btoa(unescape(encodeURIComponent(String(s)))); } catch { return ""; } };
+const _hudSsGet = (k, fb) => { try { const v = sessionStorage.getItem(k); return v == null ? fb : v; } catch { return fb; } };
+const _hudSsSet = (k, v) => { try { sessionStorage.setItem(k, String(v)); } catch {} };
+const _hudSsDel = k => { try { sessionStorage.removeItem(k); } catch {} };
+
+function hudIsUnlocked() { return _hudMemUnlocked || _hudSsGet(HUD_AUTH_KEY, "") === "1"; }
+function hudGetFails() { const s = parseInt(_hudSsGet(HUD_FAIL_KEY, ""), 10); return Number.isFinite(s) ? s : _hudMemFails; }
+function hudGetLockUntil() { const s = parseInt(_hudSsGet(HUD_LOCK_KEY, ""), 10); return Number.isFinite(s) ? s : _hudMemLockUntil; }
+function hudStartLockCountdown() {
+  clearInterval(_hudCdTimer);
+  _hudCdTimer = setInterval(() => {
+    const rem = Math.ceil((hudGetLockUntil() - Date.now()) / 1000);
+    const errEl = document.getElementById("ahAuthErr");
+    const btn = document.getElementById("ahAuthSubmit");
+    if (rem <= 0) {
+      clearInterval(_hudCdTimer);
+      _hudLastErr = "";
+      if (btn) btn.disabled = false;
+      if (errEl) { errEl.classList.add("hidden"); errEl.textContent = ""; }
+      return;
+    }
+    if (btn) btn.disabled = true;
+    if (errEl) { errEl.classList.remove("hidden"); errEl.textContent = `Terlalu banyak percobaan gagal. Coba lagi dalam ${rem} detik.`; }
+  }, 500);
+}
+function ahHudTogglePass() {
+  const inp = document.getElementById("ahPassInp");
+  const eye = document.getElementById("ahPassEye");
+  if (!inp) return;
+  const show = inp.type === "password";
+  inp.type = show ? "text" : "password";
+  if (eye) {
+    eye.setAttribute("aria-label", show ? "Sembunyikan password" : "Tampilkan password");
+    eye.style.color = show ? "var(--em2)" : "var(--txt3)";
+    eye.innerHTML = show
+      ? `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg>`
+      : `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>`;
+  }
+}
+function ahHudLock() {
+  _hudMemUnlocked = false;
+  _hudLastErr = "";
+  _hudSsDel(HUD_AUTH_KEY);
+  toast("Tab Anti-Hacker HUD dikunci kembali.", "info");
+  if (state.tab === "security") renderActiveTab();
+}
+function ahHudSubmit() {
+  if (Date.now() < hudGetLockUntil()) { hudStartLockCountdown(); return; }
+  const u = (document.getElementById("ahUserInp")?.value || "").trim();
+  const pInp = document.getElementById("ahPassInp");
+  const p = pInp ? pInp.value : "";
+
+  if (_hudToB64(u) === HUD_USER_B64 && _hudToB64(p) === HUD_PASS_B64) {
+    clearInterval(_hudCdTimer);
+    _hudMemUnlocked = true; _hudMemFails = 0; _hudMemLockUntil = 0; _hudLastErr = "";
+    _hudSsSet(HUD_AUTH_KEY, "1"); _hudSsDel(HUD_FAIL_KEY); _hudSsDel(HUD_LOCK_KEY);
+    toast("Akses diterima! Anti-Hacker HUD dibuka.", "ok");
+    renderActiveTab();
+    return;
+  }
+  const fails = hudGetFails() + 1;
+  _hudMemFails = fails; _hudSsSet(HUD_FAIL_KEY, fails);
+  if (fails >= HUD_MAX_FAILS) {
+    const until = Date.now() + HUD_LOCK_MS;
+    _hudMemLockUntil = until; _hudMemFails = 0;
+    _hudSsSet(HUD_LOCK_KEY, until); _hudSsDel(HUD_FAIL_KEY);
+    _hudLastErr = `Terlalu banyak percobaan gagal. Coba lagi dalam ${Math.ceil(HUD_LOCK_MS / 1000)} detik.`;
+    hudStartLockCountdown();
+  } else {
+    _hudLastErr = `Username atau password salah. Sisa percobaan: ${HUD_MAX_FAILS - fails}×.`;
+    const errEl = document.getElementById("ahAuthErr");
+    if (errEl) { errEl.classList.remove("hidden"); errEl.textContent = _hudLastErr; }
+    if (pInp) { pInp.value = ""; pInp.focus(); }
+  }
+  toast("Login HUD gagal.", "err");
+}
+function renderHudLoginGate() {
+  const locked = Date.now() < hudGetLockUntil();
+  const errMsg = locked
+    ? `Terlalu banyak percobaan gagal. Coba lagi dalam ${Math.ceil((hudGetLockUntil() - Date.now()) / 1000)} detik.`
+    : _hudLastErr;
+  setTimeout(() => {
+    if (locked) hudStartLockCountdown();
+    if (!locked) document.getElementById("ahUserInp")?.focus();
+  }, 60);
+
+  return `
+    <div class="ah-auth-wrap ah-selectable" data-sec-ok="1" onkeydown="if(!(event.ctrlKey||event.metaKey)&&event.key!=='Escape')event.stopPropagation()">
+      <div class="ah-auth-ico">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/><circle cx="12" cy="16" r="1.4"/>
+        </svg>
+      </div>
+      <span class="badge b-em">AKSES TERKUNCI · TAB 09</span>
+      <h2 class="font-tech" style="font-size:1.12rem;font-weight:900;margin-top:10px;letter-spacing:.06em">ANTI-HACKER HUD</h2>
+      <p style="font-size:.78rem;color:var(--txt2);line-height:1.58;margin-top:6px">
+        Masukkan username dan password administrator untuk membuka panel monitoring serta pengaturan proteksi.
+      </p>
+      <form onsubmit="event.preventDefault();ahHudSubmit();" autocomplete="off" style="margin-top:14px">
+        <div class="ah-auth-field">
+          <label for="ahUserInp">Username</label>
+          <input id="ahUserInp" class="inp ah-selectable" type="text" placeholder="Masukkan username"
+                 autocomplete="username" autocapitalize="none" spellcheck="false"
+                 onkeydown="if(event.key==='Enter'){event.preventDefault();document.getElementById('ahPassInp')?.focus();}" required>
+        </div>
+        <div class="ah-auth-field">
+          <label for="ahPassInp">Password</label>
+          <div class="ah-pass-wrap">
+            <input id="ahPassInp" class="inp ah-selectable" type="password" placeholder="Masukkan password"
+                   autocomplete="current-password"
+                   onkeydown="if(event.key==='Enter'){event.preventDefault();ahHudSubmit();}" required>
+            <button type="button" id="ahPassEye" class="ah-pass-eye" onclick="ahHudTogglePass()" aria-label="Tampilkan password" title="Tampilkan / Sembunyikan Password">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+            </button>
+          </div>
+        </div>
+        <div id="ahAuthErr" class="ah-auth-err${errMsg ? "" : " hidden"}">${errMsg ? esc(errMsg) : ""}</div>
+        <button type="submit" id="ahAuthSubmit" class="btn btn-p" style="width:100%;margin-top:14px;padding:11px" ${locked ? "disabled" : ""}>
+          Buka Anti-Hacker HUD →
+        </button>
+      </form>
+      <div class="font-mono" style="font-size:.6rem;color:var(--txt3);margin-top:12px">
+        Sesi aktif selama tab peramban terbuka · Otomatis terkunci saat tab ditutup.
+      </div>
+    </div>`;
+}
 function renderSecurity() {
+  if (!hudIsUnlocked()) return renderHudLoginGate();
   if (!secState.report.length) secScan(false);
   return `<section class="tab-pane" id="secTabRoot">
+    <div class="ah-session-bar">
+      <div class="flex items-center gap-2 flex-wrap">
+        <span class="badge b-em">TERAUTENTIKASI</span>
+        <span class="font-mono" style="font-size:.7rem;color:var(--txt2)">Operator: <strong style="color:var(--em2)">Newbie</strong></span>
+      </div>
+      <button class="btn btn-sm btn-rs" onclick="ahHudLock()">🔒 Kunci Ulang HUD</button>
+    </div>
     <div class="sec-head"><h2>${ico("shield",16)} Anti-Hacker &amp; HUD Keamanan</h2><div class="rule"></div></div>
     <div id="secTabBody">${secTabBodyHtml()}</div>
   </section>`;
 }
 function secCopyReport() {
-  const lines = ["LAPORAN ANTI-HACKER HUD · ASMAUL HUSNA PRO v1.4", "Waktu: " + new Date().toLocaleString("id-ID"), "Skor: " + secState.score + "/100", "Total Diblokir: " + secState.totalBlocked, ""];
+  const lines = ["LAPORAN ANTI-HACKER HUD · ASMAUL HUSNA PRO v1.5", "Waktu: " + new Date().toLocaleString("id-ID"), "Skor: " + secState.score + "/100", "Total Diblokir: " + secState.totalBlocked, ""];
   secState.report.forEach(r => lines.push((r.ok ? "[AMAN]    " : "[PERIKSA] ") + r.label + " — " + r.detail));
   lines.push("", "Blokir terakhir:");
   secState.blocked.slice(0, 10).forEach(b => lines.push("  " + b.t.toTimeString().slice(0, 8) + " [" + b.key + "] " + b.reason));
@@ -5173,7 +5550,7 @@ function secStart() {
   secBindAntiHacker();
   try {
     console.log("%c⚠ BERHENTI! PERISAI ANTI-HACKER AKTIF", "color:#fb7185;font-size:20px;font-weight:900;");
-    console.log("%cJangan menempelkan skrip tak dikenal di konsol ini. — Asmaul Husna Pro v1.4", "color:#67e8f9;font-size:12px;");
+    console.log("%cJangan menempelkan skrip tak dikenal di konsol ini. — Asmaul Husna Pro v1.5", "color:#67e8f9;font-size:12px;");
   } catch (e) {}
   ["pointerdown", "keydown", "touchstart"].forEach(ev => window.addEventListener(ev, () => { secState.lastAct = Date.now(); }, { passive: true }));
   if (secState.idle) clearInterval(secState.idle);
@@ -5190,10 +5567,10 @@ function secStart() {
     }
   }, 2500);
   secScan(false);
-  secLog("Perisai anti-hacker v1.4 diaktifkan", "info");
+  secLog("Perisai anti-hacker v1.5 diaktifkan", "info");
 }
 
-// ---------- 6. HELP, CREATOR PROFILE & 98 MY APLIKASI MODALS ----------
+// ---------- 6. HELP, CREATOR PROFILE & 101 MY APLIKASI MODALS ----------
 let MY_APPS = [];
 (function loadAppsData() {
   try { const el = $("#appsData"); if (el) MY_APPS = JSON.parse(el.textContent || "[]"); } catch {}
@@ -5316,6 +5693,8 @@ document.addEventListener("keydown", e => {
     if (b) b.textContent = "3D BUMI NYATA · NASA";
   });
   if (typeof loadEarthTextures === "function") loadEarthTextures();
+  applyFabDockState(!!Store.get(FAB_KEY, false));
+  syncAppsCountLabels();
   secStart();
   mpLoadList();
   if ("speechSynthesis" in window) speechSynthesis.getVoices();
